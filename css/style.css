@@ -666,3 +666,42 @@ table.dark td:last-child{color:var(--gold-2)}
   .vision-card p{font-size:12.5px;line-height:1.5}
   .g5{grid-template-columns:1fr;gap:10px}
 }
+
+/* ---------- language switch (KR | EN) ---------- */
+.lang-switch{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border:1px solid rgba(255,255,255,.24);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;line-height:1;flex-shrink:0}
+.lang-switch a{color:rgba(255,255,255,.55);transition:color .2s}
+.lang-switch a:hover{color:#fff}
+.lang-switch a.on{color:var(--gold)}
+.lang-switch .sep{color:rgba(255,255,255,.26);font-size:10px}
+@media (max-width:1240px){
+  .lang-switch{height:30px;padding:0 11px;font-size:11.5px;gap:6px}
+}
+@media (max-width:400px){
+  .lang-switch{letter-spacing:.04em;padding:0 9px}
+}
+
+/* ---------- English edition type ---------- */
+html[lang="en"]{--sans:"Helvetica Neue",Helvetica,Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html[lang="en"] body{letter-spacing:0;word-break:normal;line-height:1.68}
+html[lang="en"] .display{letter-spacing:-.022em;line-height:1.07}
+html[lang="en"] .display.sm{letter-spacing:-.018em;line-height:1.13}
+html[lang="en"] .h3,html[lang="en"] h3{letter-spacing:-.012em}
+html[lang="en"] .eyebrow{letter-spacing:.24em}
+html[lang="en"] .nav > li > a{font-size:12.5px;padding:0 8px;letter-spacing:0}
+html[lang="en"] .mega .mega-all{letter-spacing:.12em}
+html[lang="en"] .topbar{letter-spacing:.01em}
+html[lang="en"] .hero-copy h1{line-height:1.1}
+html[lang="en"] .lead{max-width:60ch}
+
+/* English edition — fit the header row between 1241 and 1320px, and let long
+   badge labels wrap instead of pushing the page wider than the screen. */
+@media (max-width:1320px){
+  html[lang="en"] .nav > li > a{font-size:11.8px;padding:0 6px}
+  html[lang="en"] .header-cta{gap:12px}
+}
+html[lang="en"] .badge{white-space:normal}
+@media (min-width:1241px){
+  /* English sub-navigation rows (10 items on the validation/field pages) wrap
+     to a second line instead of being cut off at the right edge. */
+  html[lang="en"] .subnav .wrap{flex-wrap:wrap;overflow:visible}
+}

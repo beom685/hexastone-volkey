@@ -4,6 +4,29 @@
 
   var doc = document;
   var body = doc.body;
+  var lang = (doc.documentElement.getAttribute('lang') || 'ko').toLowerCase();
+  var en = lang.indexOf('en') === 0;
+  var TXT = en ? {
+    prevPhoto: 'Previous image',
+    nextPhoto: 'Next image',
+    mailPrefix: '[Website inquiry] ',
+    noName: 'No name',
+    general: 'General inquiry',
+    lName: 'Name',
+    lPhone: 'Phone',
+    lEmail: 'Email',
+    lTopic: 'Topic'
+  } : {
+    prevPhoto: '이전 사진',
+    nextPhoto: '다음 사진',
+    mailPrefix: '[홈페이지 문의] ',
+    noName: '이름 없음',
+    general: '일반 문의',
+    lName: '성함',
+    lPhone: '연락처',
+    lEmail: '이메일',
+    lTopic: '문의 분야'
+  };
 
   /* ---------- header state ---------- */
   var header = doc.querySelector('.site-header');
@@ -126,8 +149,8 @@
   var lb = doc.createElement('div');
   lb.className = 'lb';
   lb.innerHTML = '<button class="lb-close" type="button">CLOSE</button>' +
-    '<button class="nav prev" type="button" aria-label="이전 사진">&#10094;</button>' +
-    '<button class="nav next" type="button" aria-label="다음 사진">&#10095;</button>' +
+    '<button class="nav prev" type="button" aria-label="' + TXT.prevPhoto + '">&#10094;</button>' +
+    '<button class="nav next" type="button" aria-label="' + TXT.nextPhoto + '">&#10095;</button>' +
     '<img alt=""><div class="lb-cap"></div>';
   doc.body.appendChild(lb);
   var lbImg = lb.querySelector('img');
@@ -193,9 +216,9 @@
       e.preventDefault();
       var to = form.getAttribute('data-mailto');
       var get = function (n) { var el = form.elements[n]; return el ? el.value.trim() : ''; };
-      var subject = '[홈페이지 문의] ' + (get('name') || '이름 없음') + ' · ' + (get('topic') || '일반 문의');
-      var bodyTxt = '성함: ' + get('name') + '\n연락처: ' + get('phone') + '\n이메일: ' + get('email') +
-        '\n문의 분야: ' + get('topic') + '\n\n' + get('message') + '\n';
+      var subject = TXT.mailPrefix + (get('name') || TXT.noName) + ' · ' + (get('topic') || TXT.general);
+      var bodyTxt = TXT.lName + ': ' + get('name') + '\n' + TXT.lPhone + ': ' + get('phone') + '\n' + TXT.lEmail + ': ' + get('email') +
+        '\n' + TXT.lTopic + ': ' + get('topic') + '\n\n' + get('message') + '\n';
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyTxt);
     });
   }
