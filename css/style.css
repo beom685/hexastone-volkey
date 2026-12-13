@@ -777,6 +777,8 @@ html[lang="en"] .badge{white-space:normal}
 #region-kr .pillar p{color:var(--muted)}
 #region-kr .pillar .k{color:var(--gold-3)}
 #region-kr .grid.g2{gap:14px}
+/* 카드 수가 홀수일 때 마지막 카드가 빈칸 없이 한 줄을 채우도록 */
+#region-kr .grid.g2 > .pillar:last-child:nth-child(odd){grid-column:1/-1}
 
 @media (max-width:1024px){
   .gn-top{grid-template-columns:1fr;gap:20px}
