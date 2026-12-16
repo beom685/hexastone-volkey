@@ -606,6 +606,8 @@ table.dark td:last-child{color:var(--gold-2)}
 .notice-list{border-top:1px solid var(--line)}
 .notice{display:grid;grid-template-columns:90px 1fr 60px;gap:20px;padding:19px 0;border-bottom:1px solid var(--line);font-size:15px}
 .notice .nd{color:var(--muted);font-size:13px;padding-top:2px}
+.notice .nc b{display:block;font-weight:700;letter-spacing:-.01em;line-height:1.5}
+.notice .nc p{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.72;word-break:keep-all}
 .notice .nn{font-size:10.5px;letter-spacing:.14em;color:var(--gold-3);font-weight:700;text-align:right}
 
 .ceo-copy p{color:rgba(255,255,255,.78);font-size:16.5px;line-height:1.92;margin-bottom:18px}
