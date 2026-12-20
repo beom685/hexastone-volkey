@@ -1,18 +1,32 @@
 /* ============================================================
-   VOLKEY POPUPS — 국문 메인(index.html) 전용
+   VOLKEY POPUPS — 메인(index.html / en/index.html) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 4장 자동 슬라이드)
    ② VOLKEY AI 쇼츠 6편 (9:16 자동재생·소리 켜기·이어보기)
    PC(≥1024px): 좌우 나란히 2개 / 모바일(<1024px): 스와이프·전환 버튼·인디케이터
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
+   언어는 <html lang="ko|en">을 감지해 국문/영문 문구·자산 경로를 자동 분기한다.
    ============================================================ */
 (function () {
   'use strict';
+
+  var LANG = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase();
+  var EN = LANG.indexOf('en') === 0;
+  var ASSET = EN ? '../' : ''; /* SHORTS의 src/poster는 저장소 루트 기준 'assets/…' 경로 */
+  var T = EN ? {
+    soundOff: '🔇 Sound off',
+    soundOn: '🔊 Sound on',
+    photoDot: function (n) { return 'View event photo ' + n; }
+  } : {
+    soundOff: '🔇 소리 끄기',
+    soundOn: '🔊 소리 켜기',
+    photoDot: function (n) { return '행사 사진 ' + n + ' 보기'; }
+  };
 
   /* ▼ 쇼츠 목록 ──────────────────────────────────────────────
      새 편(7·8·9·10…)은 이 배열에 한 줄만 추가하면 됩니다.
      예) { label: '7. 새 편 제목', src: 'assets/shorts/07_xxx.mp4', poster: 'assets/shorts/07_xxx.jpg', title: '새 편 제목', sub: 'VOLKEY WARMER · 모델명', desc: '한 줄 소개.' }
      ──────────────────────────────────────────────────────── */
-  var SHORTS = [
+  var SHORTS_KO = [
     { label: '1. 가정용 프라임', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: '가정용 프라임', sub: 'VOLKEY PRIME · VK-600S N', desc: '히터 바람도, 먼지도, 소음도 없이 — 볼케이 프라임 복사열로 아침까지 촉촉하고 개운하게.' },
     { label: '2. 임원실 프로', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: '임원실 프로', sub: 'VOLKEY PRO · VK1800N', desc: '건조함도 소음도 없이, 공간 전체를 감싸는 햇살 같은 따뜻함. 품격 있는 난방의 기준.' },
     { label: '3. 병원 회복실', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: '병원 회복실', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: '무소음·무연소 복사열로 바람도 냄새도 없이 — 환자와 의료진, 보호자가 모두 만족하는 회복 공간.' },
@@ -20,9 +34,23 @@
     { label: '5. 골프연습장', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: '골프연습장', sub: 'VOLKEY PRO · VK1800N', desc: '한겨울 타석 천정에 내려오는 은은한 온기 — 골퍼의 몸도, 운영자의 전기요금도 가볍게.' },
     { label: '6. 스크린골프장', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: '스크린골프장', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: '밀폐된 스크린골프장, 바람·소음·미세먼지 없이 쾌적하게 — 헥사스톤 힐링 클린 시스템.' }
   ];
+  var SHORTS_EN = [
+    { label: '1. Home Prime', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: 'Home Prime', sub: 'VOLKEY PRIME · VK-600S N', desc: 'No heater drafts, no dust, no noise — VOLKEY PRIME radiant warmth keeps you comfortably fresh until morning.' },
+    { label: '2. Office Pro', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: 'Executive Office Pro', sub: 'VOLKEY PRO · VK1800N', desc: 'No dryness, no noise — sunlight-like warmth that wraps the whole room. The standard of refined heating.' },
+    { label: '3. Hospital', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: 'Hospital Recovery Room', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: 'Silent, combustion-free radiant heat with no drafts or odors — a recovery space that satisfies patients, medical staff and visitors alike.' },
+    { label: '4. Large Cafe', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: 'Large Café', sub: 'VOLKEY PRO · VK1800N', desc: 'Instead of the drafts and noise of stand or ceiling air conditioners, a pleasant café with gentle warmth descending from above.' },
+    { label: '5. Golf Range', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: 'Golf Driving Range', sub: 'VOLKEY PRO · VK1800N', desc: 'Gentle warmth descending onto the tee bays in midwinter — a lighter load on golfers\' bodies and on operators\' power bills.' },
+    { label: '6. Screen Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen Golf Lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'A sealed screen-golf venue, comfortable with no drafts, noise or fine dust — the HEXASTONE Healing Clean System.' }
+  ];
+  var SHORTS = EN ? SHORTS_EN : SHORTS_KO;
 
   /* ▼ 행사 팝업 사진 4장 (2026.12.17 유럽 수출 계약식 · 창립 1주년 기념식) */
-  var EVENT_PHOTOS = [
+  var EVENT_PHOTOS = EN ? [
+    { src: 'assets/event20261217/event_01_signing.jpg', cap: 'HEXASTONE Chairman Chun-sik Jeon and NEXT TOP CORPORATION CEO Sang-ho Son hold up the export contract after signing it for seven European countries.' },
+    { src: 'assets/event20261217/event_02_group.jpg', cap: 'Some 70 guests, including key figures and partner representatives from home and abroad, pose for a group photo.' },
+    { src: 'assets/event20261217/event_03_audience.jpg', cap: 'Attendees listen to the proceedings of the event.' },
+    { src: 'assets/event20261217/event_04_video.jpg', cap: 'Attendees watch video congratulatory messages from leading figures at home and abroad.' }
+  ] : [
     { src: 'assets/event20261217/event_01_signing.jpg', cap: '헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서에 서명한 뒤 계약서를 들어 보이고 있습니다.' },
     { src: 'assets/event20261217/event_02_group.jpg', cap: '국내외 주요 인사와 파트너사 관계자 등 70여 명이 기념 촬영을 하고 있습니다.' },
     { src: 'assets/event20261217/event_03_audience.jpg', cap: '참석자들이 행사 진행 내용을 경청하고 있습니다.' },
@@ -134,7 +162,7 @@
   function syncSound() {
     if (!soundBtn) return;
     var on = !video.muted;
-    soundBtn.textContent = on ? '🔇 소리 끄기' : '🔊 소리 켜기';
+    soundBtn.textContent = on ? T.soundOff : T.soundOn;
     soundBtn.classList.toggle('is-on', on);
     soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
@@ -166,8 +194,8 @@
     var s = SHORTS[cur];
     loaded = true;
     try { video.pause(); } catch (e) {}
-    video.src = s.src;
-    if (s.poster) video.poster = s.poster;
+    video.src = ASSET + s.src;
+    if (s.poster) video.poster = ASSET + s.poster;
     try { video.load(); } catch (e) {}
     if (stage) stage.classList.remove('is-paused');
     updateShortsUI();
@@ -212,7 +240,7 @@
     EVENT_PHOTOS.forEach(function (p, i) {
       var b = doc.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', '행사 사진 ' + (i + 1) + ' 보기');
+      b.setAttribute('aria-label', T.photoDot(i + 1));
       b.addEventListener('click', function () { evGo(i); evRestart(); });
       evDotsBox.appendChild(b);
       evDotEls.push(b);

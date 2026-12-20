@@ -14,6 +14,7 @@
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="x-default" href="../index.html">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/popups.css">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -434,6 +435,91 @@
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg></button>
+<!-- ===== VOLKEY POPUPS — ① Europe 7-country export contract & 1st anniversary ceremony ② AI Shorts (2 side by side on PC · swipe on mobile) ===== -->
+<div class="popup-modal" id="popupModal" aria-hidden="true">
+  <div class="popup-shell" id="popupShell">
+    <!-- Mobile tabs -->
+    <div class="popup-tabs" id="popupTabs" role="tablist" aria-label="Switch popup">
+      <button class="popup-tab" type="button" role="tab" data-popup-go="0" aria-selected="true"><span aria-hidden="true">◀</span> 🏆 Export · 1st Anniversary</button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="1" aria-selected="false">🎬 AI Shorts <span aria-hidden="true">▶</span></button>
+    </div>
+
+    <div class="popup-viewport" id="popupViewport">
+      <div class="popup-pair" id="popupPair">
+
+        <!-- ① Europe 7-country export contract & 1st anniversary ceremony -->
+        <section class="popup-dialog event-dialog" id="eventPopup" role="dialog" aria-modal="true" aria-labelledby="eventTitle" aria-hidden="true">
+          <button class="popup-x" type="button" data-popup-close="event" aria-label="Close event popup">&#10005;</button>
+          <div class="event-media" id="eventMedia">
+            <div class="event-slides" id="eventSlides">
+              <figure class="event-slide is-active"><img draggable="false" src="../assets/event20261217/event_01_signing.jpg" alt="HEXASTONE Chairman Chun-sik Jeon and NEXT TOP CORPORATION CEO Sang-ho Son holding up the export contract for seven European countries after signing" width="1200" height="676"></figure>
+              <figure class="event-slide"><img draggable="false" src="../assets/event20261217/event_02_group.jpg" alt="Some 70 guests at the event posing for a group photo" width="1200" height="900" loading="lazy"></figure>
+              <figure class="event-slide"><img draggable="false" src="../assets/event20261217/event_03_audience.jpg" alt="Attendees listening to the proceedings of the event" width="1200" height="676" loading="lazy"></figure>
+              <figure class="event-slide"><img draggable="false" src="../assets/event20261217/event_04_video.jpg" alt="Attendees watching video congratulatory messages from leading figures at home and abroad" width="1200" height="900" loading="lazy"></figure>
+            </div>
+            <span class="event-badge">SPECIAL EVENT · 2026.12.17</span>
+            <button class="event-arrow prev" type="button" aria-label="Previous event photo">&#10094;</button>
+            <button class="event-arrow next" type="button" aria-label="Next event photo">&#10095;</button>
+            <p class="event-cap" id="eventCap">HEXASTONE Chairman Chun-sik Jeon and NEXT TOP CORPORATION CEO Sang-ho Son hold up the export contract after signing it for seven European countries.</p>
+            <div class="event-dots" id="eventDots"></div>
+          </div>
+          <div class="event-body">
+            <h2 class="event-title" id="eventTitle">Export Contract with <em>7 European Countries</em> Including Sweden &amp; <em>1st Anniversary</em> Ceremony</h2>
+            <p class="event-summary"><strong>NEXT TOP CORPORATION</strong> export contract signed · Some 70 guests from home and abroad (on-site address by Chairman Hong-gi Lee; video messages from President Seok-hyeong Lee, President Im Gang, Chairman Cheol-su Kim and Vice President Jan Muhammad Rana) · Full-scale global launch of the eco-friendly nanomaterial <strong>HEXASTONE · VOLKEY system</strong></p>
+            <div class="event-actions">
+              <a class="event-cta" href="pr.html#press-20261218">View full press release →</a>
+              <button class="popup-hide-today" type="button" data-popup-hide="event">Don&#39;t show today</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ② VOLKEY AI Shorts (6 episodes) -->
+        <section class="popup-dialog shorts-dialog" id="shortsPopup" role="dialog" aria-modal="true" aria-labelledby="shortsTitle" aria-hidden="true">
+          <button class="popup-x" type="button" data-popup-close="shorts" aria-label="Close VOLKEY Shorts">&#10005;</button>
+          <div class="shorts-stage">
+            <video class="shorts-video" id="shortsVideo" playsinline autoplay muted preload="auto" poster="../assets/shorts/01_prime.jpg" aria-label="VOLKEY AI Shorts video"></video>
+            <span class="shorts-badge"><b id="shortsPos">01</b> / <span id="shortsTotal">06</span><span class="shorts-badge-title"> · <span id="shortsBadgeTitle"></span></span></span>
+            <button class="shorts-sound" id="shortsSound" type="button" aria-pressed="false">🔊 Sound on</button>
+          </div>
+          <div class="shorts-info">
+            <div class="shorts-head">
+              <span class="shorts-eyebrow">VOLKEY AI SHORTS</span>
+              <h2 class="shorts-title" id="shortsTitle">VOLKEY <em>AI Shorts</em></h2>
+              <p class="shorts-lead">Radiant heating solutions for every space, presented by an <strong>AI influencer</strong>. Watch them one after another.</p>
+            </div>
+            <div class="shorts-now">
+              <span class="shorts-now-no" id="shortsNowNo">01</span>
+              <div>
+                <strong id="shortsNowTitle">Home Prime</strong>
+                <span id="shortsNowSub">VOLKEY PRIME · VK-600S N</span>
+              </div>
+            </div>
+            <p class="shorts-desc" id="shortsDesc"></p>
+            <div class="shorts-chips" id="shortsChips" role="group" aria-label="Choose an episode"></div>
+            <div class="shorts-actions">
+              <button class="popup-hide-today" id="shortsHideToday" type="button" data-popup-hide="shorts">Don&#39;t show today</button>
+              <a class="shorts-more" href="solution.html#warmer">Learn more about VOLKEY WARMER →</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Mobile indicators -->
+    <div class="popup-dots" id="popupDots" role="group" aria-label="Popup indicators">
+      <button type="button" data-popup-go="0" aria-label="Show export &amp; 1st anniversary popup"></button>
+      <button type="button" data-popup-go="1" aria-label="Show AI Shorts popup"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating buttons (bottom right, stacked above the back-to-top button) -->
+<div class="floating-fabs" id="floatingFabs">
+  <button class="shorts-fab event-fab" id="eventFab" type="button" aria-controls="popupModal">🏆 1st Anniv. · EU Export</button>
+  <button class="shorts-fab" id="shortsFab" type="button" aria-controls="popupModal">🎬 VOLKEY Shorts</button>
+</div>
 <script src="../js/main.js"></script>
+<script src="../js/popups.js"></script>
 </body>
 </html>
