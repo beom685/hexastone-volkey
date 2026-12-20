@@ -1,0 +1,72 @@
+/* ============================================================
+   HEXASTONE · VOLKEY — 기업 로고송 미니 플레이어 (index.html · en/index.html 전용)
+   좌측 하단 고정: 우측 하단 플로팅 버튼(행사·쇼츠·맨 위로)과 겹치지 않게 분리
+   ============================================================ */
+.anthem-player{
+  position:fixed;left:26px;bottom:26px;z-index:95;
+  transition:opacity .25s ease,visibility .25s ease;
+}
+.anthem-toggle{
+  display:inline-flex;align-items:center;gap:10px;
+  height:46px;padding:0 7px 0 15px;border-radius:999px;
+  background:
+    radial-gradient(120% 140% at 0% 0%,rgba(200,165,92,.16) 0%,rgba(200,165,92,0) 55%),
+    linear-gradient(135deg,#0D1D34 0%,#06101F 58%,#04090F 100%);
+  border:1px solid rgba(200,165,92,.55);
+  color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.005em;line-height:1;white-space:nowrap;
+  box-shadow:0 16px 34px -14px rgba(4,9,15,.72),0 4px 12px rgba(4,9,15,.32),inset 0 0 0 1px rgba(255,255,255,.04);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.anthem-toggle:hover{transform:translateY(-2px);border-color:var(--gold-2);box-shadow:0 20px 38px -14px rgba(4,9,15,.8),0 6px 14px rgba(4,9,15,.36)}
+.anthem-toggle:active{transform:translateY(0)}
+.anthem-player.is-playing .anthem-toggle{
+  border-color:rgba(230,205,150,.85);
+  box-shadow:0 16px 36px -12px rgba(200,165,92,.45),0 4px 12px rgba(4,9,15,.32),inset 0 0 0 1px rgba(255,255,255,.05);
+}
+
+/* 재생 중 은은한 음파 바 */
+.anthem-eq{display:inline-flex;align-items:center;gap:2.5px;height:16px;width:18px;flex:0 0 auto}
+.anthem-eq i{display:block;width:2.5px;height:5px;border-radius:2px;background:linear-gradient(180deg,var(--gold-2) 0%,var(--gold) 100%);opacity:.7;transform-origin:center}
+.anthem-eq i:nth-child(1){height:6px}
+.anthem-eq i:nth-child(2){height:13px}
+.anthem-eq i:nth-child(3){height:9px}
+.anthem-eq i:nth-child(4){height:4px}
+.anthem-player.is-playing .anthem-eq i{opacity:1;animation:anthem-bar 1.05s ease-in-out infinite}
+.anthem-player.is-playing .anthem-eq i:nth-child(1){animation-delay:-.15s}
+.anthem-player.is-playing .anthem-eq i:nth-child(2){animation-delay:-.55s}
+.anthem-player.is-playing .anthem-eq i:nth-child(3){animation-delay:-.3s}
+.anthem-player.is-playing .anthem-eq i:nth-child(4){animation-delay:-.7s}
+@keyframes anthem-bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+.anthem-title{color:#fff}
+.anthem-action{
+  display:inline-flex;align-items:center;gap:5px;
+  height:32px;padding:0 13px;border-radius:999px;
+  background:linear-gradient(135deg,#C8A55C 0%,#E6CD96 100%);
+  color:#12100A;font-size:12px;font-weight:700;letter-spacing:.01em;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:filter .2s;
+}
+.anthem-toggle:hover .anthem-action{filter:brightness(1.05)}
+.anthem-action-ico{display:inline-flex;width:9px;height:11px;align-items:center;justify-content:center}
+.anthem-action-ico svg{display:block}
+
+/* 팝업(전체 화면 모달)이 열리면 우측 플로팅 버튼과 함께 숨김 */
+body.popup-open .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
+
+@media (max-width:1023px){
+  .anthem-player{left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .anthem-toggle{height:40px;padding:0 5px 0 11px;gap:8px;font-size:12px}
+  .anthem-eq{width:15px;height:13px}
+  .anthem-eq i{width:2px}
+  .anthem-action{height:29px;padding:0 11px;font-size:11.5px}
+}
+@media (max-width:360px){
+  .anthem-toggle{gap:6px;padding-left:9px}
+  .anthem-title{font-size:11.5px}
+  .anthem-action{padding:0 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .anthem-player,.anthem-toggle,.anthem-action{transition:none}
+  .anthem-player.is-playing .anthem-eq i{animation:none}
+}
