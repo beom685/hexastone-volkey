@@ -14,6 +14,7 @@
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="alternate" hreflang="x-default" href="index.html">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/shorts.css">
 </head>
 <body class="home">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -445,6 +446,39 @@
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg></button>
+<!-- ===== VOLKEY AI SHORTS — 국문 메인 최우선 팝업 ===== -->
+<div class="shorts-modal" id="shortsModal" role="dialog" aria-modal="true" aria-labelledby="shortsTitle" aria-hidden="true">
+  <div class="shorts-dialog" role="document" tabindex="-1">
+    <button class="shorts-x" type="button" data-shorts-close aria-label="볼케이 쇼츠 닫기">&#10005;</button>
+    <div class="shorts-stage">
+      <video class="shorts-video" id="shortsVideo" playsinline autoplay muted preload="auto" poster="assets/shorts/01_prime.jpg" aria-label="볼케이 AI 쇼츠 영상"></video>
+      <span class="shorts-badge"><b id="shortsPos">01</b> / <span id="shortsTotal">06</span><span class="shorts-badge-title"> · <span id="shortsBadgeTitle"></span></span></span>
+      <button class="shorts-sound" id="shortsSound" type="button" aria-pressed="false">🔊 소리 켜기</button>
+    </div>
+    <div class="shorts-info">
+      <div class="shorts-head">
+        <span class="shorts-eyebrow">VOLKEY AI SHORTS</span>
+        <h2 class="shorts-title" id="shortsTitle">볼케이 <em>AI 쇼츠</em></h2>
+        <p class="shorts-lead">AI 인플루언서가 전하는 <strong>VOLKEY WARMER</strong> 공간별 복사열 난방 솔루션. 한 편씩 이어서 만나보세요.</p>
+      </div>
+      <div class="shorts-now">
+        <span class="shorts-now-no" id="shortsNowNo">01</span>
+        <div>
+          <strong id="shortsNowTitle">가정용 프라임</strong>
+          <span id="shortsNowSub">VOLKEY PRIME · VK-600S N</span>
+        </div>
+      </div>
+      <p class="shorts-desc" id="shortsDesc"></p>
+      <div class="shorts-chips" id="shortsChips" role="group" aria-label="쇼츠 편 선택"></div>
+      <div class="shorts-actions">
+        <button class="shorts-hide-today" id="shortsHideToday" type="button">오늘 하루 보지 않기</button>
+        <a class="shorts-more" href="solution.html#warmer">VOLKEY WARMER 자세히 보기 →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="shorts-fab" id="shortsFab" type="button" aria-controls="shortsModal">🎬 볼케이 쇼츠</button>
 <script src="js/main.js"></script>
+<script src="js/shorts-popup.js"></script>
 </body>
 </html>
