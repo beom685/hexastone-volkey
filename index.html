@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="alternate" hreflang="x-default" href="index.html">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/shorts.css">
+<link rel="stylesheet" href="css/popups.css">
 </head>
 <body class="home">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -446,39 +446,91 @@
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg></button>
-<!-- ===== VOLKEY AI SHORTS — 국문 메인 최우선 팝업 ===== -->
-<div class="shorts-modal" id="shortsModal" role="dialog" aria-modal="true" aria-labelledby="shortsTitle" aria-hidden="true">
-  <div class="shorts-dialog" role="document" tabindex="-1">
-    <button class="shorts-x" type="button" data-shorts-close aria-label="볼케이 쇼츠 닫기">&#10005;</button>
-    <div class="shorts-stage">
-      <video class="shorts-video" id="shortsVideo" playsinline autoplay muted preload="auto" poster="assets/shorts/01_prime.jpg" aria-label="볼케이 AI 쇼츠 영상"></video>
-      <span class="shorts-badge"><b id="shortsPos">01</b> / <span id="shortsTotal">06</span><span class="shorts-badge-title"> · <span id="shortsBadgeTitle"></span></span></span>
-      <button class="shorts-sound" id="shortsSound" type="button" aria-pressed="false">🔊 소리 켜기</button>
+<!-- ===== VOLKEY POPUPS — ① 유럽 7개국 수출·창립 1주년 기념식 ② AI 쇼츠 (PC 나란히 2개 · 모바일 스와이프) ===== -->
+<div class="popup-modal" id="popupModal" aria-hidden="true">
+  <div class="popup-shell" id="popupShell">
+    <!-- 모바일 전용 전환 버튼 -->
+    <div class="popup-tabs" id="popupTabs" role="tablist" aria-label="팝업 전환">
+      <button class="popup-tab" type="button" role="tab" data-popup-go="0" aria-selected="true"><span aria-hidden="true">◀</span> 🏆 수출·1주년 행사</button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="1" aria-selected="false">🎬 AI 쇼츠 <span aria-hidden="true">▶</span></button>
     </div>
-    <div class="shorts-info">
-      <div class="shorts-head">
-        <span class="shorts-eyebrow">VOLKEY AI SHORTS</span>
-        <h2 class="shorts-title" id="shortsTitle">볼케이 <em>AI 쇼츠</em></h2>
-        <p class="shorts-lead">AI 인플루언서가 전하는 <strong>VOLKEY WARMER</strong> 공간별 복사열 난방 솔루션. 한 편씩 이어서 만나보세요.</p>
+
+    <div class="popup-viewport" id="popupViewport">
+      <div class="popup-pair" id="popupPair">
+
+        <!-- ① 유럽 7개국 수출계약 & 창립 1주년 기념식 -->
+        <section class="popup-dialog event-dialog" id="eventPopup" role="dialog" aria-modal="true" aria-labelledby="eventTitle" aria-hidden="true">
+          <button class="popup-x" type="button" data-popup-close="event" aria-label="행사 팝업 닫기">&#10005;</button>
+          <div class="event-media" id="eventMedia">
+            <div class="event-slides" id="eventSlides">
+              <figure class="event-slide is-active"><img draggable="false" src="assets/event20261217/event_01_signing.jpg" alt="헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서에 서명한 뒤 계약서를 들어 보이는 모습" width="1200" height="676"></figure>
+              <figure class="event-slide"><img draggable="false" src="assets/event20261217/event_02_group.jpg" alt="국내외 주요 인사와 파트너사 관계자 등 70여 명이 기념 촬영을 하는 모습" width="1200" height="900" loading="lazy"></figure>
+              <figure class="event-slide"><img draggable="false" src="assets/event20261217/event_03_audience.jpg" alt="참석자들이 행사 진행 내용을 경청하는 모습" width="1200" height="676" loading="lazy"></figure>
+              <figure class="event-slide"><img draggable="false" src="assets/event20261217/event_04_video.jpg" alt="참석자들이 국내외 주요 인사의 영상 축사를 시청하는 모습" width="1200" height="900" loading="lazy"></figure>
+            </div>
+            <span class="event-badge">SPECIAL EVENT · 2026.12.17</span>
+            <button class="event-arrow prev" type="button" aria-label="이전 행사 사진">&#10094;</button>
+            <button class="event-arrow next" type="button" aria-label="다음 행사 사진">&#10095;</button>
+            <p class="event-cap" id="eventCap">헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서에 서명한 뒤 계약서를 들어 보이고 있습니다.</p>
+            <div class="event-dots" id="eventDots"></div>
+          </div>
+          <div class="event-body">
+            <h2 class="event-title" id="eventTitle">스웨덴 등 <em>유럽 7개국 수출계약</em> &amp; <em>창립 1주년</em> 기념식 성료</h2>
+            <p class="event-summary"><strong>NEXT TOP CORPORATION</strong> 수출 계약 체결 · 국내외 인사 70여 명 참석(이홍기 회장 현장 축사, 이석형 원장·임강 총재·김철수 이사장·라나 부사장 영상 축사) · 친환경 나노소재 <strong>헥사스톤·볼케이 시스템</strong> 글로벌 진출 본격화</p>
+            <div class="event-actions">
+              <a class="event-cta" href="pr.html#press-20261218">보도자료 전문 보기 →</a>
+              <button class="popup-hide-today" type="button" data-popup-hide="event">오늘 하루 보지 않기</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ② VOLKEY AI 쇼츠 6편 -->
+        <section class="popup-dialog shorts-dialog" id="shortsPopup" role="dialog" aria-modal="true" aria-labelledby="shortsTitle" aria-hidden="true">
+          <button class="popup-x" type="button" data-popup-close="shorts" aria-label="볼케이 쇼츠 닫기">&#10005;</button>
+          <div class="shorts-stage">
+            <video class="shorts-video" id="shortsVideo" playsinline autoplay muted preload="auto" poster="assets/shorts/01_prime.jpg" aria-label="볼케이 AI 쇼츠 영상"></video>
+            <span class="shorts-badge"><b id="shortsPos">01</b> / <span id="shortsTotal">06</span><span class="shorts-badge-title"> · <span id="shortsBadgeTitle"></span></span></span>
+            <button class="shorts-sound" id="shortsSound" type="button" aria-pressed="false">🔊 소리 켜기</button>
+          </div>
+          <div class="shorts-info">
+            <div class="shorts-head">
+              <span class="shorts-eyebrow">VOLKEY AI SHORTS</span>
+              <h2 class="shorts-title" id="shortsTitle">볼케이 <em>AI 쇼츠</em></h2>
+              <p class="shorts-lead">AI 인플루언서가 전하는 <strong>VOLKEY WARMER</strong> 공간별 복사열 난방 솔루션. 한 편씩 이어서 만나보세요.</p>
+            </div>
+            <div class="shorts-now">
+              <span class="shorts-now-no" id="shortsNowNo">01</span>
+              <div>
+                <strong id="shortsNowTitle">가정용 프라임</strong>
+                <span id="shortsNowSub">VOLKEY PRIME · VK-600S N</span>
+              </div>
+            </div>
+            <p class="shorts-desc" id="shortsDesc"></p>
+            <div class="shorts-chips" id="shortsChips" role="group" aria-label="쇼츠 편 선택"></div>
+            <div class="shorts-actions">
+              <button class="popup-hide-today" id="shortsHideToday" type="button" data-popup-hide="shorts">오늘 하루 보지 않기</button>
+              <a class="shorts-more" href="solution.html#warmer">VOLKEY WARMER 자세히 보기 →</a>
+            </div>
+          </div>
+        </section>
+
       </div>
-      <div class="shorts-now">
-        <span class="shorts-now-no" id="shortsNowNo">01</span>
-        <div>
-          <strong id="shortsNowTitle">가정용 프라임</strong>
-          <span id="shortsNowSub">VOLKEY PRIME · VK-600S N</span>
-        </div>
-      </div>
-      <p class="shorts-desc" id="shortsDesc"></p>
-      <div class="shorts-chips" id="shortsChips" role="group" aria-label="쇼츠 편 선택"></div>
-      <div class="shorts-actions">
-        <button class="shorts-hide-today" id="shortsHideToday" type="button">오늘 하루 보지 않기</button>
-        <a class="shorts-more" href="solution.html#warmer">VOLKEY WARMER 자세히 보기 →</a>
-      </div>
+    </div>
+
+    <!-- 모바일 전용 인디케이터 -->
+    <div class="popup-dots" id="popupDots" role="group" aria-label="팝업 인디케이터">
+      <button type="button" data-popup-go="0" aria-label="수출·1주년 행사 팝업 보기"></button>
+      <button type="button" data-popup-go="1" aria-label="AI 쇼츠 팝업 보기"></button>
     </div>
   </div>
 </div>
-<button class="shorts-fab" id="shortsFab" type="button" aria-controls="shortsModal">🎬 볼케이 쇼츠</button>
+
+<!-- 우측 하단 플로팅 버튼 (맨 위로 버튼 위에 적층) -->
+<div class="floating-fabs" id="floatingFabs">
+  <button class="shorts-fab event-fab" id="eventFab" type="button" aria-controls="popupModal">🏆 1주년·유럽수출</button>
+  <button class="shorts-fab" id="shortsFab" type="button" aria-controls="popupModal">🎬 볼케이 쇼츠</button>
+</div>
 <script src="js/main.js"></script>
-<script src="js/shorts-popup.js"></script>
+<script src="js/popups.js"></script>
 </body>
 </html>

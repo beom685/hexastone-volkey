@@ -1,0 +1,496 @@
+/* ============================================================
+   VOLKEY POPUPS — 국문 메인(index.html) 전용
+   ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 4장 자동 슬라이드)
+   ② VOLKEY AI 쇼츠 6편 (9:16 자동재생·소리 켜기·이어보기)
+   PC(≥1024px): 좌우 나란히 2개 / 모바일(<1024px): 스와이프·전환 버튼·인디케이터
+   각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ▼ 쇼츠 목록 ──────────────────────────────────────────────
+     새 편(7·8·9·10…)은 이 배열에 한 줄만 추가하면 됩니다.
+     예) { label: '7. 새 편 제목', src: 'assets/shorts/07_xxx.mp4', poster: 'assets/shorts/07_xxx.jpg', title: '새 편 제목', sub: 'VOLKEY WARMER · 모델명', desc: '한 줄 소개.' }
+     ──────────────────────────────────────────────────────── */
+  var SHORTS = [
+    { label: '1. 가정용 프라임', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: '가정용 프라임', sub: 'VOLKEY PRIME · VK-600S N', desc: '히터 바람도, 먼지도, 소음도 없이 — 볼케이 프라임 복사열로 아침까지 촉촉하고 개운하게.' },
+    { label: '2. 임원실 프로', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: '임원실 프로', sub: 'VOLKEY PRO · VK1800N', desc: '건조함도 소음도 없이, 공간 전체를 감싸는 햇살 같은 따뜻함. 품격 있는 난방의 기준.' },
+    { label: '3. 병원 회복실', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: '병원 회복실', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: '무소음·무연소 복사열로 바람도 냄새도 없이 — 환자와 의료진, 보호자가 모두 만족하는 회복 공간.' },
+    { label: '4. 대형카페', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: '대형카페', sub: 'VOLKEY PRO · VK1800N', desc: '스탠드형·천정형 냉난방기의 바람과 소음 대신, 은은한 온기가 내려오는 쾌적한 카페.' },
+    { label: '5. 골프연습장', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: '골프연습장', sub: 'VOLKEY PRO · VK1800N', desc: '한겨울 타석 천정에 내려오는 은은한 온기 — 골퍼의 몸도, 운영자의 전기요금도 가볍게.' },
+    { label: '6. 스크린골프장', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: '스크린골프장', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: '밀폐된 스크린골프장, 바람·소음·미세먼지 없이 쾌적하게 — 헥사스톤 힐링 클린 시스템.' }
+  ];
+
+  /* ▼ 행사 팝업 사진 4장 (2026.12.17 유럽 수출 계약식 · 창립 1주년 기념식) */
+  var EVENT_PHOTOS = [
+    { src: 'assets/event20261217/event_01_signing.jpg', cap: '헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서에 서명한 뒤 계약서를 들어 보이고 있습니다.' },
+    { src: 'assets/event20261217/event_02_group.jpg', cap: '국내외 주요 인사와 파트너사 관계자 등 70여 명이 기념 촬영을 하고 있습니다.' },
+    { src: 'assets/event20261217/event_03_audience.jpg', cap: '참석자들이 행사 진행 내용을 경청하고 있습니다.' },
+    { src: 'assets/event20261217/event_04_video.jpg', cap: '참석자들이 국내외 주요 인사의 영상 축사를 시청하고 있습니다.' }
+  ];
+  var EVENT_INTERVAL = 3500; /* 3.5초 간격 자동 슬라이드 */
+
+  var HIDE_KEYS = { event: 'volkey_event_hide_until', shorts: 'volkey_shorts_hide_until' };
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var ORDER = ['event', 'shorts'];
+
+  var doc = document;
+  var body = doc.body;
+  var modal = doc.getElementById('popupModal');
+  if (!modal) return;
+  var pair = doc.getElementById('popupPair');
+  var viewport = doc.getElementById('popupViewport');
+  var tabsBox = doc.getElementById('popupTabs');
+  var dotsBox = doc.getElementById('popupDots');
+  var eventPop = doc.getElementById('eventPopup');
+  var shortsPop = doc.getElementById('shortsPopup');
+  var eventFab = doc.getElementById('eventFab');
+  var shortsFab = doc.getElementById('shortsFab');
+  var mq = window.matchMedia('(max-width: 1023px)');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    closed: { event: false, shorts: false }, /* 이번 방문에서 ✕로 닫음 */
+    shown: { event: false, shorts: false },  /* 플로팅 버튼으로 강제 다시 열기 */
+    active: 0,                               /* 보이는 팝업 중 현재 슬라이드(모바일) */
+    layerOpen: false
+  };
+  var lastFocus = null;
+
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function isMobile() { return mq.matches; }
+
+  /* ---------- 오늘 하루 보지 않기 ---------- */
+  function hiddenToday(kind) {
+    try {
+      var until = parseInt(localStorage.getItem(HIDE_KEYS[kind]) || '0', 10);
+      return until > Date.now();
+    } catch (e) { return false; }
+  }
+  function isVisible(kind) {
+    if (state.closed[kind]) return false;
+    if (state.shown[kind]) return true;
+    return !hiddenToday(kind);
+  }
+  function visibleKinds() {
+    return ORDER.filter(isVisible);
+  }
+  function currentKind() {
+    var vis = visibleKinds();
+    return vis.length ? vis[Math.min(state.active, vis.length - 1)] : null;
+  }
+
+  /* ============================================================
+     AI 쇼츠
+     ============================================================ */
+  var video = doc.getElementById('shortsVideo');
+  var dialogShorts = shortsPop;
+  var stage = shortsPop ? shortsPop.querySelector('.shorts-stage') : null;
+  var soundBtn = doc.getElementById('shortsSound');
+  var chipsBox = doc.getElementById('shortsChips');
+  var nowNo = doc.getElementById('shortsNowNo');
+  var nowTitle = doc.getElementById('shortsNowTitle');
+  var nowSub = doc.getElementById('shortsNowSub');
+  var descEl = doc.getElementById('shortsDesc');
+  var posEl = doc.getElementById('shortsPos');
+  var totalEl = doc.getElementById('shortsTotal');
+  var badgeTitle = doc.getElementById('shortsBadgeTitle');
+  var cur = 0;
+  var loaded = false;
+
+  var chipEls = [];
+  if (chipsBox) {
+    SHORTS.forEach(function (item, i) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'shorts-chip';
+      b.textContent = item.label;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { switchTo(i); });
+      chipsBox.appendChild(b);
+      chipEls.push(b);
+    });
+  }
+
+  function updateShortsUI() {
+    var s = SHORTS[cur];
+    if (s) {
+      if (nowNo) nowNo.textContent = pad2(cur + 1);
+      if (nowTitle) nowTitle.textContent = s.title || s.label;
+      if (nowSub) nowSub.textContent = s.sub || '';
+      if (descEl) descEl.textContent = s.desc || '';
+      if (posEl) posEl.textContent = pad2(cur + 1);
+      if (badgeTitle) badgeTitle.textContent = s.title || s.label;
+    }
+    if (totalEl) totalEl.textContent = pad2(SHORTS.length);
+    chipEls.forEach(function (el, i) {
+      var on = i === cur;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function syncSound() {
+    if (!soundBtn) return;
+    var on = !video.muted;
+    soundBtn.textContent = on ? '🔇 소리 끄기' : '🔊 소리 켜기';
+    soundBtn.classList.toggle('is-on', on);
+    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function tryPlay() {
+    var p = video.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        /* 소리 켠 상태에서 자동재생이 막히면 무음으로라도 재생 시작 */
+        if (!video.muted) {
+          video.muted = true;
+          syncSound();
+          var p2 = video.play();
+          if (p2 && p2.catch) p2.catch(function () {});
+        }
+      });
+    }
+  }
+
+  function shouldPlayShorts() {
+    if (!state.layerOpen || !isVisible('shorts')) return false;
+    if (isMobile() && currentKind() !== 'shorts') return false;
+    return true;
+  }
+
+  function switchTo(i) {
+    if (!SHORTS.length) return;
+    cur = ((i % SHORTS.length) + SHORTS.length) % SHORTS.length;
+    var s = SHORTS[cur];
+    loaded = true;
+    try { video.pause(); } catch (e) {}
+    video.src = s.src;
+    if (s.poster) video.poster = s.poster;
+    try { video.load(); } catch (e) {}
+    if (stage) stage.classList.remove('is-paused');
+    updateShortsUI();
+    if (shouldPlayShorts()) tryPlay();
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (video.muted) {
+        video.muted = false;
+        try { video.volume = 1; } catch (err) {}
+        if (video.paused) tryPlay();
+      } else {
+        video.muted = true;
+      }
+      syncSound();
+    });
+  }
+
+  video.addEventListener('ended', function () { switchTo(cur + 1); });
+  video.addEventListener('click', function () {
+    if (!state.layerOpen) return;
+    if (video.paused) tryPlay(); else video.pause();
+  });
+  video.addEventListener('play', function () { if (stage) stage.classList.remove('is-paused'); });
+  video.addEventListener('pause', function () { if (state.layerOpen && stage) stage.classList.add('is-paused'); });
+
+  /* ============================================================
+     행사 팝업 — 사진 4장 자동 슬라이드 (3.5초)
+     ============================================================ */
+  var evSlides = eventPop ? Array.prototype.slice.call(eventPop.querySelectorAll('.event-slide')) : [];
+  var evCap = doc.getElementById('eventCap');
+  var evDotsBox = doc.getElementById('eventDots');
+  var evPrev = eventPop ? eventPop.querySelector('.event-arrow.prev') : null;
+  var evNext = eventPop ? eventPop.querySelector('.event-arrow.next') : null;
+  var evIdx = 0;
+  var evTimer = null;
+  var evDotEls = [];
+
+  if (evDotsBox) {
+    EVENT_PHOTOS.forEach(function (p, i) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '행사 사진 ' + (i + 1) + ' 보기');
+      b.addEventListener('click', function () { evGo(i); evRestart(); });
+      evDotsBox.appendChild(b);
+      evDotEls.push(b);
+    });
+  }
+
+  function evGo(i) {
+    if (!evSlides.length) return;
+    evIdx = ((i % evSlides.length) + evSlides.length) % evSlides.length;
+    evSlides.forEach(function (sl, k) {
+      var on = k === evIdx;
+      sl.classList.toggle('is-active', on);
+      sl.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    evDotEls.forEach(function (d, k) { d.classList.toggle('is-active', k === evIdx); });
+    if (evCap && EVENT_PHOTOS[evIdx]) evCap.textContent = EVENT_PHOTOS[evIdx].cap;
+  }
+  function evStop() { if (evTimer) { clearInterval(evTimer); evTimer = null; } }
+  function evStart() {
+    if (evTimer || reduceMotion.matches || evSlides.length < 2) return;
+    evTimer = setInterval(function () { evGo(evIdx + 1); }, EVENT_INTERVAL);
+  }
+  function evRestart() { evStop(); if (shouldRunEvent()) evStart(); }
+  function shouldRunEvent() {
+    if (!state.layerOpen || !isVisible('event')) return false;
+    if (isMobile() && currentKind() !== 'event') return false;
+    return true;
+  }
+  if (evPrev) evPrev.addEventListener('click', function () { evGo(evIdx - 1); evRestart(); });
+  if (evNext) evNext.addEventListener('click', function () { evGo(evIdx + 1); evRestart(); });
+  evGo(0);
+
+  /* ============================================================
+     레이어 · 가시성 · 슬라이드 전환
+     ============================================================ */
+  var closeBtns = modal.querySelectorAll('[data-popup-close]');
+  var hideBtns = modal.querySelectorAll('[data-popup-hide]');
+  var goBtns = modal.querySelectorAll('[data-popup-go]');
+
+  function updateSlide() {
+    var vis = visibleKinds();
+    if (!vis.length) { state.active = 0; return; }
+    state.active = Math.max(0, Math.min(state.active, vis.length - 1));
+    if (pair) {
+      pair.style.setProperty('--slide', String(state.active));
+      /* 드래그 중 인라인 변환이 남아 있으면 정리 */
+      pair.style.transform = '';
+      pair.classList.remove('is-dragging');
+    }
+    goBtns.forEach(function (b) {
+      var kind = ORDER[parseInt(b.getAttribute('data-popup-go'), 10)];
+      var pos = vis.indexOf(kind);
+      var on = pos === state.active;
+      b.classList.toggle('is-active', on);
+      b.classList.toggle('is-gone', pos < 0);
+      if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (dotsBox) dotsBox.classList.toggle('is-single', vis.length < 2);
+    /* 모바일에서 화면 밖으로 밀려난 팝업은 포커스·보조기기 접근에서 제외 */
+    ORDER.forEach(function (kind) {
+      var el = kind === 'event' ? eventPop : shortsPop;
+      if (!el || !('inert' in el)) return;
+      el.inert = isMobile() && (vis.indexOf(kind) < 0 || kind !== vis[state.active]);
+    });
+  }
+
+  function applyVisibility() {
+    var vis = visibleKinds();
+    if (eventPop) eventPop.classList.toggle('is-hidden', vis.indexOf('event') < 0);
+    if (shortsPop) shortsPop.classList.toggle('is-hidden', vis.indexOf('shorts') < 0);
+    if (pair) {
+      pair.classList.toggle('only-event', vis.length === 1 && vis[0] === 'event');
+      pair.classList.toggle('only-shorts', vis.length === 1 && vis[0] === 'shorts');
+    }
+    updateSlide();
+    if (!vis.length) { closeLayer(); return; }
+    syncMedia();
+  }
+
+  function syncMedia() {
+    if (shouldPlayShorts()) {
+      if (!loaded) switchTo(cur);
+      else if (video.paused) tryPlay();
+    } else {
+      try { video.pause(); } catch (e) {}
+    }
+    if (shouldRunEvent()) evStart(); else evStop();
+  }
+
+  function openLayer() {
+    if (state.layerOpen) { applyVisibility(); return; }
+    if (!visibleKinds().length) return;
+    state.layerOpen = true;
+    lastFocus = doc.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    body.classList.add('popup-open');
+    applyVisibility();
+  }
+
+  function closeLayer() {
+    if (!state.layerOpen) return;
+    state.layerOpen = false;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    body.classList.remove('popup-open');
+    try { video.pause(); } catch (e) {}
+    evStop();
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function closeOne(kind) {
+    state.closed[kind] = true;
+    state.shown[kind] = false;
+    applyVisibility();
+  }
+
+  function hideToday(kind) {
+    try { localStorage.setItem(HIDE_KEYS[kind], String(Date.now() + DAY_MS)); } catch (e) {}
+    state.shown[kind] = false;
+    state.closed[kind] = true;
+    applyVisibility();
+  }
+
+  function reopen(kind) {
+    state.closed[kind] = false;
+    state.shown[kind] = true;
+    var vis = visibleKinds();
+    state.active = Math.max(0, vis.indexOf(kind));
+    openLayer();
+    if (pair) {
+      pair.style.transform = '';
+      pair.classList.remove('is-dragging');
+    }
+    updateSlide();
+    syncMedia();
+  }
+
+  closeBtns.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeOne(b.getAttribute('data-popup-close'));
+    });
+  });
+  hideBtns.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      hideToday(b.getAttribute('data-popup-hide'));
+    });
+  });
+  goBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var kind = ORDER[parseInt(b.getAttribute('data-popup-go'), 10)];
+      var vis = visibleKinds();
+      var pos = vis.indexOf(kind);
+      if (pos < 0) return;
+      state.active = pos;
+      updateSlide();
+      syncMedia();
+    });
+  });
+
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeLayer(); });
+  if (eventFab) eventFab.addEventListener('click', function () { reopen('event'); });
+  if (shortsFab) shortsFab.addEventListener('click', function () { reopen('shorts'); });
+
+  /* ============================================================
+     모바일 스와이프 (Pointer Events — 터치·마우스 겸용)
+     ============================================================ */
+  var drag = { active: false, id: null, startX: 0, startY: 0, dx: 0, lock: null, moved: false };
+  var suppressClick = false;
+
+  function onDown(e) {
+    if (!isMobile() || !state.layerOpen) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (visibleKinds().length < 2) return;
+    drag.active = true; drag.id = e.pointerId;
+    drag.startX = e.clientX; drag.startY = e.clientY;
+    drag.dx = 0; drag.lock = null; drag.moved = false;
+  }
+  function onMove(e) {
+    if (!drag.active || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.startX;
+    var dy = e.clientY - drag.startY;
+    if (drag.lock === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      drag.lock = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
+      if (drag.lock === 'h') {
+        pair.classList.add('is-dragging');
+        try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+    if (drag.lock !== 'h') return;
+    drag.moved = true;
+    drag.dx = dx;
+    pair.style.transform = 'translate3d(calc(' + (-state.active * 100) + '% + ' + dx + 'px),0,0)';
+    if (e.cancelable) e.preventDefault();
+  }
+  function onUp(e) {
+    if (!drag.active || e.pointerId !== drag.id) return;
+    drag.active = false;
+    if (drag.lock !== 'h') { drag.lock = null; return; }
+    var w = viewport.clientWidth || 1;
+    var threshold = Math.max(40, w * 0.16);
+    var vis = visibleKinds();
+    var next = state.active;
+    if (drag.dx < -threshold) next = Math.min(vis.length - 1, state.active + 1);
+    else if (drag.dx > threshold) next = Math.max(0, state.active - 1);
+    pair.classList.remove('is-dragging');
+    state.active = next;
+    updateSlide();
+    syncMedia();
+    drag.lock = null; drag.dx = 0;
+    if (drag.moved) {
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 350);
+    }
+  }
+  if (viewport) {
+    viewport.addEventListener('pointerdown', onDown);
+    viewport.addEventListener('pointermove', onMove);
+    viewport.addEventListener('pointerup', onUp);
+    viewport.addEventListener('pointercancel', function (e) {
+      if (!drag.active) return;
+      drag.active = false; drag.lock = null;
+      if (pair) { pair.classList.remove('is-dragging'); updateSlide(); }
+    });
+    viewport.addEventListener('click', function (e) {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+    }, true);
+  }
+
+  /* ---------- 키보드 ---------- */
+  doc.addEventListener('keydown', function (e) {
+    if (!state.layerOpen) return;
+    if (e.key === 'Escape') { closeLayer(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      var vis = visibleKinds();
+      if (isMobile() && vis.length > 1) {
+        var next = e.key === 'ArrowRight' ? Math.min(vis.length - 1, state.active + 1) : Math.max(0, state.active - 1);
+        if (next !== state.active) { state.active = next; updateSlide(); syncMedia(); }
+        e.preventDefault();
+      }
+      return;
+    }
+    if (e.key === 'Tab') {
+      var f = Array.prototype.slice.call(modal.querySelectorAll('a[href], button, video, [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return el.offsetParent !== null && !el.hasAttribute('disabled'); });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- 브레이크포인트·화면 크기 변경 ---------- */
+  function onBreakpointChange() {
+    if (pair) {
+      pair.classList.remove('is-dragging');
+      pair.style.transform = '';
+    }
+    updateSlide();
+    syncMedia();
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onBreakpointChange);
+  else if (mq.addListener) mq.addListener(onBreakpointChange);
+  window.addEventListener('resize', function () {
+    if (drag.active) return;
+    onBreakpointChange();
+  });
+
+  /* ---------- 초기화 ---------- */
+  video.muted = true; /* 자동재생은 무음으로 시작, 버튼으로 소리 켜기 */
+  syncSound();
+  updateShortsUI();
+  state.active = 0;
+  applyVisibility();
+  if (visibleKinds().length) openLayer();
+})();

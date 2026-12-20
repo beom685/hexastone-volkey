@@ -965,3 +965,32 @@ table.temp-list{min-width:0}
 .hero-slide .hs-bg.gate.deep::after{background:linear-gradient(90deg,rgba(4,9,15,.97) 0%,rgba(4,9,15,.93) 44%,rgba(4,9,15,.62) 72%,rgba(4,9,15,.34) 100%)}
 .hero-slide .hs-bg.gate.deep img{object-position:center 28%}
 @media (max-width:1240px){.hero-slide .hs-bg.gate.deep::after{background:linear-gradient(180deg,rgba(4,9,15,.95),rgba(4,9,15,.86))}}
+
+/* ---------- press release (PR CENTER 보도자료 상세) ---------- */
+#press-20261218{scroll-margin-top:110px}
+.press-release{border:1px solid var(--line);border-top:2px solid var(--gold);background:#fff;padding:40px 44px 32px;margin-bottom:36px;box-shadow:var(--shadow)}
+.press-release .pr-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.press-release .pr-date{font-size:13px;font-weight:700;color:var(--gold-3);letter-spacing:.04em}
+.press-release .pr-tag{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-3);border:1px solid rgba(200,165,92,.5);padding:3px 9px}
+.press-release .pr-title{margin-top:16px;font-size:clamp(22px,2.4vw,30px);font-weight:900;line-height:1.35;letter-spacing:-.035em;color:var(--ink)}
+.press-release .pr-sub{margin-top:12px;font-size:16.5px;font-weight:700;line-height:1.6;color:var(--ink-2)}
+.press-release .pr-meta{display:flex;flex-wrap:wrap;gap:10px 36px;margin:22px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.press-release .pr-meta div{display:flex;gap:12px;align-items:baseline}
+.press-release .pr-meta dt{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold-3)}
+.press-release .pr-meta dd{margin:0;font-size:13.5px;color:var(--muted)}
+.press-release .pr-meta a:hover{color:var(--gold-3)}
+.press-release .pr-body{margin-top:26px}
+.press-release .pr-body p{font-size:16px;line-height:1.92;color:var(--ink-2);margin-bottom:16px;word-break:keep-all}
+.press-release .pr-body p:last-child{margin-bottom:0}
+.press-release .pr-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.press-release .pr-photos figure{margin:0}
+.press-release .pr-photos a{display:block;overflow:hidden;background:var(--ivory-2);cursor:zoom-in}
+.press-release .pr-photos img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
+.press-release .pr-photos a:hover img{transform:scale(1.04)}
+.press-release .pr-photos figcaption{margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.press-release .pr-note{margin-top:22px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+@media (max-width:720px){
+  .press-release{padding:26px 20px 22px}
+  .press-release .pr-photos{grid-template-columns:1fr;gap:16px}
+  .press-release .pr-body p{font-size:15px;line-height:1.85}
+}
