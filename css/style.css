@@ -389,6 +389,8 @@ table.dark td:last-child{color:var(--gold-2)}
 .branch:hover{box-shadow:var(--shadow);transform:translateY(-4px);border-color:rgba(200,165,92,.5)}
 .branch .bimg{aspect-ratio:16/10;overflow:hidden;background:var(--ivory-2)}
 .branch .bimg img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.branch .bimg.fit{background:#fff}
+.branch .bimg.fit img{object-fit:contain}
 .branch:hover .bimg img{transform:scale(1.05)}
 .branch .bb{padding:22px 24px 24px}
 .branch h3{font-size:17px;font-weight:700;margin-bottom:6px;letter-spacing:-.02em}
