@@ -2,8 +2,9 @@
    VOLKEY POPUPS — 메인(index.html · en/index.html) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (SPECIAL EVENT)
    ② VOLKEY AI 쇼츠 6편
-   PC(≥1024px)  : 좌우 나란히 2개 팝업 + 개별 닫기/오늘 하루 보지 않기
-   모바일(<1024px): 한 화면에서 스와이프·전환 버튼·인디케이터로 전환
+   ③ HEXASTONE · VOLKEY 기업 로고송 (CORPORATE ANTHEM · 가사 동기화)
+   PC(≥1024px)  : 3개 팝업 가로 나란히 + 개별 닫기/오늘 하루 보지 않기
+   모바일(<1024px): 한 화면에서 스와이프·전환 버튼(3개)·인디케이터(3점)로 전환
    ============================================================ */
 body.popup-open{overflow:hidden}
 
@@ -22,19 +23,6 @@ body.popup-open{overflow:hidden}
 .popup-tabs{display:none}
 .popup-dots{display:none}
 .popup-viewport{width:100%;display:flex;justify-content:center}
-
-/* ---------- PC: 좌우 나란히 2개 ---------- */
-.popup-pair{
-  display:grid;
-  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
-  gap:16px;
-  width:min(1340px,100%);
-  height:min(88vh,720px);
-  align-items:center;
-  justify-content:center;
-}
-.popup-pair.only-event{grid-template-columns:min(600px,100%)}
-.popup-pair.only-shorts{grid-template-columns:min(760px,100%)}
 
 .popup-dialog{
   position:relative;display:flex;min-width:0;min-height:0;overflow:hidden;
@@ -229,6 +217,157 @@ body.popup-open{overflow:hidden}
 .shorts-more:hover{color:#fff}
 
 /* ============================================================
+   ③ 기업 로고송 팝업 (HEXASTONE · VOLKEY Corporate Anthem)
+   — 상단 뮤직 플레이어(음파·진행 바) + 하단 동기화 가사 자막
+   ============================================================ */
+.anthem-dialog{flex-direction:column;min-width:0}
+.anthem-body{
+  position:relative;display:flex;flex-direction:column;gap:11px;
+  width:100%;height:100%;min-height:0;padding:20px 20px 13px;
+}
+.anthem-head{flex:0 0 auto;padding-right:38px}
+.anthem-logo-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;min-width:0}
+.anthem-logo{display:block;flex:0 1 auto;min-width:0;height:clamp(16px,1.5vw,20px);width:auto;max-width:46%;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.anthem-badge{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  padding:5px 8px;border-radius:999px;
+  background:rgba(4,9,15,.55);border:1px solid rgba(230,205,150,.55);
+  color:var(--gold-2);font-size:9px;font-weight:700;letter-spacing:.07em;line-height:1.2;white-space:nowrap;
+}
+.anthem-title-main{
+  margin-top:12px;font-size:clamp(18px,1.5vw,22px);font-weight:900;
+  line-height:1.28;letter-spacing:-.04em;color:#fff;
+}
+.anthem-title-main em{font-style:normal;color:var(--gold-2)}
+.anthem-sub{margin-top:5px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.7)}
+
+/* 뮤직 플레이어 화면 */
+.anthem-music{
+  position:relative;flex:0 0 auto;overflow:hidden;
+  padding:11px 14px 12px;
+  border:1px solid rgba(200,165,92,.34);
+  background:
+    radial-gradient(110% 140% at 50% -30%,rgba(200,165,92,.22) 0%,rgba(200,165,92,0) 62%),
+    linear-gradient(180deg,rgba(13,29,52,.92),rgba(4,9,15,.72));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
+}
+.anthem-waves{display:flex;align-items:center;justify-content:space-between;gap:2.5px;height:38px;margin-bottom:9px}
+.anthem-waves i{
+  display:block;flex:1 1 0;min-width:2px;max-width:6px;height:100%;border-radius:3px;
+  background:linear-gradient(180deg,var(--gold-2) 0%,var(--gold) 58%,rgba(200,165,92,.22) 100%);
+  transform:scaleY(var(--h,.3));transform-origin:center;opacity:.45;
+  transition:opacity .3s ease;
+}
+.anthem-dialog.is-playing .anthem-waves i{
+  opacity:1;
+  animation:anthemWave 1.15s ease-in-out infinite;
+  animation-delay:calc(var(--d,0) * 1ms);
+}
+@keyframes anthemWave{
+  0%,100%{transform:scaleY(calc(var(--h,.3) * .32))}
+  50%{transform:scaleY(var(--h,.3))}
+}
+.anthem-ctl-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.anthem-pop-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 22px;border-radius:999px;flex:0 0 auto;
+  background:linear-gradient(135deg,#C8A55C 0%,#E6CD96 100%);
+  color:#12100A;font-size:15px;font-weight:800;letter-spacing:.005em;line-height:1;white-space:nowrap;
+  box-shadow:0 12px 26px -10px rgba(200,165,92,.85),inset 0 0 0 1px rgba(255,255,255,.4);
+  transition:filter .2s,transform .15s,box-shadow .2s;
+}
+.anthem-pop-toggle:hover{filter:brightness(1.06)}
+.anthem-pop-toggle:active{transform:translateY(1px)}
+.anthem-pop-ico{font-size:13px;line-height:1}
+.anthem-dialog.is-playing .anthem-pop-toggle{
+  box-shadow:0 12px 30px -8px rgba(200,165,92,1),0 0 0 3px rgba(200,165,92,.2),inset 0 0 0 1px rgba(255,255,255,.45);
+}
+.anthem-now{
+  display:inline-flex;align-items:center;gap:6px;min-width:0;
+  font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--gold-2);white-space:nowrap;
+  overflow:hidden;
+}
+.anthem-now-k{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--gold-2);opacity:.45}
+.anthem-dialog.is-playing .anthem-now-k{opacity:1;animation:anthemDot 1.4s ease-in-out infinite}
+@keyframes anthemDot{
+  0%,100%{box-shadow:0 0 0 0 rgba(230,205,150,.6)}
+  50%{box-shadow:0 0 0 5px rgba(230,205,150,0)}
+}
+.anthem-now-prefix{color:rgba(255,255,255,.5);font-weight:600;letter-spacing:.03em}
+.anthem-now-name{overflow:hidden;text-overflow:ellipsis}
+.anthem-progress{margin-top:10px}
+.anthem-progress-track{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.anthem-progress-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--gold-2) 100%);
+  box-shadow:0 0 10px rgba(230,205,150,.7);
+  transition:width .25s linear;
+}
+.anthem-times{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.82);
+  font-variant-numeric:tabular-nums;
+}
+.anthem-time-cur{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto}
+.anthem-times .anthem-sep{color:rgba(255,255,255,.38)}
+.anthem-times #anthemCur{color:var(--gold-2)}
+.anthem-now{justify-content:flex-end}
+
+/* 동기화 가사(자막) 영역 */
+.anthem-lyrics{
+  position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;
+  padding:2px 8px 4px 2px;margin-right:-6px;
+  border-top:1px solid rgba(200,165,92,.22);
+  scrollbar-width:thin;scrollbar-color:rgba(200,165,92,.55) transparent;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+.anthem-lyrics::-webkit-scrollbar{width:6px}
+.anthem-lyrics::-webkit-scrollbar-thumb{background:rgba(200,165,92,.45);border-radius:3px}
+.anthem-lyrics::-webkit-scrollbar-track{background:transparent}
+.anthem-lyrics-inner{padding:6px 2px 14px}
+.anthem-sec{
+  position:relative;margin:0 0 5px;padding:9px 10px 10px 12px;
+  border-left:2px solid transparent;border-radius:2px;
+  transition:background .35s ease,border-color .35s ease;
+}
+.anthem-sec h3{margin:0 0 5px}
+.anthem-sec-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;cursor:pointer;
+  font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--gold);
+  text-transform:uppercase;line-height:1.4;
+  transition:color .2s;
+}
+.anthem-sec-btn:hover{color:var(--gold-2)}
+.anthem-sec-no{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:2px 5px;border-radius:2px;background:rgba(200,165,92,.16);
+  color:var(--gold-2);font-size:9.5px;font-weight:800;letter-spacing:.06em;
+  font-variant-numeric:tabular-nums;transition:background .35s,color .35s;
+}
+.anthem-sec p{
+  margin:0;font-size:12.8px;line-height:1.72;letter-spacing:-.005em;
+  color:rgba(255,255,255,.56);transition:color .35s ease;
+}
+.anthem-sec p + p{margin-top:7px}
+.anthem-sec.is-active{
+  background:linear-gradient(90deg,rgba(200,165,92,.16) 0%,rgba(200,165,92,.02) 100%);
+  border-left-color:var(--gold);
+}
+.anthem-sec.is-active .anthem-sec-btn{color:var(--gold-2)}
+.anthem-sec.is-active p{color:#fff}
+.anthem-sec.is-active .anthem-sec-no{background:linear-gradient(135deg,#C8A55C,#E6CD96);color:#12100A}
+
+.anthem-foot{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:7px;border-top:1px solid rgba(255,255,255,.1);
+}
+.anthem-credit{
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.45);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.anthem-foot .popup-hide-today{flex:0 0 auto}
+
+/* ============================================================
    우측 하단 플로팅 버튼 (맨 위로 버튼과 겹치지 않게 그 위에 적층)
    ============================================================ */
 .floating-fabs{
@@ -254,22 +393,67 @@ body.popup-open{overflow:hidden}
 }
 body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
 
-/* ---------- 좁은 PC(1024~1199px): 간격·글자 축소 ---------- */
-@media (min-width:1024px) and (max-width:1199px){
-  .popup-pair{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:12px;height:min(88vh,680px)}
-  .shorts-info{padding:26px 18px 18px}
-  .shorts-lead,.shorts-desc{display:none}
-  .shorts-title{font-size:22px}
-  .shorts-now{margin-top:12px}
-  .shorts-chips{grid-template-columns:1fr;gap:6px;margin-top:12px}
-  .shorts-chip{min-height:32px;padding:5px 10px;font-size:12px}
-  .shorts-actions{flex-direction:column;align-items:flex-start;gap:4px;padding-top:12px}
-  .shorts-actions .popup-hide-today{order:1}
-  .event-body{padding:12px 14px}
-  .event-title{font-size:15px}
-  .event-summary{font-size:11.5px}
-  .event-cta{padding:9px 13px;font-size:12.5px}
+/* ============================================================
+   PC (≥1024px) — 3개 팝업 가로 나란히 (겹침·이탈·가로 넘침 없음)
+   ============================================================ */
+@media (min-width:1024px){
+  .popup-pair{
+    --ph:clamp(520px,72vh,648px);          /* 팝업 높이(뷰포트 90vh 이내) */
+    --sw:clamp(230px,18.5vw,270px);        /* 쇼츠 정보 패널 폭 */
+    display:flex;align-items:center;justify-content:center;
+    gap:clamp(8px,1vw,16px);
+    width:min(1360px,100%);height:var(--ph);
+    transform:none;
+  }
+  .popup-dialog{flex:0 1 auto}
+  .event-dialog{flex:0 1 clamp(285px,24vw,345px);width:clamp(285px,24vw,345px);height:auto}
+  .shorts-dialog{
+    flex:0 0 auto;height:100%;
+    width:calc(var(--ph) * 0.5625 + var(--sw));
+    grid-template-columns:calc(var(--ph) * 0.5625) var(--sw);
+  }
+  .anthem-dialog{flex:0 1 clamp(310px,25.5vw,367px);width:clamp(310px,25.5vw,367px);height:100%}
+
+  .popup-pair.only-event .event-dialog{flex-basis:min(500px,100%);width:min(500px,100%)}
+  .popup-pair.only-shorts .shorts-dialog{flex-basis:auto}
+  .popup-pair.only-anthem .anthem-dialog{flex-basis:min(470px,100%);width:min(470px,100%)}
+
+  /* 3열 폭에 맞춘 쇼츠 정보 패널 압축 */
+  .shorts-info{padding:clamp(22px,3.2vh,34px) clamp(14px,1.25vw,22px) 20px}
+  .shorts-head{padding-right:34px}
+  .shorts-eyebrow{font-size:10px;letter-spacing:.24em}
+  .shorts-eyebrow::before{width:18px}
+  .shorts-title{margin-top:11px;font-size:clamp(19px,1.55vw,26px)}
+  .shorts-lead{margin-top:9px;font-size:12px;line-height:1.6}
+  .shorts-now{margin-top:13px;padding:9px 10px;gap:10px}
+  .shorts-now-no{font-size:22px}
+  .shorts-now strong{font-size:13.5px}
+  .shorts-now span{font-size:9.5px;letter-spacing:.07em}
+  .shorts-desc{margin-top:10px;font-size:12px;line-height:1.62;min-height:0}
+  .shorts-chips{margin-top:12px;gap:6px}
+  .shorts-chip{min-height:34px;padding:5px 8px;font-size:11.5px}
+  .shorts-actions{padding-top:12px;gap:4px 8px}
+  .shorts-more{font-size:11.5px}
+  .shorts-info .popup-hide-today{font-size:11.5px;padding:6px 0}
+
+  /* 3열 폭에 맞춘 행사 팝업 압축 */
+  .event-body{padding:13px 16px 12px;gap:7px}
+  .event-title{font-size:clamp(15.5px,1.3vw,19px)}
+  .event-summary{font-size:11.5px;line-height:1.58}
+  .event-actions{gap:8px}
+  .event-cta{padding:9px 14px;font-size:12.5px}
+  .event-actions .popup-hide-today{font-size:11.5px}
 }
+
+/* 높이가 낮은 PC(≤840px, 예: 1280×800): 쇼츠 소개 문단을 접어 칩·버튼이 스크롤 없이 보이게 */
+@media (min-width:1024px) and (max-height:840px){
+  .shorts-lead,.shorts-desc{display:none}
+}
+
+/* ---------- 좁은 PC(1024~1279px): 3열 배치를 비율 그대로 축소(zoom)해 겹침·넘침 없이 표시 ---------- */
+@media (min-width:1024px) and (max-width:1099px){ .popup-pair{zoom:.78} }
+@media (min-width:1100px) and (max-width:1199px){ .popup-pair{zoom:.86} }
+@media (min-width:1200px) and (max-width:1279px){ .popup-pair{zoom:.94} }
 
 /* ---------- 모바일/태블릿(<1024px): 스와이프·전환 ---------- */
 @media (max-width:1023px){
@@ -278,10 +462,10 @@ body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
 
   .popup-tabs{display:flex;gap:6px;width:100%;margin-bottom:8px;flex:0 0 auto}
   .popup-tab{
-    flex:1 1 0;min-width:0;height:40px;padding:0 8px;border-radius:999px;
+    flex:1 1 0;min-width:0;height:40px;padding:0 6px;border-radius:999px;
     display:inline-flex;align-items:center;justify-content:center;gap:4px;
     border:1px solid rgba(200,165,92,.4);background:rgba(6,16,31,.88);
-    color:rgba(255,255,255,.74);font-size:12px;font-weight:700;letter-spacing:-.02em;
+    color:rgba(255,255,255,.74);font-size:12.5px;font-weight:700;letter-spacing:-.02em;
     white-space:nowrap;overflow:hidden;transition:background .2s,color .2s;
   }
   .popup-tab.is-active{background:linear-gradient(135deg,#C8A55C,#E6CD96);color:#12100A;border-color:transparent}
@@ -299,7 +483,7 @@ body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
     will-change:transform;
   }
   .popup-pair.is-dragging{transition:none}
-  .popup-pair.only-event,.popup-pair.only-shorts{display:flex}
+  .popup-pair.only-event,.popup-pair.only-shorts,.popup-pair.only-anthem{display:flex}
   .popup-dialog{flex:0 0 100%;width:100%;height:100%;max-height:none;transform:none}
 
   /* 행사 팝업(모바일) */
@@ -333,7 +517,27 @@ body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
   .popup-dialog .shorts-badge{left:10px;top:10px;font-size:11px;padding:6px 10px}
   .popup-x{top:10px;right:10px;width:36px;height:36px}
 
-  /* 인디케이터 점 2개 */
+  /* 기업 로고송 팝업(모바일) */
+  .anthem-dialog{display:flex}
+  .anthem-body{padding:15px 13px calc(10px + env(safe-area-inset-bottom,0px));gap:9px}
+  .anthem-head{padding-right:44px}
+  .anthem-logo{height:18px;max-width:46%}
+  .anthem-badge{font-size:8.5px;padding:4px 8px;letter-spacing:.06em}
+  .anthem-title-main{font-size:19px;margin-top:9px}
+  .anthem-sub{font-size:11.5px;margin-top:4px}
+  .anthem-music{padding:10px 11px 11px}
+  .anthem-waves{height:30px;margin-bottom:8px}
+  .anthem-pop-toggle{height:44px;padding:0 18px;font-size:14px}
+  .anthem-now{font-size:10px}
+  .anthem-now-prefix{display:none}
+  .anthem-progress{margin-top:9px}
+  .anthem-lyrics{padding-right:8px}
+  .anthem-sec{padding:8px 8px 9px 10px}
+  .anthem-sec p{font-size:13px;line-height:1.7}
+  .anthem-credit{display:none}
+  .anthem-foot{justify-content:flex-end;padding-top:5px}
+
+  /* 인디케이터 점 3개 */
   .popup-dots{display:flex;gap:7px;justify-content:center;align-items:center;padding:9px 0 1px;flex:0 0 auto}
   .popup-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .25s,background .25s}
   .popup-dots button.is-active{width:22px;border-radius:999px;background:var(--gold)}
@@ -347,4 +551,7 @@ body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
   .popup-modal,.popup-dialog,.shorts-fab{transition:none}
   .shorts-sound{animation:none}
   .event-slide{transition:none}
+  .anthem-dialog.is-playing .anthem-waves i,
+  .anthem-dialog.is-playing .anthem-now-k{animation:none}
+  .anthem-progress-fill{transition:none}
 }

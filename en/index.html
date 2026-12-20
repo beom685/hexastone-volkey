@@ -441,8 +441,9 @@
   <div class="popup-shell" id="popupShell">
     <!-- Mobile tabs -->
     <div class="popup-tabs" id="popupTabs" role="tablist" aria-label="Switch popup">
-      <button class="popup-tab" type="button" role="tab" data-popup-go="0" aria-selected="true"><span aria-hidden="true">◀</span> 🏆 Export · 1st Anniversary</button>
-      <button class="popup-tab" type="button" role="tab" data-popup-go="1" aria-selected="false">🎬 AI Shorts <span aria-hidden="true">▶</span></button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="0" aria-selected="true">🏆 Event</button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="1" aria-selected="false">🎬 Shorts</button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="2" aria-selected="false">🎼 Anthem</button>
     </div>
 
     <div class="popup-viewport" id="popupViewport">
@@ -504,6 +505,64 @@
           </div>
         </section>
 
+        <!-- ③ HEXASTONE · VOLKEY Corporate Anthem (music player + synced lyrics) -->
+        <section class="popup-dialog anthem-dialog" id="anthemPopup" role="dialog" aria-modal="true" aria-labelledby="anthemTitle" aria-hidden="true">
+          <button class="popup-x" type="button" data-popup-close="anthem" aria-label="Close Corporate Anthem popup">&#10005;</button>
+          <div class="anthem-body">
+            <div class="anthem-head">
+              <div class="anthem-logo-row">
+                <img class="anthem-logo" src="../assets/img/logo_en_white.png" alt="HEXASTONE Co., Ltd." width="1600" height="270">
+                <span class="anthem-badge">CORPORATE ANTHEM</span>
+              </div>
+              <h2 class="anthem-title-main" id="anthemTitle">HEXASTONE · VOLKEY <em>Corporate Anthem</em></h2>
+              <p class="anthem-sub">Classical Full Orchestra &amp; Mixed Choir (2m 14s)</p>
+            </div>
+
+            <!-- Music player screen: live wave, play/pause, progress bar -->
+            <div class="anthem-music">
+              <div class="anthem-waves" id="anthemWaves" aria-hidden="true"></div>
+              <div class="anthem-ctl-row">
+                <button class="anthem-pop-toggle" id="anthemPopupToggle" type="button" aria-pressed="false" aria-label="Play HEXASTONE Corporate Anthem">
+                  <span class="anthem-pop-ico" aria-hidden="true">▶</span><span class="anthem-pop-label" id="anthemPopupLabel">Play Anthem</span>
+                </button>
+              </div>
+              <div class="anthem-progress" id="anthemProgress" role="progressbar" aria-label="Corporate Anthem playback progress" aria-valuemin="0" aria-valuemax="134" aria-valuenow="0">
+                <div class="anthem-progress-track"><div class="anthem-progress-fill" id="anthemProgressFill"></div></div>
+                <div class="anthem-times"><span class="anthem-time-cur"><span id="anthemCur">0:00</span> <span class="anthem-sep" aria-hidden="true">/</span> <span id="anthemDur">2:14</span></span><span class="anthem-now"><span class="anthem-now-k" aria-hidden="true"></span><span class="anthem-now-prefix">Now playing</span> <span class="anthem-now-name" id="anthemNow" aria-live="polite">Verse 1</span></span></div>
+              </div>
+            </div>
+
+            <!-- Full lyrics (captions): current section highlighted in gold & auto-scrolled with playback; free scrolling allowed -->
+            <div class="anthem-lyrics" id="anthemLyrics" tabindex="0" aria-label="Corporate Anthem full lyrics — select a section title to jump to that section">
+              <div class="anthem-lyrics-inner">
+                <section class="anthem-sec" data-sec="0">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">01</span>[Verse 1]</button></h3>
+                  <p>A precious, sacred light born deep within nature<br>Through HEXASTONE's breath, VOLKEY's technology awakens<br>Shining upon the future of our blue Earth and all humanity</p>
+                  <p>Environment and health, food and energy together<br>The one and only material uniting all in harmony</p>
+                </section>
+                <section class="anthem-sec" data-sec="1">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">02</span>[Chorus]</button></h3>
+                  <p>HEXASTONE, VOLKEY — Light Energy of Life<br>Protecting our planet's environment, restoring human health<br>Bringing abundant harvests to solve tomorrow's hunger<br>Stopping viruses and infection, a power that guards the world<br>The one material on Earth that builds a brand-new future</p>
+                </section>
+                <section class="anthem-sec" data-sec="2">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">03</span>[Verse 2]</button></h3>
+                  <p>Beyond harsh winds and winter cold, a land where life flourishes<br>Pure breath and gentle warmth embrace the whole wide world</p>
+                </section>
+                <section class="anthem-sec" data-sec="3">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">04</span>[Bridge &amp; Finale]</button></h3>
+                  <p>Only one, a great answer gifted by nature<br>Toward a tomorrow where Earth and humanity smile as one</p>
+                  <p>HEXASTONE, VOLKEY — Light Energy of Life<br>Uniting environment, health, food, and energy as one<br>Stopping viruses and infection, a light that guards all life<br>HEXASTONE VOLKEY builds humanity's new future</p>
+                </section>
+              </div>
+            </div>
+
+            <div class="anthem-foot">
+              <span class="anthem-credit">🎼 HEXASTONE · VOLKEY</span>
+              <button class="popup-hide-today" type="button" data-popup-hide="anthem">Don&#39;t show today</button>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
 
@@ -511,6 +570,7 @@
     <div class="popup-dots" id="popupDots" role="group" aria-label="Popup indicators">
       <button type="button" data-popup-go="0" aria-label="Show export &amp; 1st anniversary popup"></button>
       <button type="button" data-popup-go="1" aria-label="Show AI Shorts popup"></button>
+      <button type="button" data-popup-go="2" aria-label="Show Corporate Anthem popup"></button>
     </div>
   </div>
 </div>

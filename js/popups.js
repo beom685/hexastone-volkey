@@ -2,9 +2,11 @@
    VOLKEY POPUPS — 메인(index.html / en/index.html) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 4장 자동 슬라이드)
    ② VOLKEY AI 쇼츠 6편 (9:16 자동재생·소리 켜기·이어보기)
-   PC(≥1024px): 좌우 나란히 2개 / 모바일(<1024px): 스와이프·전환 버튼·인디케이터
+   ③ HEXASTONE · VOLKEY 기업 로고송 (오디오 제어·진행 바·동기화 가사는 js/anthem.js 담당)
+   PC(≥1024px): 3개 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(3개)·인디케이터(3점)
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
    언어는 <html lang="ko|en">을 감지해 국문/영문 문구·자산 경로를 자동 분기한다.
+   외부(js/anthem.js)에서는 window.VolkeyPopups.openAnthem() / reopen(kind)로 팝업을 연다.
    ============================================================ */
 (function () {
   'use strict';
@@ -58,9 +60,9 @@
   ];
   var EVENT_INTERVAL = 3500; /* 3.5초 간격 자동 슬라이드 */
 
-  var HIDE_KEYS = { event: 'volkey_event_hide_until', shorts: 'volkey_shorts_hide_until' };
+  var HIDE_KEYS = { event: 'volkey_event_hide_until', shorts: 'volkey_shorts_hide_until', anthem: 'volkey_anthem_popup_hide_until' };
   var DAY_MS = 24 * 60 * 60 * 1000;
-  var ORDER = ['event', 'shorts'];
+  var ORDER = ['event', 'shorts', 'anthem'];
 
   var doc = document;
   var body = doc.body;
@@ -72,6 +74,8 @@
   var dotsBox = doc.getElementById('popupDots');
   var eventPop = doc.getElementById('eventPopup');
   var shortsPop = doc.getElementById('shortsPopup');
+  var anthemPop = doc.getElementById('anthemPopup');
+  var POPS = { event: eventPop, shorts: shortsPop, anthem: anthemPop };
   var eventFab = doc.getElementById('eventFab');
   var shortsFab = doc.getElementById('shortsFab');
   var mq = window.matchMedia('(max-width: 1023px)');
@@ -79,8 +83,8 @@
 
   /* ---------- 상태 ---------- */
   var state = {
-    closed: { event: false, shorts: false }, /* 이번 방문에서 ✕로 닫음 */
-    shown: { event: false, shorts: false },  /* 플로팅 버튼으로 강제 다시 열기 */
+    closed: { event: false, shorts: false, anthem: false }, /* 이번 방문에서 ✕로 닫음 */
+    shown: { event: false, shorts: false, anthem: false },  /* 플로팅 버튼으로 강제 다시 열기 */
     active: 0,                               /* 보이는 팝업 중 현재 슬라이드(모바일) */
     layerOpen: false
   };
@@ -301,7 +305,7 @@
     if (dotsBox) dotsBox.classList.toggle('is-single', vis.length < 2);
     /* 모바일에서 화면 밖으로 밀려난 팝업은 포커스·보조기기 접근에서 제외 */
     ORDER.forEach(function (kind) {
-      var el = kind === 'event' ? eventPop : shortsPop;
+      var el = POPS[kind];
       if (!el || !('inert' in el)) return;
       el.inert = isMobile() && (vis.indexOf(kind) < 0 || kind !== vis[state.active]);
     });
@@ -311,9 +315,11 @@
     var vis = visibleKinds();
     if (eventPop) eventPop.classList.toggle('is-hidden', vis.indexOf('event') < 0);
     if (shortsPop) shortsPop.classList.toggle('is-hidden', vis.indexOf('shorts') < 0);
+    if (anthemPop) anthemPop.classList.toggle('is-hidden', vis.indexOf('anthem') < 0);
     if (pair) {
       pair.classList.toggle('only-event', vis.length === 1 && vis[0] === 'event');
       pair.classList.toggle('only-shorts', vis.length === 1 && vis[0] === 'shorts');
+      pair.classList.toggle('only-anthem', vis.length === 1 && vis[0] === 'anthem');
     }
     updateSlide();
     if (!vis.length) { closeLayer(); return; }
@@ -408,6 +414,13 @@
   modal.addEventListener('click', function (e) { if (e.target === modal) closeLayer(); });
   if (eventFab) eventFab.addEventListener('click', function () { reopen('event'); });
   if (shortsFab) shortsFab.addEventListener('click', function () { reopen('shorts'); });
+
+  /* 외부(js/anthem.js 미니 플레이어 등)에서 팝업을 열 때 사용하는 공용 API */
+  window.VolkeyPopups = {
+    reopen: reopen,
+    openAnthem: function () { reopen('anthem'); },
+    close: closeLayer
+  };
 
   /* ============================================================
      모바일 스와이프 (Pointer Events — 터치·마우스 겸용)

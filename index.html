@@ -447,13 +447,14 @@
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg></button>
-<!-- ===== VOLKEY POPUPS — ① 유럽 7개국 수출·창립 1주년 기념식 ② AI 쇼츠 (PC 나란히 2개 · 모바일 스와이프) ===== -->
+<!-- ===== VOLKEY POPUPS — ① 유럽 7개국 수출·창립 1주년 기념식 ② AI 쇼츠 ③ 기업 로고송 (PC 나란히 3개 · 모바일 스와이프) ===== -->
 <div class="popup-modal" id="popupModal" aria-hidden="true">
   <div class="popup-shell" id="popupShell">
     <!-- 모바일 전용 전환 버튼 -->
     <div class="popup-tabs" id="popupTabs" role="tablist" aria-label="팝업 전환">
-      <button class="popup-tab" type="button" role="tab" data-popup-go="0" aria-selected="true"><span aria-hidden="true">◀</span> 🏆 수출·1주년 행사</button>
-      <button class="popup-tab" type="button" role="tab" data-popup-go="1" aria-selected="false">🎬 AI 쇼츠 <span aria-hidden="true">▶</span></button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="0" aria-selected="true">🏆 행사</button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="1" aria-selected="false">🎬 쇼츠</button>
+      <button class="popup-tab" type="button" role="tab" data-popup-go="2" aria-selected="false">🎼 로고송</button>
     </div>
 
     <div class="popup-viewport" id="popupViewport">
@@ -515,6 +516,64 @@
           </div>
         </section>
 
+        <!-- ③ HEXASTONE · VOLKEY 기업 로고송 (뮤직 플레이어 화면 + 동기화 가사 자막) -->
+        <section class="popup-dialog anthem-dialog" id="anthemPopup" role="dialog" aria-modal="true" aria-labelledby="anthemTitle" aria-hidden="true">
+          <button class="popup-x" type="button" data-popup-close="anthem" aria-label="기업 로고송 팝업 닫기">&#10005;</button>
+          <div class="anthem-body">
+            <div class="anthem-head">
+              <div class="anthem-logo-row">
+                <img class="anthem-logo" src="assets/img/logo_kr_white.png" alt="주식회사 헥사스톤" width="1600" height="381">
+                <span class="anthem-badge">CORPORATE ANTHEM · 2026</span>
+              </div>
+              <h2 class="anthem-title-main" id="anthemTitle">헥사스톤 · 볼케이 <em>기업 로고송</em></h2>
+              <p class="anthem-sub">클래식 풀 오케스트라 · 혼성 합창 (2분 18초)</p>
+            </div>
+
+            <!-- 뮤직 플레이어 화면: 실시간 음파 + ▶/⏸ 버튼 + 진행 바 -->
+            <div class="anthem-music">
+              <div class="anthem-waves" id="anthemWaves" aria-hidden="true"></div>
+              <div class="anthem-ctl-row">
+                <button class="anthem-pop-toggle" id="anthemPopupToggle" type="button" aria-pressed="false" aria-label="헥사스톤 기업 로고송 듣기">
+                  <span class="anthem-pop-ico" aria-hidden="true">▶</span><span class="anthem-pop-label" id="anthemPopupLabel">로고송 듣기</span>
+                </button>
+              </div>
+              <div class="anthem-progress" id="anthemProgress" role="progressbar" aria-label="기업 로고송 재생 진행" aria-valuemin="0" aria-valuemax="138" aria-valuenow="0">
+                <div class="anthem-progress-track"><div class="anthem-progress-fill" id="anthemProgressFill"></div></div>
+                <div class="anthem-times"><span class="anthem-time-cur"><span id="anthemCur">0:00</span> <span class="anthem-sep" aria-hidden="true">/</span> <span id="anthemDur">2:18</span></span><span class="anthem-now"><span class="anthem-now-k" aria-hidden="true"></span><span class="anthem-now-prefix">지금 재생</span> <span class="anthem-now-name" id="anthemNow" aria-live="polite">1절</span></span></div>
+              </div>
+            </div>
+
+            <!-- 가사 전문(자막): 재생 시간에 맞춰 현재 구간 골드 하이라이트 + 자동 스크롤, 자유 스크롤 가능 -->
+            <div class="anthem-lyrics" id="anthemLyrics" tabindex="0" aria-label="기업 로고송 가사 전문 — 구간 제목을 누르면 해당 구간으로 이동합니다">
+              <div class="anthem-lyrics-inner">
+                <section class="anthem-sec" data-sec="0">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">01</span>[1절]</button></h3>
+                  <p>깊은 자연이 품어 온 귀하고 소중한 빛<br>헥사스톤의 숨결 위에 볼케이의 기술이 깨어나<br>푸른 지구의 내일과 인류의 삶을 비추네</p>
+                  <p>환경과 건강, 식량과 에너지까지<br>하나의 길로 아우르는 세상에 유일한 소재</p>
+                </section>
+                <section class="anthem-sec" data-sec="1">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">02</span>[후렴]</button></h3>
+                  <p>헥사스톤, 볼케이 — 생명의 빛 에너지<br>지구의 환경을 지키고 인류의 건강을 되살리며<br>풍요로운 식량으로 내일의 먹거리를 여네<br>바이러스와 감염을 막아 세상을 지키는 힘<br>지구의 단 하나의 소재가 새로운 미래를 만들어 갑니다</p>
+                </section>
+                <section class="anthem-sec" data-sec="2">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">03</span>[2절]</button></h3>
+                  <p>거친 바람과 추위를 넘어 생명이 자라나는 땅<br>깨끗한 숨결, 따뜻한 온기가 온 세상을 감싸 안네</p>
+                </section>
+                <section class="anthem-sec" data-sec="3">
+                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">04</span>[브릿지 · 피날레]</button></h3>
+                  <p>오직 하나, 자연에서 온 위대한 해답<br>인류와 지구가 함께 숨 쉬는 내일을 향해</p>
+                  <p>헥사스톤, 볼케이 — 생명의 빛 에너지<br>환경과 건강, 식량과 에너지를 하나로 잇는 힘<br>바이러스와 감염을 막아 생명을 지키는 빛<br>헥사스톤 볼케이가 인류의 새로운 미래를 만들어 갑니다</p>
+                </section>
+              </div>
+            </div>
+
+            <div class="anthem-foot">
+              <span class="anthem-credit">🎼 HEXASTONE · VOLKEY</span>
+              <button class="popup-hide-today" type="button" data-popup-hide="anthem">오늘 하루 보지 않기</button>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
 
@@ -522,6 +581,7 @@
     <div class="popup-dots" id="popupDots" role="group" aria-label="팝업 인디케이터">
       <button type="button" data-popup-go="0" aria-label="수출·1주년 행사 팝업 보기"></button>
       <button type="button" data-popup-go="1" aria-label="AI 쇼츠 팝업 보기"></button>
+      <button type="button" data-popup-go="2" aria-label="기업 로고송 팝업 보기"></button>
     </div>
   </div>
 </div>
