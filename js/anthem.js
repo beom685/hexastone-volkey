@@ -462,6 +462,19 @@
   }
 
   /* ---------- 초기화 ---------- */
+  /* 로고송 팝업 배경 영상(무음 루프): 모션 최소화 설정이면 멈추고, 아니면 재생 보장 */
+  var bgVideo = doc.getElementById('anthemBgVideo');
+  if (bgVideo) {
+    bgVideo.muted = true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try { bgVideo.pause(); } catch (e) {}
+    } else if (bgVideo.paused) {
+      var bgPlay = null;
+      try { bgPlay = bgVideo.play(); } catch (e) { bgPlay = null; }
+      if (bgPlay && bgPlay.catch) bgPlay.catch(function () {});
+    }
+  }
+
   /* 초기 가사 하이라이트: 1절 */
   if (secEls.length) setActiveSection(0, { scroll: false });
   updateUI();

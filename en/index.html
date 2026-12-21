@@ -518,8 +518,11 @@
               <p class="anthem-sub">Classical Full Orchestra &amp; Mixed Choir (2m 14s)</p>
             </div>
 
-            <!-- Music player screen: live wave, play/pause, progress bar -->
+            <!-- Music player screen: cinematic background film (silent loop) + live wave, play/pause, progress bar -->
             <div class="anthem-music">
+              <video class="anthem-bg" id="anthemBgVideo" autoplay muted loop playsinline preload="auto" poster="../assets/video/anthem_bg_poster.jpg" aria-hidden="true" tabindex="-1">
+                <source src="../assets/video/anthem_bg.mp4" type="video/mp4">
+              </video>
               <div class="anthem-waves" id="anthemWaves" aria-hidden="true"></div>
               <div class="anthem-ctl-row">
                 <button class="anthem-pop-toggle" id="anthemPopupToggle" type="button" aria-pressed="false" aria-label="Play HEXASTONE Corporate Anthem">

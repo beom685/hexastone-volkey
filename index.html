@@ -529,8 +529,11 @@
               <p class="anthem-sub">클래식 풀 오케스트라 · 혼성 합창 (2분 18초)</p>
             </div>
 
-            <!-- 뮤직 플레이어 화면: 실시간 음파 + ▶/⏸ 버튼 + 진행 바 -->
+            <!-- 뮤직 플레이어 화면: 시네마틱 배경 영상(무음 루프) + 실시간 음파 + ▶/⏸ 버튼 + 진행 바 -->
             <div class="anthem-music">
+              <video class="anthem-bg" id="anthemBgVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/anthem_bg_poster.jpg" aria-hidden="true" tabindex="-1">
+                <source src="assets/video/anthem_bg.mp4" type="video/mp4">
+              </video>
               <div class="anthem-waves" id="anthemWaves" aria-hidden="true"></div>
               <div class="anthem-ctl-row">
                 <button class="anthem-pop-toggle" id="anthemPopupToggle" type="button" aria-pressed="false" aria-label="헥사스톤 기업 로고송 듣기">
