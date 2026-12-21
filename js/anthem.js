@@ -464,15 +464,27 @@
   /* ---------- 초기화 ---------- */
   /* 로고송 팝업 배경 영상(무음 루프): 모션 최소화 설정이면 멈추고, 아니면 재생 보장 */
   var bgVideo = doc.getElementById('anthemBgVideo');
-  if (bgVideo) {
-    bgVideo.muted = true;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      try { bgVideo.pause(); } catch (e) {}
-    } else if (bgVideo.paused) {
+  var bgReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function bgVideoPlay() {
+    if (!bgVideo || bgReduce) return;
+    if (bgVideo.paused) {
       var bgPlay = null;
       try { bgPlay = bgVideo.play(); } catch (e) { bgPlay = null; }
       if (bgPlay && bgPlay.catch) bgPlay.catch(function () {});
     }
+  }
+  if (bgVideo) {
+    bgVideo.muted = true;
+    if (bgReduce) { try { bgVideo.pause(); } catch (e) {} }
+    else bgVideoPlay();
+  }
+  /* 팝업 레이어가 닫혀 있는 동안에는 배경 영상도 멈춰 배터리·CPU를 아끼고, 다시 열리면 재생한다 */
+  if (bgVideo && popupModal && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (bgReduce) return;
+      if (popupModal.classList.contains('open')) bgVideoPlay();
+      else if (!bgVideo.paused) { try { bgVideo.pause(); } catch (e) {} }
+    }).observe(popupModal, { attributes: true, attributeFilter: ['class'] });
   }
 
   /* 초기 가사 하이라이트: 1절 */
