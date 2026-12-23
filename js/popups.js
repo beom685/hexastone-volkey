@@ -1,7 +1,7 @@
 /* ============================================================
    VOLKEY POPUPS — 메인(index.html / en/index.html) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 4장 자동 슬라이드)
-   ② VOLKEY AI 쇼츠 6편 (9:16 자동재생·소리 켜기·이어보기)
+   ② VOLKEY AI 쇼츠 7편 (9:16 자동재생·소리 켜기·이어보기)
    ③ HEXASTONE · VOLKEY 기업 로고송 (오디오 제어·진행 바·동기화 가사는 js/anthem.js 담당)
    PC(≥1024px): 3개 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(3개)·인디케이터(3점)
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
@@ -29,20 +29,22 @@
      예) { label: '7. 새 편 제목', src: 'assets/shorts/07_xxx.mp4', poster: 'assets/shorts/07_xxx.jpg', title: '새 편 제목', sub: 'VOLKEY WARMER · 모델명', desc: '한 줄 소개.' }
      ──────────────────────────────────────────────────────── */
   var SHORTS_KO = [
-    { label: '1. 가정용 프라임', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: '가정용 프라임', sub: 'VOLKEY PRIME · VK-600S N', desc: '히터 바람도, 먼지도, 소음도 없이 — 볼케이 프라임 복사열로 아침까지 촉촉하고 개운하게.' },
-    { label: '2. 임원실 프로', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: '임원실 프로', sub: 'VOLKEY PRO · VK1800N', desc: '건조함도 소음도 없이, 공간 전체를 감싸는 햇살 같은 따뜻함. 품격 있는 난방의 기준.' },
-    { label: '3. 병원 회복실', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: '병원 회복실', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: '무소음·무연소 복사열로 바람도 냄새도 없이 — 환자와 의료진, 보호자가 모두 만족하는 회복 공간.' },
-    { label: '4. 대형카페', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: '대형카페', sub: 'VOLKEY PRO · VK1800N', desc: '스탠드형·천정형 냉난방기의 바람과 소음 대신, 은은한 온기가 내려오는 쾌적한 카페.' },
-    { label: '5. 골프연습장', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: '골프연습장', sub: 'VOLKEY PRO · VK1800N', desc: '한겨울 타석 천정에 내려오는 은은한 온기 — 골퍼의 몸도, 운영자의 전기요금도 가볍게.' },
-    { label: '6. 스크린골프장', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: '스크린골프장', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: '밀폐된 스크린골프장, 바람·소음·미세먼지 없이 쾌적하게 — 헥사스톤 힐링 클린 시스템.' }
+    { label: '1. 통합 쇼츠', src: 'assets/shorts/00_sig_max_healing.mp4', poster: 'assets/shorts/00_sig_max_healing.jpg', title: '시그니처·맥스·힐링 라운지 (통합)', sub: '거실 · 산업현장 · 바디케어', desc: '시그니처의 거실, 맥스의 산업현장, 힐링 라운지의 바디케어 — VOLKEY WARMER가 지키는 세 가지 공간을 한 편에 담았습니다.' },
+    { label: '2. 가정용 프라임', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: '가정용 프라임', sub: 'VOLKEY PRIME · VK-600S N', desc: '히터 바람도, 먼지도, 소음도 없이 — 볼케이 프라임 복사열로 아침까지 촉촉하고 개운하게.' },
+    { label: '3. 임원실 프로', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: '임원실 프로', sub: 'VOLKEY PRO · VK1800N', desc: '건조함도 소음도 없이, 공간 전체를 감싸는 햇살 같은 따뜻함. 품격 있는 난방의 기준.' },
+    { label: '4. 병원 회복실', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: '병원 회복실', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: '무소음·무연소 복사열로 바람도 냄새도 없이 — 환자와 의료진, 보호자가 모두 만족하는 회복 공간.' },
+    { label: '5. 대형카페', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: '대형카페', sub: 'VOLKEY PRO · VK1800N', desc: '스탠드형·천정형 냉난방기의 바람과 소음 대신, 은은한 온기가 내려오는 쾌적한 카페.' },
+    { label: '6. 골프연습장', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: '골프연습장', sub: 'VOLKEY PRO · VK1800N', desc: '한겨울 타석 천정에 내려오는 은은한 온기 — 골퍼의 몸도, 운영자의 전기요금도 가볍게.' },
+    { label: '7. 스크린골프장', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: '스크린골프장', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: '밀폐된 스크린골프장, 바람·소음·미세먼지 없이 쾌적하게 — 헥사스톤 힐링 클린 시스템.' }
   ];
   var SHORTS_EN = [
-    { label: '1. Home Prime', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: 'Home Prime', sub: 'VOLKEY PRIME · VK-600S N', desc: 'No heater drafts, no dust, no noise — VOLKEY PRIME radiant warmth keeps you comfortably fresh until morning.' },
-    { label: '2. Office Pro', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: 'Executive Office Pro', sub: 'VOLKEY PRO · VK1800N', desc: 'No dryness, no noise — sunlight-like warmth that wraps the whole room. The standard of refined heating.' },
-    { label: '3. Hospital', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: 'Hospital Recovery Room', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: 'Silent, combustion-free radiant heat with no drafts or odors — a recovery space that satisfies patients, medical staff and visitors alike.' },
-    { label: '4. Large Cafe', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: 'Large Café', sub: 'VOLKEY PRO · VK1800N', desc: 'Instead of the drafts and noise of stand or ceiling air conditioners, a pleasant café with gentle warmth descending from above.' },
-    { label: '5. Golf Range', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: 'Golf Driving Range', sub: 'VOLKEY PRO · VK1800N', desc: 'Gentle warmth descending onto the tee bays in midwinter — a lighter load on golfers\' bodies and on operators\' power bills.' },
-    { label: '6. Screen Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen Golf Lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'A sealed screen-golf venue, comfortable with no drafts, noise or fine dust — the HEXASTONE Healing Clean System.' }
+    { label: '1. All-in-One', src: 'assets/shorts/00_sig_max_healing.mp4', poster: 'assets/shorts/00_sig_max_healing.jpg', title: 'Signature · Max · Healing Lounge', sub: 'Living · Industrial · Bodycare', desc: 'Signature living rooms, Max industrial sites and Healing Lounge bodycare — three spaces protected by VOLKEY WARMER in one film.' },
+    { label: '2. Home Prime', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: 'Home Prime', sub: 'VOLKEY PRIME · VK-600S N', desc: 'No heater drafts, no dust, no noise — VOLKEY PRIME radiant warmth keeps you comfortably fresh until morning.' },
+    { label: '3. Office Pro', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: 'Executive Office Pro', sub: 'VOLKEY PRO · VK1800N', desc: 'No dryness, no noise — sunlight-like warmth that wraps the whole room. The standard of refined heating.' },
+    { label: '4. Hospital', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: 'Hospital Recovery Room', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: 'Silent, combustion-free radiant heat with no drafts or odors — a recovery space that satisfies patients, medical staff and visitors alike.' },
+    { label: '5. Large Cafe', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: 'Large Café', sub: 'VOLKEY PRO · VK1800N', desc: 'Instead of the drafts and noise of stand or ceiling air conditioners, a pleasant café with gentle warmth descending from above.' },
+    { label: '6. Golf Range', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: 'Golf Driving Range', sub: 'VOLKEY PRO · VK1800N', desc: 'Gentle warmth descending onto the tee bays in midwinter — a lighter load on golfers\' bodies and on operators\' power bills.' },
+    { label: '7. Screen Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen Golf Lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'A sealed screen-golf venue, comfortable with no drafts, noise or fine dust — the HEXASTONE Healing Clean System.' }
   ];
   var SHORTS = EN ? SHORTS_EN : SHORTS_KO;
 
