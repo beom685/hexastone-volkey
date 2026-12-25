@@ -1,7 +1,7 @@
 /* ============================================================
    VOLKEY POPUPS — 메인(index.html / en/index.html) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 4장 자동 슬라이드)
-   ② VOLKEY AI 쇼츠 7편 (9:16 자동재생·소리 켜기·이어보기)
+   ② VOLKEY AI 쇼츠 8편 (9:16 자동재생·소리 켜기·이어보기 — 최신 추가: HEXACAMP 안전캠핑 쇼츠 v7)
    ③ HEXASTONE · VOLKEY 기업 로고송 (오디오 제어·진행 바·동기화 가사는 js/anthem.js 담당)
    PC(≥1024px): 3개 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(3개)·인디케이터(3점)
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
@@ -25,7 +25,7 @@
   };
 
   /* ▼ 쇼츠 목록 ──────────────────────────────────────────────
-     새 편(7·8·9·10…)은 이 배열에 한 줄만 추가하면 됩니다.
+     새 편(9·10·11…)은 이 배열에 한 줄만 추가하면 됩니다.
      예) { label: '7. 새 편 제목', src: 'assets/shorts/07_xxx.mp4', poster: 'assets/shorts/07_xxx.jpg', title: '새 편 제목', sub: 'VOLKEY WARMER · 모델명', desc: '한 줄 소개.' }
      ──────────────────────────────────────────────────────── */
   var SHORTS_KO = [
@@ -35,7 +35,8 @@
     { label: '4. 병원 회복실', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: '병원 회복실', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: '무소음·무연소 복사열로 바람도 냄새도 없이 — 환자와 의료진, 보호자가 모두 만족하는 회복 공간.' },
     { label: '5. 대형카페', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: '대형카페', sub: 'VOLKEY PRO · VK1800N', desc: '스탠드형·천정형 냉난방기의 바람과 소음 대신, 은은한 온기가 내려오는 쾌적한 카페.' },
     { label: '6. 골프연습장', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: '골프연습장', sub: 'VOLKEY PRO · VK1800N', desc: '한겨울 타석 천정에 내려오는 은은한 온기 — 골퍼의 몸도, 운영자의 전기요금도 가볍게.' },
-    { label: '7. 스크린골프장', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: '스크린골프장', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: '밀폐된 스크린골프장, 바람·소음·미세먼지 없이 쾌적하게 — 헥사스톤 힐링 클린 시스템.' }
+    { label: '7. 스크린골프장', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: '스크린골프장', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: '밀폐된 스크린골프장, 바람·소음·미세먼지 없이 쾌적하게 — 헥사스톤 힐링 클린 시스템.' },
+    { label: '8. HEXACAMP', src: 'assets/shorts/07_hexacamp.mp4', poster: 'assets/shorts/07_hexacamp.jpg', title: 'HEXACAMP 안전캠핑 쇼츠', sub: '자연과 생명을 보호하는 헥사캠프 워머 · 선택이 아니라 필수!', desc: '무연소·일산화탄소 제로·건조함 없음 — 텐트와 캠핑카에서도 안전한 HEXACAMP 워머. 자연과 생명을 보호하는 헥사캠프, 선택이 아니라 필수입니다.' }
   ];
   var SHORTS_EN = [
     { label: '1. All-in-One', src: 'assets/shorts/00_sig_max_healing.mp4', poster: 'assets/shorts/00_sig_max_healing.jpg', title: 'Signature · Max · Healing Lounge', sub: 'Living · Industrial · Bodycare', desc: 'Signature living rooms, Max industrial sites and Healing Lounge bodycare — three spaces protected by VOLKEY WARMER in one film.' },
@@ -44,7 +45,8 @@
     { label: '4. Hospital', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: 'Hospital Recovery Room', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: 'Silent, combustion-free radiant heat with no drafts or odors — a recovery space that satisfies patients, medical staff and visitors alike.' },
     { label: '5. Large Cafe', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: 'Large Café', sub: 'VOLKEY PRO · VK1800N', desc: 'Instead of the drafts and noise of stand or ceiling air conditioners, a pleasant café with gentle warmth descending from above.' },
     { label: '6. Golf Range', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: 'Golf Driving Range', sub: 'VOLKEY PRO · VK1800N', desc: 'Gentle warmth descending onto the tee bays in midwinter — a lighter load on golfers\' bodies and on operators\' power bills.' },
-    { label: '7. Screen Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen Golf Lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'A sealed screen-golf venue, comfortable with no drafts, noise or fine dust — the HEXASTONE Healing Clean System.' }
+    { label: '7. Screen Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen Golf Lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'A sealed screen-golf venue, comfortable with no drafts, noise or fine dust — the HEXASTONE Healing Clean System.' },
+    { label: '8. HEXACAMP', src: 'assets/shorts/07_hexacamp.mp4', poster: 'assets/shorts/07_hexacamp.jpg', title: 'HEXACAMP Safe Camping Shorts', sub: 'HEXACAMP Warmer — Protecting Nature and Life!', desc: 'No flame, zero carbon monoxide, no dryness — the HEXACAMP Warmer built for tents and camping cars. Protecting nature and life: not a choice, a necessity.' }
   ];
   var SHORTS = EN ? SHORTS_EN : SHORTS_KO;
 

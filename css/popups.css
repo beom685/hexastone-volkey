@@ -1,7 +1,7 @@
 /* ============================================================
    VOLKEY POPUPS — 메인(index.html · en/index.html) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (SPECIAL EVENT)
-   ② VOLKEY AI 쇼츠 7편
+   ② VOLKEY AI 쇼츠 8편
    ③ HEXASTONE · VOLKEY 기업 로고송 (CORPORATE ANTHEM · 가사 동기화)
    PC(≥1024px)  : 3개 팝업 가로 나란히 + 개별 닫기/오늘 하루 보지 않기
    모바일(<1024px): 한 화면에서 스와이프·전환 버튼(3개)·인디케이터(3점)로 전환
@@ -528,7 +528,7 @@ body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
   .shorts-video{width:100%;height:100%;object-fit:contain}
   .shorts-badge .shorts-badge-title{display:inline}
   .shorts-head,.shorts-now,.shorts-desc{display:none}
-  /* 칩 7편(3행)이 모두 보여도 하단 버튼이 잘리지 않도록 정보 영역은 줄지 않고 그대로 차지하고, 영상 영역이 남는 높이를 채운다 */
+  /* 칩 8편(3행)이 모두 보여도 하단 버튼이 잘리지 않도록 정보 영역은 줄지 않고 그대로 차지하고, 영상 영역이 남는 높이를 채운다 */
   .shorts-info{padding:12px 12px calc(10px + env(safe-area-inset-bottom,0px));overflow:visible;flex:0 0 auto}
   .shorts-chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:0}
   .shorts-chip{justify-content:center;min-height:34px;padding:6px 4px;font-size:11.5px;text-align:center;white-space:nowrap}
