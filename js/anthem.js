@@ -17,38 +17,71 @@
 
   var doc = document;
   var LANG = (doc.documentElement.getAttribute('lang') || 'ko').toLowerCase();
-  var EN = LANG.indexOf('en') === 0;
+  /* 국문은 루트(''), 영문·독일어·스웨덴어는 하위 폴더(/en/·/de/·/sv/) — 독일어·스웨덴어는 영문 음원을 사용한다 */
+  var LANGKEY = LANG.indexOf('de') === 0 ? 'de' : LANG.indexOf('sv') === 0 ? 'sv' : LANG.indexOf('en') === 0 ? 'en' : 'ko';
+  var EN = LANGKEY !== 'ko';
   var SRC = EN ? '../assets/audio/anthem_en.mp3' : 'assets/audio/anthem_ko.mp3';
   var OFF_KEY = 'volkey_anthem_off';
-  var DEFAULT_DUR = EN ? 134 : 138;
+  var DEFAULT_DUR = LANGKEY === 'ko' ? 138 : 134;
 
-  var T = EN ? {
-    title: '🎵 HEXASTONE Anthem',
-    hint: 'Lyrics',
-    play: 'Play',
-    pause: 'Pause',
-    ariaPlay: 'Play HEXASTONE Anthem',
-    ariaPause: 'Pause HEXASTONE Anthem',
-    openAria: 'Open HEXASTONE Anthem music and lyrics',
-    openTitle: 'Open music & lyrics',
-    popupPlay: 'Play Anthem',
-    popupPause: 'Pause',
-    popupAriaPlay: 'Play HEXASTONE Corporate Anthem',
-    popupAriaPause: 'Pause HEXASTONE Corporate Anthem'
-  } : {
-    title: '🎵 헥사스톤 로고송',
-    hint: '가사 보기',
-    play: '재생',
-    pause: '일시정지',
-    ariaPlay: '헥사스톤 로고송 재생',
-    ariaPause: '헥사스톤 로고송 일시정지',
-    openAria: '헥사스톤 로고송 뮤직·가사 화면 열기',
-    openTitle: '뮤직·가사 화면 열기',
-    popupPlay: '로고송 듣기',
-    popupPause: '일시정지',
-    popupAriaPlay: '헥사스톤 기업 로고송 듣기',
-    popupAriaPause: '헥사스톤 기업 로고송 일시정지'
-  };
+  var T = ({
+    ko: {
+      title: '🎵 헥사스톤 로고송',
+      hint: '가사 보기',
+      play: '재생',
+      pause: '일시정지',
+      ariaPlay: '헥사스톤 로고송 재생',
+      ariaPause: '헥사스톤 로고송 일시정지',
+      openAria: '헥사스톤 로고송 뮤직·가사 화면 열기',
+      openTitle: '뮤직·가사 화면 열기',
+      popupPlay: '로고송 듣기',
+      popupPause: '일시정지',
+      popupAriaPlay: '헥사스톤 기업 로고송 듣기',
+      popupAriaPause: '헥사스톤 기업 로고송 일시정지'
+    },
+    en: {
+      title: '🎵 HEXASTONE Anthem',
+      hint: 'Lyrics',
+      play: 'Play',
+      pause: 'Pause',
+      ariaPlay: 'Play HEXASTONE Anthem',
+      ariaPause: 'Pause HEXASTONE Anthem',
+      openAria: 'Open HEXASTONE Anthem music and lyrics',
+      openTitle: 'Open music & lyrics',
+      popupPlay: 'Play Anthem',
+      popupPause: 'Pause',
+      popupAriaPlay: 'Play HEXASTONE Corporate Anthem',
+      popupAriaPause: 'Pause HEXASTONE Corporate Anthem'
+    },
+    de: {
+      title: '🎵 HEXASTONE Hymne',
+      hint: 'Text',
+      play: 'Abspielen',
+      pause: 'Pause',
+      ariaPlay: 'HEXASTONE Hymne abspielen',
+      ariaPause: 'HEXASTONE Hymne pausieren',
+      openAria: 'HEXASTONE Hymne mit Musik und Text öffnen',
+      openTitle: 'Musik & Text öffnen',
+      popupPlay: 'Hymne abspielen',
+      popupPause: 'Pause',
+      popupAriaPlay: 'HEXASTONE Unternehmenshymne abspielen',
+      popupAriaPause: 'HEXASTONE Unternehmenshymne pausieren'
+    },
+    sv: {
+      title: '🎵 HEXASTONE hymn',
+      hint: 'Text',
+      play: 'Spela',
+      pause: 'Pausa',
+      ariaPlay: 'Spela HEXASTONE-hymnen',
+      ariaPause: 'Pausa HEXASTONE-hymnen',
+      openAria: 'Öppna HEXASTONE-hymnen med musik och text',
+      openTitle: 'Öppna musik & text',
+      popupPlay: 'Spela hymn',
+      popupPause: 'Pausa',
+      popupAriaPlay: 'Spela HEXASTONE företagshymn',
+      popupAriaPause: 'Pausa HEXASTONE företagshymn'
+    }
+  })[LANGKEY];
 
   /* ▼ 가사 구간 시작 시각(초) — 오디오 RMS 에너지 구조(인트로→후렴 상승→간주 하강→피날레) 분석 기반 추정
      가사 18행: 1절 5행 / 후렴 5행 / 2절 2행 / 브릿지·피날레 6행 ([1절] · [후렴] · [2절] · [브릿지 · 피날레]) */
@@ -63,7 +96,12 @@
     { start: 77 },
     { start: 88.5 }
   ];
-  var FALLBACK_LABELS = EN ? ['Verse 1', 'Chorus', 'Verse 2', 'Bridge & Finale'] : ['1절', '후렴', '2절', '브릿지 · 피날레'];
+  var FALLBACK_LABELS = ({
+    ko: ['1절', '후렴', '2절', '브릿지 · 피날레'],
+    en: ['Verse 1', 'Chorus', 'Verse 2', 'Bridge & Finale'],
+    de: ['Strophe 1', 'Refrain', 'Strophe 2', 'Bridge & Finale'],
+    sv: ['Vers 1', 'Refräng', 'Vers 2', 'Brygga & final']
+  })[LANGKEY];
 
   var ICON_PLAY = '<svg viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><path d="M0.5 0.5 9.5 6 0.5 11.5Z" fill="currentColor"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 10 12" width="9" height="11" aria-hidden="true"><rect x="0.5" y="0.5" width="3.2" height="11" rx="0.6" fill="currentColor"/><rect x="6.3" y="0.5" width="3.2" height="11" rx="0.6" fill="currentColor"/></svg>';

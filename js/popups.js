@@ -5,24 +5,39 @@
    ③ HEXASTONE · VOLKEY 기업 로고송 (오디오 제어·진행 바·동기화 가사는 js/anthem.js 담당)
    PC(≥1024px): 3개 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(3개)·인디케이터(3점)
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
-   언어는 <html lang="ko|en">을 감지해 국문/영문 문구·자산 경로를 자동 분기한다.
+   언어는 <html lang="ko|en|de|sv">을 감지해 국문/영문/독일어/스웨덴어 문구·자산 경로를 자동 분기한다.
    외부(js/anthem.js)에서는 window.VolkeyPopups.openAnthem() / reopen(kind)로 팝업을 연다.
    ============================================================ */
 (function () {
   'use strict';
 
   var LANG = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase();
-  var EN = LANG.indexOf('en') === 0;
+  /* 국문은 루트(''), 영문·독일어·스웨덴어는 하위 폴더(/en/·/de/·/sv/) — 자산 경로는 ../ 접두 */
+  var LANGKEY = LANG.indexOf('de') === 0 ? 'de' : LANG.indexOf('sv') === 0 ? 'sv' : LANG.indexOf('en') === 0 ? 'en' : 'ko';
+  var EN = LANGKEY !== 'ko';
   var ASSET = EN ? '../' : ''; /* SHORTS의 src/poster는 저장소 루트 기준 'assets/…' 경로 */
-  var T = EN ? {
-    soundOff: '🔇 Sound off',
-    soundOn: '🔊 Sound on',
-    photoDot: function (n) { return 'View event photo ' + n; }
-  } : {
-    soundOff: '🔇 소리 끄기',
-    soundOn: '🔊 소리 켜기',
-    photoDot: function (n) { return '행사 사진 ' + n + ' 보기'; }
-  };
+  var T = ({
+    ko: {
+      soundOff: '🔇 소리 끄기',
+      soundOn: '🔊 소리 켜기',
+      photoDot: function (n) { return '행사 사진 ' + n + ' 보기'; }
+    },
+    en: {
+      soundOff: '🔇 Sound off',
+      soundOn: '🔊 Sound on',
+      photoDot: function (n) { return 'View event photo ' + n; }
+    },
+    de: {
+      soundOff: '🔇 Ton aus',
+      soundOn: '🔊 Ton an',
+      photoDot: function (n) { return 'Eventfoto ' + n + ' ansehen'; }
+    },
+    sv: {
+      soundOff: '🔇 Ljud av',
+      soundOn: '🔊 Ljud på',
+      photoDot: function (n) { return 'Visa eventfoto ' + n; }
+    }
+  })[LANGKEY];
 
   /* ▼ 쇼츠 목록 ──────────────────────────────────────────────
      새 편(9·10·11…)은 이 배열에 한 줄만 추가하면 됩니다.
@@ -48,20 +63,62 @@
     { label: '7. Screen Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen Golf Lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'A sealed screen-golf venue, comfortable with no drafts, noise or fine dust — the HEXASTONE Healing Clean System.' },
     { label: '8. HEXACAMP', src: 'assets/shorts/07_hexacamp.mp4', poster: 'assets/shorts/07_hexacamp.jpg', title: 'HEXACAMP Safe Camping Shorts', sub: 'HEXACAMP Warmer — Protecting Nature and Life!', desc: 'No flame, zero carbon monoxide, no dryness — the HEXACAMP Warmer built for tents and camping cars. Protecting nature and life: not a choice, a necessity.' }
   ];
-  var SHORTS = EN ? SHORTS_EN : SHORTS_KO;
+  var SHORTS_DE = [
+    { label: '1. Integriert', src: 'assets/shorts/00_sig_max_healing.mp4', poster: 'assets/shorts/00_sig_max_healing.jpg', title: 'Signature · Max · Healing Lounge', sub: 'Wohnen · Industrie · Bodycare', desc: 'Signatures Wohnzimmer, Max auf der Industrieanlage, Healing Lounge für Bodycare — drei Räume, geschützt von VOLKEY WARMER, in einem Film.' },
+    { label: '2. Home Prime', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: 'Home Prime', sub: 'VOLKEY PRIME · VK-600S N', desc: 'Keine Heizungsluft, kein Staub, kein Lärm — VOLKEY PRIME Strahlungswärme sorgt bis zum Morgen für angenehme Frische.' },
+    { label: '3. Büro Pro', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: 'Chefbüro Pro', sub: 'VOLKEY PRO · VK1800N', desc: 'Keine Trockenheit, kein Geräusch — sonnenähnliche Wärme, die den ganzen Raum umhüllt. Der Maßstab für edles Heizen.' },
+    { label: '4. Krankenhaus', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: 'Krankenhaus · Genesungszimmer', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: 'Geräuschlose, emissionsfreie Strahlungswärme ohne Zugluft und Gerüche — ein Genesungsraum, der Patienten, Pflegepersonal und Besucher gleichermaßen zufriedenstellt.' },
+    { label: '5. Großes Café', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: 'Großes Café', sub: 'VOLKEY PRO · VK1800N', desc: 'Statt Zugluft und Lärm von Stand- und Decken-Klimageräten: ein angenehmes Café, in dem sanfte Wärme von oben herabströmt.' },
+    { label: '6. Golfanlage', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: 'Golf-Driving-Range', sub: 'VOLKEY PRO · VK1800N', desc: 'Sanfte Wärme, die im tiefsten Winter auf die Abschlagplätze herabsinkt — eine Entlastung für den Körper der Golfer und die Stromrechnung des Betreibers.' },
+    { label: '7. Screen-Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen-Golf-Lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'Ein geschlossener Screen-Golf-Raum, angenehm ohne Zugluft, Lärm und Feinstaub — das HEXASTONE Healing Clean System.' },
+    { label: '8. HEXACAMP', src: 'assets/shorts/07_hexacamp.mp4', poster: 'assets/shorts/07_hexacamp.jpg', title: 'HEXACAMP Sicherheits-Camping-Kurzfilm', sub: 'HEXACAMP Warmer — Natur und Leben schützen!', desc: 'Keine Flamme, null Kohlenmonoxid, keine Trockenheit — der HEXACAMP Warmer für Zelte und Campingfahrzeuge. Natur und Leben schützen: keine Wahl, sondern Pflicht.' }
+  ];
+  var SHORTS_SV = [
+    { label: '1. Allt-i-ett', src: 'assets/shorts/00_sig_max_healing.mp4', poster: 'assets/shorts/00_sig_max_healing.jpg', title: 'Signature · Max · Healing Lounge', sub: 'Boende · Industri · Kroppsvård', desc: 'Signatures vardagsrum, Max på industriplatser och Healing Lounge för kroppsvård – tre rum skyddade av VOLKEY WARMER i en film.' },
+    { label: '2. Home Prime', src: 'assets/shorts/01_prime.mp4', poster: 'assets/shorts/01_prime.jpg', title: 'Home Prime', sub: 'VOLKEY PRIME · VK-600S N', desc: 'Ingen värmefläkt, inget damm, inget ljud – VOLKEY PRIME strålningsvärme håller dig frisk och bekväm fram till morgonen.' },
+    { label: '3. Kontor Pro', src: 'assets/shorts/02_office.mp4', poster: 'assets/shorts/02_office.jpg', title: 'Chefskontor Pro', sub: 'VOLKEY PRO · VK1800N', desc: 'Ingen torrhet, inget ljud – solliknande värme som omsluter hela rummet. Standarden för förfinad uppvärmning.' },
+    { label: '4. Sjukhus', src: 'assets/shorts/03_hospital.mp4', poster: 'assets/shorts/03_hospital.jpg', title: 'Sjukhusets återhämtningsrum', sub: 'VOLKEY PRO · VK1800N · 3WIN SYSTEM', desc: 'Ljudlös, förbränningsfri strålningsvärme utan drag eller lukt – ett återhämtningsrum som tillfredsställer patienter, personal och besökare.' },
+    { label: '5. Stort kafé', src: 'assets/shorts/04_cafe.mp4', poster: 'assets/shorts/04_cafe.jpg', title: 'Stort kafé', sub: 'VOLKEY PRO · VK1800N', desc: 'I stället för drag och ljud från golv- och takklimatanläggningar: ett behagligt kafé där mild värme strömmar ned ovanifrån.' },
+    { label: '6. Golfrange', src: 'assets/shorts/05_golf.mp4', poster: 'assets/shorts/05_golf.jpg', title: 'Golfdrivingrange', sub: 'VOLKEY PRO · VK1800N', desc: 'Mild värme som sänker sig över slagen mitt i vintern – lättare för golfarnas kroppar och för anläggningens elräkning.' },
+    { label: '7. Screen Golf', src: 'assets/shorts/06_screengolf.mp4', poster: 'assets/shorts/06_screengolf.jpg', title: 'Screen golf-lounge', sub: 'VOLKEY HEALING · CLEAN SYSTEM', desc: 'En sluten screen golf-anläggning, bekväm utan drag, ljud eller fint damm – HEXASTONE Healing Clean System.' },
+    { label: '8. HEXACAMP', src: 'assets/shorts/07_hexacamp.mp4', poster: 'assets/shorts/07_hexacamp.jpg', title: 'HEXACAMP säker camping-kortfilm', sub: 'HEXACAMP Warmer – skyddar natur och liv!', desc: 'Ingen låga, noll kolmonoxid, ingen torrhet – HEXACAMP Warmer för tält och husbilar. Att skydda natur och liv är inte ett val utan ett måste.' }
+  ];
+  var SHORTS = LANGKEY === 'de' ? SHORTS_DE : LANGKEY === 'sv' ? SHORTS_SV : LANGKEY === 'en' ? SHORTS_EN : SHORTS_KO;
 
   /* ▼ 행사 팝업 사진 4장 (2026.12.17 유럽 수출 계약식 · 창립 1주년 기념식) */
-  var EVENT_PHOTOS = EN ? [
-    { src: 'assets/event20261217/event_01_signing.jpg', cap: 'HEXASTONE Chairman Chun-sik Jeon and NEXT TOP CORPORATION CEO Sang-ho Son hold up the export contract after signing it for seven European countries.' },
-    { src: 'assets/event20261217/event_02_group.jpg', cap: 'Some 70 guests, including key figures and partner representatives from home and abroad, pose for a group photo.' },
-    { src: 'assets/event20261217/event_03_audience.jpg', cap: 'Attendees listen to the proceedings of the event.' },
-    { src: 'assets/event20261217/event_04_video.jpg', cap: 'Attendees watch video congratulatory messages from leading figures at home and abroad.' }
-  ] : [
-    { src: 'assets/event20261217/event_01_signing.jpg', cap: '헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서에 서명한 뒤 계약서를 들어 보이고 있습니다.' },
-    { src: 'assets/event20261217/event_02_group.jpg', cap: '국내외 주요 인사와 파트너사 관계자 등 70여 명이 기념 촬영을 하고 있습니다.' },
-    { src: 'assets/event20261217/event_03_audience.jpg', cap: '참석자들이 행사 진행 내용을 경청하고 있습니다.' },
-    { src: 'assets/event20261217/event_04_video.jpg', cap: '참석자들이 국내외 주요 인사의 영상 축사를 시청하고 있습니다.' }
+  var EVENT_PHOTO_SRC = [
+    'assets/event20261217/event_01_signing.jpg',
+    'assets/event20261217/event_02_group.jpg',
+    'assets/event20261217/event_03_audience.jpg',
+    'assets/event20261217/event_04_video.jpg'
   ];
+  var EVENT_CAPS = {
+    ko: [
+      '헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서에 서명한 뒤 계약서를 들어 보이고 있습니다.',
+      '국내외 주요 인사와 파트너사 관계자 등 70여 명이 기념 촬영을 하고 있습니다.',
+      '참석자들이 행사 진행 내용을 경청하고 있습니다.',
+      '참석자들이 국내외 주요 인사의 영상 축사를 시청하고 있습니다.'
+    ],
+    en: [
+      'HEXASTONE Chairman Chun-sik Jeon and NEXT TOP CORPORATION CEO Sang-ho Son hold up the export contract after signing it for seven European countries.',
+      'Some 70 guests, including key figures and partner representatives from home and abroad, pose for a group photo.',
+      'Attendees listen to the proceedings of the event.',
+      'Attendees watch video congratulatory messages from leading figures at home and abroad.'
+    ],
+    de: [
+      'HEXASTONE Chairman Chun-sik Jeon und NEXT TOP CORPORATION CEO Sang-ho Son halten nach der Unterzeichnung den Exportvertrag für sieben europäische Länder in die Höhe.',
+      'Rund 70 Gäste, darunter Persönlichkeiten und Partnervertreter aus dem In- und Ausland, stellen sich zum Gruppenfoto auf.',
+      'Die Teilnehmer verfolgen den Ablauf der Veranstaltung.',
+      'Die Teilnehmer sehen sich die Videogrußworte führender Persönlichkeiten aus dem In- und Ausland an.'
+    ],
+    sv: [
+      'HEXASTONE:s ordförande Chun-sik Jeon och NEXT TOP CORPORATION:s vd Sang-ho Son håller upp exportkontraktet efter att ha undertecknat det för sju europeiska länder.',
+      'Ett 70-tal gäster, bland dem nyckelpersoner och partnerrepresentanter från hemma och utomlands, poserar för gruppfoto.',
+      'Deltagarna lyssnar på evenemangets program.',
+      'Deltagarna tittar på videohälsningar från ledande personer från hemma och utomlands.'
+    ]
+  };
+  var EVENT_PHOTOS = EVENT_PHOTO_SRC.map(function (src, i) { return { src: src, cap: EVENT_CAPS[LANGKEY][i] }; });
   var EVENT_INTERVAL = 3500; /* 3.5초 간격 자동 슬라이드 */
 
   var HIDE_KEYS = { event: 'volkey_event_hide_until', shorts: 'volkey_shorts_hide_until', anthem: 'volkey_anthem_popup_hide_until' };
