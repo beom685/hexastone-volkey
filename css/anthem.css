@@ -80,6 +80,16 @@
 /* 팝업(전체 화면 모달)이 열리면 우측 플로팅 버튼과 함께 숨김 */
 body.popup-open .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
 
+/* PC 홈: 히어로 하단 진행 바(01 02 03 04 · 이전/다음)를 가리지 않도록 우측 플로팅 버튼 위로 배치 (2026-12-30) */
+@media (min-width:1024px){
+  body.home .anthem-player{left:auto;right:26px;bottom:190px}
+}
+/* 모바일·태블릿 홈: 히어로가 화면에 보이는 동안은 새 버튼·로고송 미니 플레이어를 숨겨 지표 바와 진행 바를 가리지 않도록 (스크롤하면 나타남) */
+@media (max-width:1023px){
+  body.home.hero-in-view .anthem-player,
+  body.home.hero-in-view .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
+}
+
 @media (max-width:1023px){
   .anthem-player{left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
   .anthem-pill{height:40px;padding:0 4px 0 6px;gap:1px}

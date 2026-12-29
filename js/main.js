@@ -267,6 +267,48 @@
   doc.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  /* ---------- home hero in-view flag (floating buttons / anthem pill yield to hero on mobile) ---------- */
+  var heroEl = doc.querySelector('.hero');
+  if (heroEl && body.classList.contains('home')) {
+    var setHeroInView = function (v) { body.classList.toggle('hero-in-view', !!v); };
+    if ('IntersectionObserver' in window) {
+      var ho = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { setHeroInView(e.isIntersecting); });
+      }, { threshold: 0.08 });
+      ho.observe(heroEl);
+    } else {
+      var heroFlag = function () {
+        var r = heroEl.getBoundingClientRect();
+        setHeroInView(r.bottom > 120 && r.top < window.innerHeight);
+      };
+      window.addEventListener('scroll', heroFlag, { passive: true });
+      heroFlag();
+    }
+  }
+
+  /* ---------- brand opening intro (HEXASTONE curtain · 1x per browser session) ---------- */
+  var intro = doc.getElementById('siteIntro');
+  if (intro && !doc.documentElement.classList.contains('intro-off')) {
+    var introDone = function () {
+      try { sessionStorage.setItem('volkey_intro_done', '1'); } catch (e) {}
+    };
+    var introHide = function () {
+      intro.classList.add('is-done');
+      intro.setAttribute('aria-hidden', 'true');
+    };
+    intro.addEventListener('click', function () {
+      introDone();
+      intro.classList.add('is-skip');
+      setTimeout(introHide, 420);
+    });
+    intro.addEventListener('animationend', function (e) {
+      if (e.target === intro) { introDone(); introHide(); }
+    });
+    setTimeout(function () {
+      if (!intro.classList.contains('is-done')) { introDone(); introHide(); }
+    }, 3200);
+  }
 })();
 
 /* ---------- PWA service worker (network-first, see /sw.js) ---------- */
