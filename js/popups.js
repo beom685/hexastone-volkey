@@ -773,5 +773,20 @@
   updateShortsUI();
   state.active = 0;
   applyVisibility();
-  if (visibleKinds().length) openLayer();
+  /* 2026-12-30 · 3단계 순차 등장: ① 인트로(0~2.6s) → ② 팝업 없는 깨끗한 슬라이드 1(2.6~3.8s) → ③ 팝업 페이드인(3.8s~)
+     · 홈(4개 언어 index.html)에 타공 인트로가 재생되는 경우에만 3.8s 지연, 그 외엔 기존처럼 바로 열림
+     · prefers-reduced-motion / html.intro-off 면 지연 없음, '오늘 하루 보지 않기'는 기존대로 visibleKinds()가 존중 */
+  var introEl = doc.getElementById('siteIntro');
+  var introPlaying = !!introEl && !doc.documentElement.classList.contains('intro-off') && !reduceMotion.matches;
+  if (visibleKinds().length) {
+    if (introPlaying) {
+      body.classList.add('stage-clean'); /* 2단계(깨끗한 슬라이드 1) 동안 팝업 진입용 플로팅 버튼·로고송 플레이어 숨김 */
+      window.setTimeout(function () {
+        body.classList.remove('stage-clean');
+        openLayer();
+      }, 3800);
+    } else {
+      openLayer();
+    }
+  }
 })();

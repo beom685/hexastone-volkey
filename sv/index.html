@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(sessionStorage.getItem('volkey_intro_done')==='1'||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('intro-off');}}catch(e){}</script>
+<script>try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-off');}}catch(e){}</script>
 <title>Strålningsvärme från ett nanomaterial med tio mineraler | HEXASTONE Co., Ltd.</title>
 <meta name="description" content="HEXASTONE Co., Ltd. — HEXASTONE™, en fusion i nanoskala av tio mineraler och VOLKEY strålningsvärmesystem. Gemensam forskning vid CES och med Haier, officiellt urval av ASEM Summit, fältvalidering i Harbin, Kina.">
 <meta name="format-detection" content="telephone=no">
@@ -30,9 +30,25 @@
 <link rel="stylesheet" href="../css/anthem.css">
 </head>
 <body class="home">
+<!-- ===== HEXASTONE 타공(스텐실) 오프닝 인트로 — 에메랄드 커튼에 뻥 뚫린 HEXASTONE 글자 속으로 슬라이드 1 사진이 비침 (0~2.6s) ===== -->
 <div class="site-intro" id="siteIntro" role="presentation" aria-hidden="true">
+  <div class="site-intro-bg" aria-hidden="true"><img src="../assets/img/hero_ces_slide1.jpg?v=sharp1" alt=""></div>
+  <svg class="site-intro-stencil" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="siCurtainGrad" cx="50%" cy="42%" r="78%">
+        <stop offset="0%" stop-color="#1A5A45"/>
+        <stop offset="46%" stop-color="#0F3D2E"/>
+        <stop offset="100%" stop-color="#08231A"/>
+      </radialGradient>
+      <mask id="siStencilMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+        <rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
+        <text class="si-stencil-word" x="50.2%" y="47%" text-anchor="middle" dominant-baseline="central" fill="#000000">HEXASTONE</text>
+      </mask>
+    </defs>
+    <rect class="si-curtain" x="-8%" y="-8%" width="116%" height="116%" fill="url(#siCurtainGrad)" mask="url(#siStencilMask)"/>
+    <text class="si-stencil-rim" x="50.2%" y="47%" text-anchor="middle" dominant-baseline="central" fill="none">HEXASTONE</text>
+  </svg>
   <div class="site-intro-inner">
-    <div class="site-intro-brand">HEXASTONE<sup>™</sup></div>
     <span class="site-intro-rule" aria-hidden="true"></span>
     <div class="site-intro-tag">LIFE · FOOD · ENERGY · HEALTH</div>
   </div>
@@ -76,7 +92,7 @@
   <div class="hero-track">
 
     <div class="hero-slide is-active s1">
-      <div class="hs-bg clean"><img src="../assets/img/hero_ces_slide1.jpg" alt="Samsungs CES-scen 2017–2018"></div>
+      <div class="hs-bg clean"><img src="../assets/img/hero_ces_slide1.jpg?v=sharp1" alt="Samsungs CES-scen 2017–2018"></div>
       <div class="wrap">
         <div class="hero-inner single">
           <div class="hero-copy">
@@ -96,7 +112,7 @@
     </div>
 
     <div class="hero-slide s2">
-      <div class="hs-bg veil"><img src="../assets/img/hero_haier_slide2.jpg" alt="Haier-gruppen och Tsinghua-universitetet undertecknar avtalet för det gemensamma HEXASTONE-forskningsinstitutet för nya material"></div>
+      <div class="hs-bg veil"><img src="../assets/img/hero_haier_slide2.jpg?v=sharp1" alt="Haier-gruppen och Tsinghua-universitetet undertecknar avtalet för det gemensamma HEXASTONE-forskningsinstitutet för nya material"></div>
       <div class="wrap">
         <div class="hero-inner single">
           <div class="hero-copy">
@@ -116,7 +132,7 @@
     </div>
 
     <div class="hero-slide s3">
-      <div class="hs-bg veil"><img src="../assets/img/hero_harbin_slide3.jpg" alt="HEXASTONEs pilotgård i Harbin, Kina, på vintern"></div>
+      <div class="hs-bg veil"><img src="../assets/img/hero_harbin_slide3.jpg?v=sharp1" alt="HEXASTONEs pilotgård i Harbin, Kina, på vintern"></div>
       <div class="wrap">
         <div class="hero-inner single">
           <div class="hero-copy">
@@ -135,7 +151,7 @@
     </div>
 
     <div class="hero-slide s4">
-      <div class="hs-bg veil"><img src="../assets/img/hero_tomato_slide4.jpg" alt="Mogna röda tomater skördade i Harbin-pilotgårdens växthus"></div>
+      <div class="hs-bg veil"><img src="../assets/img/hero_tomato_slide4.jpg?v=sharp1" alt="Mogna röda tomater skördade i Harbin-pilotgårdens växthus"></div>
       <div class="wrap">
         <div class="hero-inner single">
           <div class="hero-copy">

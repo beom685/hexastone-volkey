@@ -287,27 +287,45 @@
     }
   }
 
-  /* ---------- brand opening intro (HEXASTONE curtain · 1x per browser session) ---------- */
+  /* ---------- brand opening intro (HEXASTONE stencil cutout · plays on EVERY visit, click to skip) ---------- */
   var intro = doc.getElementById('siteIntro');
   if (intro && !doc.documentElement.classList.contains('intro-off')) {
-    var introDone = function () {
-      try { sessionStorage.setItem('volkey_intro_done', '1'); } catch (e) {}
+    /* 뒤에 비치는 슬라이드 1 사진을 실제 히어로 배경(.hero-slide.s1 .hs-bg)과 같은 위치·높이로 맞춘다
+       (웹폰트 로딩 등으로 히어로 높이가 바뀌어도 인트로가 끝나기 전까지 계속 동기화) */
+    var introBg = intro.querySelector('.site-intro-bg');
+    var heroBg = doc.querySelector('.hero-slide.s1 .hs-bg');
+    var syncIntroBg = function () {
+      if (!introBg || !heroBg) return;
+      var hr = heroBg.getBoundingClientRect();
+      var scrollTop = window.pageYOffset || doc.documentElement.scrollTop || 0;
+      if (hr.height > 0) {
+        introBg.style.top = (hr.top + scrollTop) + 'px';
+        introBg.style.height = hr.height + 'px';
+      }
     };
+    if (introBg && heroBg) {
+      var introSyncStart = performance.now();
+      var introSync = function () {
+        if (intro.classList.contains('is-done')) return;
+        syncIntroBg();
+        if (performance.now() - introSyncStart < 2700) window.requestAnimationFrame(introSync);
+      };
+      window.requestAnimationFrame(introSync);
+    }
     var introHide = function () {
       intro.classList.add('is-done');
       intro.setAttribute('aria-hidden', 'true');
     };
     intro.addEventListener('click', function () {
-      introDone();
       intro.classList.add('is-skip');
       setTimeout(introHide, 420);
     });
     intro.addEventListener('animationend', function (e) {
-      if (e.target === intro) { introDone(); introHide(); }
+      if (e.target === intro) introHide();
     });
     setTimeout(function () {
-      if (!intro.classList.contains('is-done')) { introDone(); introHide(); }
-    }, 3200);
+      if (!intro.classList.contains('is-done')) introHide();
+    }, 3400);
   }
 })();
 

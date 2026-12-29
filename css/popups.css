@@ -505,6 +505,8 @@ html[lang="de"] .congrats-spk p,html[lang="sv"] .congrats-spk p{word-break:norma
   box-shadow:0 14px 30px -12px rgba(8,35,26,.75),0 4px 12px rgba(8,35,26,.35);
 }
 body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
+/* 2026-12-30 · 3단계 시퀀스: 인트로 종료(2.6s)~팝업 등장(3.8s) '깨끗한 슬라이드 1' 구간 동안 팝업 진입용 플로팅 버튼·로고송 플레이어 숨김 */
+body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ============================================================
    PC (≥1024px) — 4개 팝업 콤팩트 4열 (행사 · 축사영상 · AI 쇼츠 · 로고송)
