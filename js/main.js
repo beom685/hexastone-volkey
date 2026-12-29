@@ -268,3 +268,10 @@
     el.textContent = new Date().getFullYear();
   });
 })();
+
+/* ---------- PWA service worker (network-first, see /sw.js) ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
