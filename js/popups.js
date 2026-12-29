@@ -1,9 +1,10 @@
 /* ============================================================
    VOLKEY POPUPS — 메인(index.html / en/index.html) 공용
-   ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 4장 자동 슬라이드)
-   ② VOLKEY AI 쇼츠 8편 (9:16 자동재생·소리 켜기·이어보기 — 최신 추가: HEXACAMP 안전캠핑 쇼츠 v7)
-   ③ HEXASTONE · VOLKEY 기업 로고송 (오디오 제어·진행 바·동기화 가사는 js/anthem.js 담당)
-   PC(≥1024px): 3개 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(3개)·인디케이터(3점)
+   ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 3장 자동 슬라이드)
+   ② 창립 1주년·유럽 수출 축하 영상 통합본 (10분 43초 · controls 재생 · DE/SV 하단 요약 박스)
+   ③ VOLKEY AI 쇼츠 8편 (9:16 자동재생·소리 켜기·이어보기 — 최신 추가: HEXACAMP 안전캠핑 쇼츠 v7)
+   ④ HEXASTONE · VOLKEY 기업 로고송 (오디오 제어·진행 바·동기화 가사는 js/anthem.js 담당)
+   PC(≥1024px): 4개 콤팩트 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(4개)·인디케이터(4점)
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
    언어는 <html lang="ko|en|de|sv">을 감지해 국문/영문/독일어/스웨덴어 문구·자산 경로를 자동 분기한다.
    외부(js/anthem.js)에서는 window.VolkeyPopups.openAnthem() / reopen(kind)로 팝업을 연다.
@@ -97,43 +98,38 @@
 
   /* ▼ 행사 팝업 사진 4장 (2026.12.17 유럽 수출 계약식 · 창립 1주년 기념식) */
   var EVENT_PHOTO_SRC = [
-    'assets/event20261217/event_01_signing.jpg',
-    'assets/event20261217/event_02_group.jpg',
-    'assets/event20261217/event_03_audience.jpg',
-    'assets/event20261217/event_04_video.jpg'
+    'assets/event/event_popup_1.jpg',
+    'assets/event/event_popup_2.jpg',
+    'assets/event/event_popup_3.jpg'
   ];
   var EVENT_CAPS = {
     ko: [
-      '헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서에 서명한 뒤 계약서를 들어 보이고 있습니다.',
-      '국내외 주요 인사와 파트너사 관계자 등 70여 명이 기념 촬영을 하고 있습니다.',
-      '참석자들이 행사 진행 내용을 경청하고 있습니다.',
-      '참석자들이 국내외 주요 인사의 영상 축사를 시청하고 있습니다.'
+      '헥사스톤 전춘식 회장과 NEXT TOP CORPORATION 손상호 대표가 유럽 7개국 수출 계약서를 들어 보이며 기념 촬영을 하고 있습니다.',
+      '국내외 주요 인사와 파트너사 관계자들이 창립 1주년·유럽 수출을 축하하며 단체 기념 촬영을 하고 있습니다.',
+      '헥사스톤 전춘식 회장이 창립 1주년·유럽 수출 기념 행사에서 연설하고 있습니다.'
     ],
     en: [
-      'HEXASTONE Chairman Chun-sik Jeon and NEXT TOP CORPORATION CEO Sang-ho Son hold up the export contract after signing it for seven European countries.',
-      'Some 70 guests, including key figures and partner representatives from home and abroad, pose for a group photo.',
-      'Attendees listen to the proceedings of the event.',
-      'Attendees watch video congratulatory messages from leading figures at home and abroad.'
+      'HEXASTONE Chairman Chun-sik Jeon and NEXT TOP CORPORATION CEO Sang-ho Son pose with the signed export contract for seven European countries.',
+      'Key figures and partner representatives from home and abroad celebrate the 1st anniversary and European export with a group photo.',
+      'HEXASTONE Chairman Chun-sik Jeon delivers his address at the 1st anniversary and European export ceremony.'
     ],
     de: [
-      'HEXASTONE Chairman Chun-sik Jeon und NEXT TOP CORPORATION CEO Sang-ho Son halten nach der Unterzeichnung den Exportvertrag für sieben europäische Länder in die Höhe.',
-      'Rund 70 Gäste, darunter Persönlichkeiten und Partnervertreter aus dem In- und Ausland, stellen sich zum Gruppenfoto auf.',
-      'Die Teilnehmer verfolgen den Ablauf der Veranstaltung.',
-      'Die Teilnehmer sehen sich die Videogrußworte führender Persönlichkeiten aus dem In- und Ausland an.'
+      'HEXASTONE-Vorsitzender Chun-sik Jeon und NEXT TOP CORPORATION-CEO Sang-ho Son posieren mit dem unterzeichneten Exportvertrag für sieben europäische Länder.',
+      'Persönlichkeiten und Partnervertreter aus dem In- und Ausland feiern den 1. Jahrestag und den Europa-Export mit einem Gruppenfoto.',
+      'HEXASTONE-Vorsitzender Chun-sik Jeon hält bei der Feier zum 1. Jahrestag und Europa-Export eine Ansprache.'
     ],
     sv: [
-      'HEXASTONE:s ordförande Chun-sik Jeon och NEXT TOP CORPORATION:s vd Sang-ho Son håller upp exportkontraktet efter att ha undertecknat det för sju europeiska länder.',
-      'Ett 70-tal gäster, bland dem nyckelpersoner och partnerrepresentanter från hemma och utomlands, poserar för gruppfoto.',
-      'Deltagarna lyssnar på evenemangets program.',
-      'Deltagarna tittar på videohälsningar från ledande personer från hemma och utomlands.'
+      'HEXASTONEs ordförande Chun-sik Jeon och NEXT TOP CORPORATIONs vd Sang-ho Son poserar med det undertecknade exportavtalet för sju europeiska länder.',
+      'Nyckelpersoner och partnerrepresentanter från hemma och utomlands firar 1-årsjubileet och Europaexporten med ett gruppfoto.',
+      'HEXASTONEs ordförande Chun-sik Jeon håller ett anförande vid firandet av 1-årsjubileet och Europaexporten.'
     ]
   };
   var EVENT_PHOTOS = EVENT_PHOTO_SRC.map(function (src, i) { return { src: src, cap: EVENT_CAPS[LANGKEY][i] }; });
   var EVENT_INTERVAL = 3500; /* 3.5초 간격 자동 슬라이드 */
 
-  var HIDE_KEYS = { event: 'volkey_event_hide_until', shorts: 'volkey_shorts_hide_until', anthem: 'volkey_anthem_popup_hide_until' };
+  var HIDE_KEYS = { event: 'volkey_event_hide_until', congrats: 'volkey_congrats_hide_until', shorts: 'volkey_shorts_hide_until', anthem: 'volkey_anthem_popup_hide_until' };
   var DAY_MS = 24 * 60 * 60 * 1000;
-  var ORDER = ['event', 'shorts', 'anthem'];
+  var ORDER = ['event', 'congrats', 'shorts', 'anthem'];
 
   var doc = document;
   var body = doc.body;
@@ -144,9 +140,12 @@
   var tabsBox = doc.getElementById('popupTabs');
   var dotsBox = doc.getElementById('popupDots');
   var eventPop = doc.getElementById('eventPopup');
+  var congratsPop = doc.getElementById('congratsPopup');
   var shortsPop = doc.getElementById('shortsPopup');
   var anthemPop = doc.getElementById('anthemPopup');
-  var POPS = { event: eventPop, shorts: shortsPop, anthem: anthemPop };
+  var POPS = { event: eventPop, congrats: congratsPop, shorts: shortsPop, anthem: anthemPop };
+  var congratsVideo = congratsPop ? congratsPop.querySelector('video') : null;
+  function pauseCongrats() { if (congratsVideo && !congratsVideo.paused) { try { congratsVideo.pause(); } catch (e) {} } }
   var eventFab = doc.getElementById('eventFab');
   var shortsFab = doc.getElementById('shortsFab');
   var mq = window.matchMedia('(max-width: 1023px)');
@@ -154,8 +153,8 @@
 
   /* ---------- 상태 ---------- */
   var state = {
-    closed: { event: false, shorts: false, anthem: false }, /* 이번 방문에서 ✕로 닫음 */
-    shown: { event: false, shorts: false, anthem: false },  /* 플로팅 버튼으로 강제 다시 열기 */
+    closed: { event: false, congrats: false, shorts: false, anthem: false }, /* 이번 방문에서 ✕로 닫음 */
+    shown: { event: false, congrats: false, shorts: false, anthem: false },  /* 플로팅 버튼으로 강제 다시 열기 */
     active: 0,                               /* 보이는 팝업 중 현재 슬라이드(모바일) */
     layerOpen: false
   };
@@ -548,10 +547,12 @@
   function applyVisibility() {
     var vis = visibleKinds();
     if (eventPop) eventPop.classList.toggle('is-hidden', vis.indexOf('event') < 0);
+    if (congratsPop) congratsPop.classList.toggle('is-hidden', vis.indexOf('congrats') < 0);
     if (shortsPop) shortsPop.classList.toggle('is-hidden', vis.indexOf('shorts') < 0);
     if (anthemPop) anthemPop.classList.toggle('is-hidden', vis.indexOf('anthem') < 0);
     if (pair) {
       pair.classList.toggle('only-event', vis.length === 1 && vis[0] === 'event');
+      pair.classList.toggle('only-congrats', vis.length === 1 && vis[0] === 'congrats');
       pair.classList.toggle('only-shorts', vis.length === 1 && vis[0] === 'shorts');
       pair.classList.toggle('only-anthem', vis.length === 1 && vis[0] === 'anthem');
     }
@@ -568,6 +569,7 @@
       try { video.pause(); } catch (e) {}
     }
     if (shouldRunEvent()) evStart(); else evStop();
+    if (isMobile() && currentKind() !== 'congrats') pauseCongrats();
     if (SUB_LANG) layoutSubs();
   }
 
@@ -590,6 +592,7 @@
     modal.setAttribute('aria-hidden', 'true');
     body.classList.remove('popup-open');
     try { video.pause(); } catch (e) {}
+    pauseCongrats();
     evStop();
     if (lastFocus && lastFocus.focus) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}

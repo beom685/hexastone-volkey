@@ -1,0 +1,100 @@
+/* ============================================================
+   HEXASTONE MATERIAL HISTORY (2013–2026) — 전용 스타일
+   기존 css/style.css(포레스트 에메랄드 배색) 위에 얹는 페이지 전용 규칙
+   ============================================================ */
+.hist-hero h1 em{font-style:normal;color:var(--gold-2)}
+.hist-hero .ph-lead{max-width:72ch}
+
+/* ---------- 상단 4대 지표 밴드 ---------- */
+.hist-stats{background:var(--navy-950);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.hist-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.hist-stat{padding:34px 28px;border-left:1px solid rgba(255,255,255,.1)}
+.hist-stat:first-child{border-left:0;padding-left:0}
+.hist-stat b{display:block;font-size:clamp(28px,2.9vw,40px);font-weight:900;letter-spacing:-.03em;color:var(--gold-2);line-height:1;white-space:nowrap}
+.hist-stat b small{font-size:.5em;font-weight:700;margin-left:3px;color:var(--gold-2);letter-spacing:0}
+.hist-stat span{display:block;margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.02em;line-height:1.5}
+
+/* ---------- 8개국 풋프린트 스트립 ---------- */
+.hist-footprint{background:#fff;border-bottom:1px solid var(--line)}
+.hist-footprint .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;padding:20px 0;flex-wrap:wrap}
+.hist-fp-title{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--navy-900)}
+.hist-flags{display:flex;flex-wrap:wrap;gap:8px}
+.hist-flag{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;background:var(--ivory);border:1px solid #CFD9D1;font-size:12.5px;font-weight:700;color:#1D382D;white-space:nowrap}
+.hist-flag b{color:var(--gold-3)}
+
+/* ---------- 세계지도 ---------- */
+.hist-map-sec .head-split{margin-bottom:30px}
+.hist-legend{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.hist-legend span{display:inline-flex;align-items:center;gap:6px}
+.hist-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.hist-legend i.hq{background:var(--gold)}
+.hist-legend i.gl{background:#14523E}
+.hist-map{margin:0;background:#fff;padding:16px;border-radius:16px;border:1px solid #D5DDD6;box-shadow:0 16px 38px -28px rgba(15,61,46,.3)}
+.hist-map img{display:block;width:100%;height:auto;border-radius:14px}
+.hist-map-cap{margin-top:12px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* ---------- KEY MOMENTS ---------- */
+.hist-ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hist-gcard{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #D9E1DA;box-shadow:0 12px 26px -18px rgba(15,61,46,.28);transition:.3s}
+.hist-gcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(200,165,92,.55)}
+.hist-gcard img{width:100%;height:172px;object-fit:cover;display:block}
+.hist-gcard .gc{padding:14px 16px 16px}
+.hist-gcard .yr{font-size:11.5px;font-weight:900;color:var(--gold-3);letter-spacing:.06em}
+.hist-gcard h3{font-size:14.5px;font-weight:700;color:var(--navy-900);margin-top:4px;line-height:1.42;letter-spacing:-.01em}
+
+/* ---------- ERA TIMELINE ---------- */
+.hist-eras{display:flex;flex-direction:column;gap:30px}
+.hist-era{background:#fff;border-radius:16px;border:1px solid #D5DDD6;overflow:hidden;box-shadow:0 16px 38px -28px rgba(15,61,46,.32)}
+.hist-era-head{background:linear-gradient(90deg,var(--navy-900) 0%,var(--navy-800) 100%);color:#fff;padding:24px 32px;display:flex;align-items:center;gap:24px;border-bottom:2px solid var(--gold)}
+.hist-era-num{font-size:42px;font-weight:900;color:var(--gold-2);line-height:1;letter-spacing:-.03em;padding-right:22px;border-right:1px solid rgba(230,205,150,.35);flex:0 0 auto}
+.hist-era-meta{min-width:0}
+.hist-era-eng{font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-2)}
+.hist-era-meta h3{font-size:clamp(20px,2.2vw,26px);font-weight:900;margin-top:3px;letter-spacing:-.02em;line-height:1.25}
+.hist-era-meta h3 span{font-size:.76em;font-weight:700;color:rgba(255,255,255,.88);margin-left:8px}
+.hist-era-meta p{font-size:13.5px;color:rgba(244,246,241,.82);margin-top:6px;line-height:1.65}
+.hist-rows{padding:8px 30px 16px}
+.hist-row{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center;padding:12px;border-bottom:1px solid #E7ECE8;font-size:14.5px}
+.hist-row:last-child{border-bottom:0}
+.hist-row.hl{background:#F5F8F3;border-radius:8px;margin:4px -6px;padding:12px 20px;border-bottom:0;border-left:4px solid var(--gold)}
+.hist-row .hdt{font-weight:900;color:var(--navy-900);font-size:14px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.hist-row .htx{color:#1D2E27;font-weight:500;line-height:1.55}
+html[lang="ko"] .hist-row .htx{word-break:keep-all}
+html[lang="en"] .hist-row .htx,html[lang="de"] .hist-row .htx,html[lang="sv"] .hist-row .htx{overflow-wrap:break-word;word-break:normal}
+.hist-row.hl .htx{font-weight:700;color:var(--navy-900)}
+.hist-row .hrb{text-align:right}
+.hist-badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:10.5px;font-weight:900;letter-spacing:.06em;background:var(--navy-900);color:var(--gold-2);white-space:nowrap}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1024px){
+  .hist-ggrid{grid-template-columns:1fr 1fr}
+  .hist-row{grid-template-columns:132px 1fr 126px;gap:12px}
+}
+@media (max-width:980px){
+  .hist-stats .wrap{grid-template-columns:1fr 1fr}
+  .hist-stat{padding:26px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .hist-stat:nth-child(odd){border-left:0;padding-left:0}
+  .hist-stat:nth-child(n+3){border-bottom:0}
+}
+@media (max-width:720px){
+  .hist-era-head{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}
+  .hist-era-num{border-right:0;border-bottom:1px solid rgba(230,205,150,.35);padding:0 0 8px;font-size:34px}
+  .hist-era-meta h3 span{display:block;margin:4px 0 0}
+  .hist-rows{padding:6px 14px 12px}
+  .hist-row{grid-template-columns:1fr auto;row-gap:5px;padding:12px 6px;font-size:14px}
+  .hist-row.hl{margin:4px 0;padding:12px 12px}
+  .hist-row .hdt{grid-column:1;grid-row:1}
+  .hist-row .hrb{grid-column:2;grid-row:1}
+  .hist-row .htx{grid-column:1/-1;grid-row:2}
+  .hist-gcard img{height:132px}
+  .hist-footprint .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+  .hist-map{padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .hist-map img{min-width:620px}
+  .hist-map-cap{min-width:0}
+  .hist-ggrid{gap:12px}
+}
+@media (max-width:420px){
+  .hist-flag{font-size:11.5px;padding:5px 10px}
+  .hist-gcard .gc{padding:12px}
+  .hist-gcard h3{font-size:13.5px}
+  .hist-stat b{font-size:26px}
+}
