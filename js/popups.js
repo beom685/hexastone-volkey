@@ -8,7 +8,22 @@
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
    언어는 <html lang="ko|en|de|sv">을 감지해 국문/영문/독일어/스웨덴어 문구·자산 경로를 자동 분기한다.
    외부(js/anthem.js)에서는 window.VolkeyPopups.openAnthem() / reopen(kind)로 팝업을 연다.
+   2026-12-30: PC 팝업 미표시 재발 방지 — 초기화 try/catch + 4.2초 백스톱 + 캐시 무효화(?v=)
+   2026-12-30: 축사 영상 영문 자막(EN CC · 커스텀 자막 바, KR/EN/DE/SV 공용)
    ============================================================ */
+
+/* 2026-12-30 · PC 팝업 안전장치(백스톱)
+   이 파일의 초기화가 어떤 이유로든(예외·중단) 끝나지 않아도 4.2초 뒤에는
+   '깨끗한 화면'(body.stage-clean) 상태를 반드시 해제하고, 보여야 할 팝업이 있으면 연다.
+   '오늘 하루 보지 않기'로 숨긴 팝업은 visibleKinds()가 존중하므로 강제로 열지 않는다. */
+(function () {
+  function backstop() {
+    try { document.body.classList.remove('stage-clean'); } catch (e) {}
+    try { if (window.VolkeyPopups && window.VolkeyPopups.ensureOpen) window.VolkeyPopups.ensureOpen(); } catch (e) {}
+  }
+  window.setTimeout(backstop, 4200);
+})();
+
 (function () {
   'use strict';
 
@@ -201,7 +216,7 @@
   var cur = 0;
   var loaded = false;
 
-  /* ---------- 자막 오버레이 (DE·SV 전용) ---------- */
+  /* ---------- 자막 오버레이 (DE·SV 쇼츠 전용) ---------- */
   var subBox = null;
   var subTextEl = null;
   var ccBtn = null;
@@ -358,6 +373,121 @@
     if (typeof ResizeObserver !== 'undefined') {
       try { new ResizeObserver(function () { layoutSubs(); }).observe(stage); } catch (err) {}
     }
+  }
+
+  /* ============================================================
+     축사 영상 영문 자막 (EN CC · 커스텀 자막 바 — KR/EN/DE/SV 공용)
+     assets/event/congrats_combined_en.vtt 를 읽어 영상 아래 자막 바에 표시한다.
+     <track default>는 표준·접근성용으로 두고 네이티브 렌더링은 hidden으로 꺼서
+     영상에 이미 박혀 있는 자막과 겹치지 않게 한다. EN CC 버튼은 기본 ON.
+     ============================================================ */
+  var CONG_CC_KEY = 'volkey_congrats_cc_v1';
+  var CONG_VTT_PATH = 'assets/event/congrats_combined_en.vtt';
+  var CONG_CC_LABEL = {
+    ko: '영문 자막 켜기/끄기', en: 'Toggle English subtitles',
+    de: 'Englische Untertitel ein-/ausblenden', sv: 'Växla engelska undertexter'
+  }[LANGKEY];
+  var congratsMedia = congratsPop ? congratsPop.querySelector('.congrats-media') : null;
+  var congSubBox = null, congSubText = null, congCCBtn = null;
+  var congCues = [], congShown = -2, congCCOn = true;
+
+  /* 네이티브 <track> 렌더링은 끄고(hidden) 커스텀 바만 표시 */
+  function congHideNativeTrack() {
+    if (!congratsVideo || !congratsVideo.textTracks) return;
+    var tts = congratsVideo.textTracks;
+    for (var i = 0; i < tts.length; i++) {
+      if (tts[i].kind === 'subtitles' || tts[i].kind === 'captions') {
+        try { tts[i].mode = 'hidden'; } catch (e) {}
+      }
+    }
+  }
+
+  function congUpdate() {
+    if (!congSubBox || !congSubText) return;
+    if (!congCCOn || !state.layerOpen || !congratsVideo) {
+      if (congShown !== -1) { congShown = -1; congSubText.classList.remove('is-on'); }
+      return;
+    }
+    var t = congratsVideo.currentTime || 0;
+    var hit = -1;
+    for (var k = 0; k < congCues.length; k++) {
+      var c = congCues[k];
+      if (c.s > t) break;
+      if (t < c.e) { hit = k; break; }
+    }
+    if (hit === congShown) return;
+    congShown = hit;
+    if (hit < 0) {
+      congSubText.classList.remove('is-on');
+    } else {
+      congSubText.textContent = congCues[hit].t;
+      congSubText.classList.add('is-on');
+    }
+  }
+
+  function congSyncCC() {
+    if (!congCCBtn) return;
+    congCCBtn.classList.toggle('is-on', congCCOn);
+    congCCBtn.setAttribute('aria-pressed', congCCOn ? 'true' : 'false');
+    congHideNativeTrack();
+    congShown = -2;
+    congUpdate();
+  }
+
+  /* EN CC 칩 위치: 모바일은 자막 바 왼쪽, PC(≥1024px)는 영상 위 블러 밴드 우상단
+     (PC에서 자막 글자가 카드 폭을 꽉 쓸 수 있게 칩을 자막 줄에서 뺀다) */
+  function placeCongCC() {
+    if (!congCCBtn || !congratsMedia || !congSubBox || !congSubText) return;
+    if (!isMobile()) {
+      if (congCCBtn.parentNode !== congratsMedia) congratsMedia.insertBefore(congCCBtn, congSubBox);
+    } else if (congCCBtn.parentNode !== congSubBox) {
+      congSubBox.insertBefore(congCCBtn, congSubText);
+    }
+  }
+
+  if (congratsVideo && congratsMedia) {
+    /* DE/SV 페이지에는 하단 요약 박스가 있다 — CSS가 미디어 영역 최소 높이를 키울 수 있게 표시 */
+    if (congratsPop.querySelector('.congrats-summary')) congratsPop.classList.add('has-summary');
+
+    congSubBox = doc.createElement('div');
+    congSubBox.className = 'congrats-subs';
+    congSubBox.id = 'congratsSubs';
+    congCCBtn = doc.createElement('button');
+    congCCBtn.type = 'button';
+    congCCBtn.className = 'congrats-cc';
+    congCCBtn.id = 'congratsCC';
+    congCCBtn.textContent = 'EN CC';
+    congCCBtn.setAttribute('aria-label', CONG_CC_LABEL);
+    congCCBtn.title = CONG_CC_LABEL;
+    congSubText = doc.createElement('p');
+    congSubText.className = 'congrats-subs-text';
+    congSubText.id = 'congratsSubsText';
+    congSubBox.appendChild(congCCBtn);
+    congSubBox.appendChild(congSubText);
+    congratsMedia.appendChild(congSubBox);
+
+    try { if (localStorage.getItem(CONG_CC_KEY) === '0') congCCOn = false; } catch (err) {}
+    congCCBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      congCCOn = !congCCOn;
+      try { localStorage.setItem(CONG_CC_KEY, congCCOn ? '1' : '0'); } catch (err) {}
+      congSyncCC();
+    });
+    placeCongCC();
+    congSyncCC();
+
+    congratsVideo.addEventListener('timeupdate', congUpdate);
+    congratsVideo.addEventListener('seeked', congUpdate);
+    congratsVideo.addEventListener('play', congUpdate);
+    congratsVideo.addEventListener('pause', congUpdate);
+    congratsVideo.addEventListener('loadedmetadata', function () { congHideNativeTrack(); congUpdate(); });
+    var congTrackEl = congratsVideo.querySelector('track[src*="congrats_combined_en"]');
+    if (congTrackEl) congTrackEl.addEventListener('load', congHideNativeTrack);
+
+    fetch(ASSET + CONG_VTT_PATH)
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (txt) { congCues = parseVTT(txt); congShown = -2; congUpdate(); })
+      .catch(function () { congCues = []; });
   }
 
   var chipEls = [];
@@ -583,6 +713,7 @@
     body.classList.add('popup-open');
     applyVisibility();
     if (SUB_LANG) { layoutSubs(); startSubLoop(); }
+    congUpdate();
   }
 
   function closeLayer() {
@@ -594,6 +725,7 @@
     try { video.pause(); } catch (e) {}
     pauseCongrats();
     evStop();
+    congUpdate();
     if (lastFocus && lastFocus.focus) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -658,7 +790,8 @@
   window.VolkeyPopups = {
     reopen: reopen,
     openAnthem: function () { reopen('anthem'); },
-    close: closeLayer
+    close: closeLayer,
+    ensureOpen: ensureOpen
   };
 
   /* ============================================================
@@ -756,6 +889,7 @@
       pair.classList.remove('is-dragging');
       pair.style.transform = '';
     }
+    placeCongCC();
     updateSlide();
     syncMedia();
   }
@@ -767,26 +901,40 @@
     if (SUB_LANG) layoutSubs();
   });
 
-  /* ---------- 초기화 ---------- */
-  video.muted = true; /* 자동재생은 무음으로 시작, 버튼으로 소리 켜기 */
-  syncSound();
-  updateShortsUI();
-  state.active = 0;
-  applyVisibility();
-  /* 2026-12-30 · 3단계 순차 등장: ① 인트로(0~2.6s) → ② 팝업 없는 깨끗한 슬라이드 1(2.6~3.8s) → ③ 팝업 페이드인(3.8s~)
-     · 홈(4개 언어 index.html)에 타공 인트로가 재생되는 경우에만 3.8s 지연, 그 외엔 기존처럼 바로 열림
-     · prefers-reduced-motion / html.intro-off 면 지연 없음, '오늘 하루 보지 않기'는 기존대로 visibleKinds()가 존중 */
-  var introEl = doc.getElementById('siteIntro');
-  var introPlaying = !!introEl && !doc.documentElement.classList.contains('intro-off') && !reduceMotion.matches;
-  if (visibleKinds().length) {
-    if (introPlaying) {
-      body.classList.add('stage-clean'); /* 2단계(깨끗한 슬라이드 1) 동안 팝업 진입용 플로팅 버튼·로고송 플레이어 숨김 */
-      window.setTimeout(function () {
-        body.classList.remove('stage-clean');
+  /* ---------- 초기화 · 안전장치 ----------
+     2026-12-30: 인트로·초기화 도중 예외가 나더라도 3.8초 시점에 반드시 stage-clean이 풀리고
+     openLayer()가 호출되도록 초기화 전체를 try/catch로 감싸고, 실패 시 즉시 연다.
+     (파일 최상단의 4.2초 백스톱이 이 블록조차 실행되지 못한 경우까지 받는다.) */
+  function revealPopups() {
+    try { body.classList.remove('stage-clean'); } catch (e) {}
+    try { openLayer(); } catch (e) {}
+  }
+  function ensureOpen() {
+    try {
+      body.classList.remove('stage-clean');
+      if (!state.layerOpen && visibleKinds().length) openLayer();
+    } catch (e) {}
+  }
+  try {
+    video.muted = true; /* 자동재생은 무음으로 시작, 버튼으로 소리 켜기 */
+    syncSound();
+    updateShortsUI();
+    state.active = 0;
+    applyVisibility();
+    /* 2026-12-30 · 3단계 순차 등장: ① 인트로(0~2.6s) → ② 팝업 없는 깨끗한 슬라이드 1(2.6~3.8s) → ③ 팝업 페이드인(3.8s~)
+       · 홈(4개 언어 index.html)에 타공 인트로가 재생되는 경우에만 3.8s 지연, 그 외엔 기존처럼 바로 열림
+       · prefers-reduced-motion / html.intro-off 면 지연 없음, '오늘 하루 보지 않기'는 기존대로 visibleKinds()가 존중 */
+    var introEl = doc.getElementById('siteIntro');
+    var introPlaying = !!introEl && !doc.documentElement.classList.contains('intro-off') && !reduceMotion.matches;
+    if (visibleKinds().length) {
+      if (introPlaying) {
+        body.classList.add('stage-clean'); /* 2단계(깨끗한 슬라이드 1) 동안 팝업 진입용 플로팅 버튼·로고송 플레이어 숨김 */
+        window.setTimeout(revealPopups, 3800);
+      } else {
         openLayer();
-      }, 3800);
-    } else {
-      openLayer();
+      }
     }
+  } catch (err) {
+    revealPopups();
   }
 })();

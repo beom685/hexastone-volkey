@@ -1,7 +1,7 @@
 /* HEXASTONE VOLKEY — minimal network-first service worker
    Always fetches fresh HTML/CSS/JS from the network; falls back to a small
    cache only when the network is unavailable (so updates are never trapped). */
-const CACHE = 'hexastone-volkey-v1';
+const CACHE = 'hexastone-volkey-v2';
 const CORE = ['/', '/index.html'];
 
 self.addEventListener('install', (event) => {

@@ -455,10 +455,42 @@ html[lang="de"] .event-badge{font-size:9.5px;letter-spacing:.07em}
 .congrats-title em{font-style:normal;color:var(--gold-2)}
 .congrats-sub{margin-top:5px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.68);letter-spacing:-.005em}
 .congrats-media{
-  position:relative;flex:0 0 auto;width:100%;aspect-ratio:16/9;border:1px solid rgba(200,165,92,.5);
-  background:#000;overflow:hidden;box-shadow:0 18px 34px -22px rgba(0,0,0,.85);
+  position:relative;flex:0 0 auto;width:100%;border:1px solid rgba(200,165,92,.5);
+  background:#061A14;overflow:hidden;box-shadow:0 18px 34px -22px rgba(0,0,0,.85);
+  display:flex;flex-direction:column;
 }
-.congrats-media video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.congrats-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+/* 2026-12-30 · 영문 자막 바 (EN CC 토글 기본 ON · 다크 반투명 + 골드 1px 테두리)
+   영상 아래 전용 줄에 놓아 재생 컨트롤 바와 영상 속 기존 자막을 가리지 않는다. popups.js가 생성. */
+.congrats-subs{
+  position:relative;z-index:3;flex:0 0 auto;
+  display:flex;align-items:center;gap:8px;
+  min-height:66px;margin:6px 7px 7px;padding:6px 8px;
+  background:rgba(6,18,14,.9);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border:1px solid rgba(200,165,92,.78);border-radius:3px;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.congrats-subs-text{
+  flex:1 1 auto;min-width:0;margin:0;text-align:center;
+  color:#fff;font-weight:700;letter-spacing:.002em;line-height:1.38;
+  font-size:12.5px;text-shadow:0 1px 3px rgba(0,0,0,.7);
+  opacity:0;transition:opacity .12s linear;
+  overflow-wrap:break-word;word-break:normal;hyphens:none;
+}
+.congrats-subs-text.is-on{opacity:1}
+.congrats-cc{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  height:24px;padding:0 8px;border-radius:999px;
+  background:rgba(8,35,26,.86);border:1px solid rgba(200,165,92,.78);
+  color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;line-height:1;white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.congrats-cc:hover{background:rgba(200,165,92,.24)}
+.congrats-cc.is-on{
+  background:linear-gradient(135deg,#C8A55C 0%,#E6CD96 100%);
+  border-color:transparent;color:#12100A;
+}
 .congrats-note{margin:0;font-size:12px;line-height:1.62;color:rgba(255,255,255,.76);letter-spacing:-.01em}
 .congrats-summary{
   flex:0 0 auto;padding:11px 12px;border:1px solid rgba(200,165,92,.32);border-left:2px solid var(--gold);
@@ -546,14 +578,22 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   /* ② 축사영상 — 카드 높이 640 통일: 영상 영역이 남는 높이를 채우며, 영상 주변 여백은 포스터 앰비언트 블러로 채운다 */
   .congrats-dialog{flex:0 1 var(--cw);width:var(--cw);height:100%;max-height:100%;align-self:stretch}
   .congrats-body{padding:15px 14px 11px;gap:9px;height:100%}
-  .congrats-media{flex:1 1 auto;min-height:158px;aspect-ratio:auto;overflow:hidden;background:#061A14}
+  .congrats-media{flex:1 1 auto;min-height:258px;aspect-ratio:auto;overflow:hidden;background:#061A14;
+    display:flex;flex-direction:column;justify-content:center;gap:7px;padding:9px 0}
+  /* DE/SV는 하단 요약 박스(.congrats-summary)가 있어 카드 내용이 길다 — 미디어 영역이 눌려 자막 바가 잘리지 않도록 최소 높이를 키운다 */
+  .congrats-dialog.has-summary .congrats-media{min-height:322px}
   .congrats-media::before{content:"";position:absolute;inset:-6%;pointer-events:none;
     background:url("../assets/event/congrats_poster.jpg") center/cover no-repeat;
     filter:blur(18px) brightness(.4) saturate(1.2);transform:scale(1.06)}
-  .congrats-media video{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;
+  .congrats-media video{position:relative;z-index:1;
     width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;
     border-top:1px solid rgba(200,165,92,.55);border-bottom:1px solid rgba(200,165,92,.55);
     box-shadow:0 18px 36px -14px rgba(0,0,0,.85)}
+  /* 영문 자막 바(PC): EN CC 칩은 영상 위 블러 밴드 우상단에 띄워(JS가 media로 이동) 자막 줄이 카드 폭을 꽉 쓴다.
+     높이는 늘 4줄분(78px)으로 고정해 자막이 바뀌어도 영상이 흔들리지 않게 한다. */
+  .congrats-subs{min-height:78px;margin:0 7px;padding:6px 8px}
+  .congrats-subs-text{font-size:11.5px;line-height:1.38}
+  .congrats-media > .congrats-cc{position:absolute;top:10px;right:10px;z-index:4;height:22px;padding:0 7px;font-size:9px}
   .congrats-eyebrow{font-size:9px;letter-spacing:.12em}
   .congrats-title{font-size:clamp(15px,1.25vw,17.5px);margin-top:7px}
   .congrats-sub{font-size:10px;line-height:1.45;margin-top:4px}
@@ -690,6 +730,8 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   .congrats-eyebrow{font-size:9.5px;letter-spacing:.12em}
   .congrats-title{font-size:18px;margin-top:8px}
   .congrats-sub{font-size:11px;line-height:1.45}
+  .congrats-subs{min-height:66px}
+  /* 영문 자막 바는 영상 바로 아래(컨트롤 바 밖) — 영상·컨트롤과 겹치지 않는다 */
   .congrats-note{font-size:11.5px;line-height:1.6}
   .congrats-summary{padding:10px 11px}
   .congrats-summary h3{font-size:10.5px}
@@ -751,6 +793,7 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   .popup-modal,.popup-dialog,.shorts-fab{transition:none}
   .shorts-sound{animation:none}
   .shorts-subs{transition:none}
+  .congrats-subs-text{transition:none}
   .event-slide{transition:none}
   .anthem-dialog.is-playing .anthem-waves i,
   .anthem-dialog.is-playing .anthem-now-k{animation:none}
