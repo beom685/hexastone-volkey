@@ -1,13 +1,12 @@
 /* ============================================================
-   VOLKEY POPUPS — 메인(index.html / en/index.html) 공용
+   VOLKEY POPUPS — 메인(index.html / en/index.html / de / sv) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (사진 3장 자동 슬라이드)
    ② 창립 1주년·유럽 수출 축하 영상 통합본 (10분 43초 · controls 재생 · DE/SV 하단 요약 박스)
    ③ VOLKEY AI 쇼츠 8편 (9:16 자동재생·소리 켜기·이어보기 — 최신 추가: HEXACAMP 안전캠핑 쇼츠 v7)
-   ④ HEXASTONE · VOLKEY 기업 로고송 (오디오 제어·진행 바·동기화 가사는 js/anthem.js 담당)
-   PC(≥1024px): 4개 콤팩트 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(4개)·인디케이터(4점)
+   PC(≥1024px): 3개 가로 나란히 / 모바일(<1024px): 스와이프·전환 버튼(3개)·인디케이터(3점)
    각 팝업은 개별 ✕ 닫기 · 오늘 하루 보지 않기를 가진다.
    언어는 <html lang="ko|en|de|sv">을 감지해 국문/영문/독일어/스웨덴어 문구·자산 경로를 자동 분기한다.
-   외부(js/anthem.js)에서는 window.VolkeyPopups.openAnthem() / reopen(kind)로 팝업을 연다.
+   2026-12-30: 기업 로고송을 팝업에서 빼고 히어로 슬라이드 하단 바로 옮김 (오디오·가사는 js/anthem.js 담당)
    2026-12-30: PC 팝업 미표시 재발 방지 — 초기화 try/catch + 4.2초 백스톱 + 캐시 무효화(?v=)
    2026-12-30: 축사 영상 영문 자막(EN CC · 커스텀 자막 바, KR/EN/DE/SV 공용)
    ============================================================ */
@@ -142,9 +141,9 @@
   var EVENT_PHOTOS = EVENT_PHOTO_SRC.map(function (src, i) { return { src: src, cap: EVENT_CAPS[LANGKEY][i] }; });
   var EVENT_INTERVAL = 3500; /* 3.5초 간격 자동 슬라이드 */
 
-  var HIDE_KEYS = { event: 'volkey_event_hide_until', congrats: 'volkey_congrats_hide_until', shorts: 'volkey_shorts_hide_until', anthem: 'volkey_anthem_popup_hide_until' };
+  var HIDE_KEYS = { event: 'volkey_event_hide_until', congrats: 'volkey_congrats_hide_until', shorts: 'volkey_shorts_hide_until' };
   var DAY_MS = 24 * 60 * 60 * 1000;
-  var ORDER = ['event', 'congrats', 'shorts', 'anthem'];
+  var ORDER = ['event', 'congrats', 'shorts'];
 
   var doc = document;
   var body = doc.body;
@@ -157,8 +156,7 @@
   var eventPop = doc.getElementById('eventPopup');
   var congratsPop = doc.getElementById('congratsPopup');
   var shortsPop = doc.getElementById('shortsPopup');
-  var anthemPop = doc.getElementById('anthemPopup');
-  var POPS = { event: eventPop, congrats: congratsPop, shorts: shortsPop, anthem: anthemPop };
+  var POPS = { event: eventPop, congrats: congratsPop, shorts: shortsPop };
   var congratsVideo = congratsPop ? congratsPop.querySelector('video') : null;
   function pauseCongrats() { if (congratsVideo && !congratsVideo.paused) { try { congratsVideo.pause(); } catch (e) {} } }
   var eventFab = doc.getElementById('eventFab');
@@ -168,8 +166,8 @@
 
   /* ---------- 상태 ---------- */
   var state = {
-    closed: { event: false, congrats: false, shorts: false, anthem: false }, /* 이번 방문에서 ✕로 닫음 */
-    shown: { event: false, congrats: false, shorts: false, anthem: false },  /* 플로팅 버튼으로 강제 다시 열기 */
+    closed: { event: false, congrats: false, shorts: false }, /* 이번 방문에서 ✕로 닫음 */
+    shown: { event: false, congrats: false, shorts: false },  /* 플로팅 버튼으로 강제 다시 열기 */
     active: 0,                               /* 보이는 팝업 중 현재 슬라이드(모바일) */
     layerOpen: false
   };
@@ -679,12 +677,10 @@
     if (eventPop) eventPop.classList.toggle('is-hidden', vis.indexOf('event') < 0);
     if (congratsPop) congratsPop.classList.toggle('is-hidden', vis.indexOf('congrats') < 0);
     if (shortsPop) shortsPop.classList.toggle('is-hidden', vis.indexOf('shorts') < 0);
-    if (anthemPop) anthemPop.classList.toggle('is-hidden', vis.indexOf('anthem') < 0);
     if (pair) {
       pair.classList.toggle('only-event', vis.length === 1 && vis[0] === 'event');
       pair.classList.toggle('only-congrats', vis.length === 1 && vis[0] === 'congrats');
       pair.classList.toggle('only-shorts', vis.length === 1 && vis[0] === 'shorts');
-      pair.classList.toggle('only-anthem', vis.length === 1 && vis[0] === 'anthem');
     }
     updateSlide();
     if (!vis.length) { closeLayer(); return; }
@@ -786,10 +782,9 @@
   if (eventFab) eventFab.addEventListener('click', function () { reopen('event'); });
   if (shortsFab) shortsFab.addEventListener('click', function () { reopen('shorts'); });
 
-  /* 외부(js/anthem.js 미니 플레이어 등)에서 팝업을 열 때 사용하는 공용 API */
+  /* 외부(플로팅 버튼 등)에서 팝업을 다시 열 때 사용하는 공용 API */
   window.VolkeyPopups = {
     reopen: reopen,
-    openAnthem: function () { reopen('anthem'); },
     close: closeLayer,
     ensureOpen: ensureOpen
   };

@@ -1,8 +1,9 @@
 /* ============================================================
-   VOLKEY POPUPS — 메인(index.html · en/index.html) 공용
+   VOLKEY POPUPS — 메인(index.html · en/index.html · de · sv) 공용
    ① 유럽 7개국 수출계약 & 창립 1주년 기념식 (SPECIAL EVENT)
-   ② VOLKEY AI 쇼츠 8편
-   ③ HEXASTONE · VOLKEY 기업 로고송 (CORPORATE ANTHEM · 가사 동기화)
+   ② 창립 1주년·유럽 수출 축하 영상 통합본 (EN CC 자막 바)
+   ③ VOLKEY AI 쇼츠 8편
+   (기업 로고송은 팝업에서 빼고 히어로 슬라이드 하단 .anthem-bar 로 이동 — css/anthem.css)
    PC(≥1024px)  : 3개 팝업 가로 나란히 + 개별 닫기/오늘 하루 보지 않기
    모바일(<1024px): 한 화면에서 스와이프·전환 버튼(3개)·인디케이터(3점)로 전환
    ============================================================ */
@@ -267,172 +268,6 @@ html[lang="de"] .event-badge{font-size:9.5px;letter-spacing:.07em}
 .shorts-more:hover{color:#fff}
 
 /* ============================================================
-   ③ 기업 로고송 팝업 (HEXASTONE · VOLKEY Corporate Anthem)
-   — 상단 뮤직 플레이어(음파·진행 바) + 하단 동기화 가사 자막
-   ============================================================ */
-.anthem-dialog{flex-direction:column;min-width:0}
-.anthem-body{
-  position:relative;display:flex;flex-direction:column;gap:11px;
-  width:100%;height:100%;min-height:0;padding:20px 20px 13px;
-}
-.anthem-head{flex:0 0 auto;padding-right:38px}
-.anthem-logo-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;min-width:0}
-.anthem-logo{display:block;flex:0 1 auto;min-width:0;height:clamp(16px,1.5vw,20px);width:auto;max-width:46%;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
-.anthem-badge{
-  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
-  padding:5px 8px;border-radius:999px;
-  background:rgba(8,35,26,.55);border:1px solid rgba(230,205,150,.55);
-  color:var(--gold-2);font-size:9px;font-weight:700;letter-spacing:.07em;line-height:1.2;white-space:nowrap;
-}
-.anthem-title-main{
-  margin-top:12px;font-size:clamp(18px,1.5vw,22px);font-weight:900;
-  line-height:1.28;letter-spacing:-.04em;color:#fff;
-}
-.anthem-title-main em{font-style:normal;color:var(--gold-2)}
-.anthem-sub{margin-top:5px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.7)}
-
-/* 뮤직 플레이어 화면 — 시네마틱 배경 영상(무음 루프) 위에 음파·컨트롤·진행 바 */
-.anthem-music{
-  position:relative;flex:0 0 auto;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  height:clamp(176px,23vh,200px);
-  padding:11px 14px 12px;
-  border:1px solid rgba(200,165,92,.5);
-  background:#061A14;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 20px 38px -22px rgba(0,0,0,.85);
-}
-.anthem-bg{
-  position:absolute;inset:0;z-index:0;width:100%;height:100%;
-  object-fit:cover;object-position:center 42%;
-  filter:saturate(1.06) contrast(1.02) brightness(1.04);
-  pointer-events:none;user-select:none;-webkit-user-select:none;
-}
-.anthem-music::after{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(8,35,26,.08) 0%,rgba(8,35,26,0) 24%,rgba(8,35,26,.36) 54%,rgba(8,35,26,.8) 80%,rgba(8,35,26,.94) 100%),
-    radial-gradient(120% 100% at 50% 118%,rgba(200,165,92,.24) 0%,rgba(200,165,92,0) 58%);
-}
-.anthem-music > :not(.anthem-bg){position:relative;z-index:2}
-.anthem-waves{display:flex;align-items:center;justify-content:space-between;gap:2.5px;height:38px;margin-bottom:9px}
-.anthem-waves i{
-  display:block;flex:1 1 0;min-width:2px;max-width:6px;height:100%;border-radius:3px;
-  background:linear-gradient(180deg,var(--gold-2) 0%,var(--gold) 58%,rgba(200,165,92,.22) 100%);
-  transform:scaleY(var(--h,.3));transform-origin:center;opacity:.45;
-  transition:opacity .3s ease;
-  filter:drop-shadow(0 1px 3px rgba(0,0,0,.65));
-}
-.anthem-dialog.is-playing .anthem-waves i{
-  opacity:1;
-  animation:anthemWave 1.15s ease-in-out infinite;
-  animation-delay:calc(var(--d,0) * 1ms);
-}
-@keyframes anthemWave{
-  0%,100%{transform:scaleY(calc(var(--h,.3) * .32))}
-  50%{transform:scaleY(var(--h,.3))}
-}
-.anthem-ctl-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.anthem-pop-toggle{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:48px;padding:0 22px;border-radius:999px;flex:0 0 auto;
-  background:linear-gradient(135deg,#C8A55C 0%,#E6CD96 100%);
-  color:#12100A;font-size:15px;font-weight:800;letter-spacing:.005em;line-height:1;white-space:nowrap;
-  box-shadow:0 12px 26px -10px rgba(200,165,92,.85),inset 0 0 0 1px rgba(255,255,255,.4);
-  transition:filter .2s,transform .15s,box-shadow .2s;
-}
-.anthem-pop-toggle:hover{filter:brightness(1.06)}
-.anthem-pop-toggle:active{transform:translateY(1px)}
-.anthem-pop-ico{font-size:13px;line-height:1}
-.anthem-dialog.is-playing .anthem-pop-toggle{
-  box-shadow:0 12px 30px -8px rgba(200,165,92,1),0 0 0 3px rgba(200,165,92,.2),inset 0 0 0 1px rgba(255,255,255,.45);
-}
-.anthem-now{
-  display:inline-flex;align-items:center;gap:6px;min-width:0;
-  font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--gold-2);white-space:nowrap;
-  overflow:hidden;
-}
-.anthem-now-k{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--gold-2);opacity:.45}
-.anthem-dialog.is-playing .anthem-now-k{opacity:1;animation:anthemDot 1.4s ease-in-out infinite}
-@keyframes anthemDot{
-  0%,100%{box-shadow:0 0 0 0 rgba(230,205,150,.6)}
-  50%{box-shadow:0 0 0 5px rgba(230,205,150,0)}
-}
-.anthem-now-prefix{color:rgba(255,255,255,.5);font-weight:600;letter-spacing:.03em}
-.anthem-now-name{overflow:hidden;text-overflow:ellipsis}
-.anthem-progress{margin-top:10px}
-.anthem-progress-track{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.24);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.5)}
-.anthem-progress-fill{
-  position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:999px;
-  background:linear-gradient(90deg,var(--gold) 0%,var(--gold-2) 100%);
-  box-shadow:0 0 10px rgba(230,205,150,.7);
-  transition:width .25s linear;
-}
-.anthem-times{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;
-  font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.86);
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 1px 6px rgba(0,0,0,.85);
-}
-.anthem-time-cur{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto}
-.anthem-times .anthem-sep{color:rgba(255,255,255,.38)}
-.anthem-times #anthemCur{color:var(--gold-2)}
-.anthem-now{justify-content:flex-end}
-
-/* 동기화 가사(자막) 영역 */
-.anthem-lyrics{
-  position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;
-  padding:2px 8px 4px 2px;margin-right:-6px;
-  border-top:1px solid rgba(200,165,92,.22);
-  scrollbar-width:thin;scrollbar-color:rgba(200,165,92,.55) transparent;
-  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-}
-.anthem-lyrics::-webkit-scrollbar{width:6px}
-.anthem-lyrics::-webkit-scrollbar-thumb{background:rgba(200,165,92,.45);border-radius:3px}
-.anthem-lyrics::-webkit-scrollbar-track{background:transparent}
-.anthem-lyrics-inner{padding:6px 2px 14px}
-.anthem-sec{
-  position:relative;margin:0 0 5px;padding:9px 10px 10px 12px;
-  border-left:2px solid transparent;border-radius:2px;
-  transition:background .35s ease,border-color .35s ease;
-}
-.anthem-sec h3{margin:0 0 5px}
-.anthem-sec-btn{
-  display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;cursor:pointer;
-  font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--gold);
-  text-transform:uppercase;line-height:1.4;
-  transition:color .2s;
-}
-.anthem-sec-btn:hover{color:var(--gold-2)}
-.anthem-sec-no{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:2px 5px;border-radius:2px;background:rgba(200,165,92,.16);
-  color:var(--gold-2);font-size:9.5px;font-weight:800;letter-spacing:.06em;
-  font-variant-numeric:tabular-nums;transition:background .35s,color .35s;
-}
-.anthem-sec p{
-  margin:0;font-size:12.8px;line-height:1.72;letter-spacing:-.005em;
-  color:rgba(255,255,255,.56);transition:color .35s ease;
-}
-.anthem-sec p + p{margin-top:7px}
-.anthem-sec.is-active{
-  background:linear-gradient(90deg,rgba(200,165,92,.16) 0%,rgba(200,165,92,.02) 100%);
-  border-left-color:var(--gold);
-}
-.anthem-sec.is-active .anthem-sec-btn{color:var(--gold-2)}
-.anthem-sec.is-active p{color:#fff}
-.anthem-sec.is-active .anthem-sec-no{background:linear-gradient(135deg,#C8A55C,#E6CD96);color:#12100A}
-
-.anthem-foot{
-  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-top:7px;border-top:1px solid rgba(255,255,255,.1);
-}
-.anthem-credit{
-  font-size:10.5px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.45);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.anthem-foot .popup-hide-today{flex:0 0 auto}
-
-/* ============================================================
    ② 창립 1주년·유럽 수출 축하 영상 통합본 (assets/event/congrats_combined.mp4)
    — 영상 아래: KR/EN 안내문, DE/SV 별도 언어 요약 박스
    ============================================================ */
@@ -541,16 +376,16 @@ body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
 body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ============================================================
-   PC (≥1024px) — 4개 팝업 콤팩트 4열 (행사 · 축사영상 · AI 쇼츠 · 로고송)
-   — 1280~1440px에서 네 개가 겹침·잘림 없이 한눈에 들어오도록 축소 (2026-12-30)
+   PC (≥1024px) — 3개 팝업 콤팩트 3열 (행사 · 축사영상 · AI 쇼츠) 가운데 정렬
+   — 1280~1920px에서 세 개가 겹침·잘림 없이 한눈에 들어오도록 조정 (2026-12-30)
    ============================================================ */
 @media (min-width:1024px){
   .popup-pair{
-    --ph:clamp(520px,calc(100vh - 104px),640px);  /* 카드 최대 높이 — 뷰포트 − 96px 여유 안 */
-    --cw:clamp(276px,21vw,304px);                  /* 4열 공통 카드 폭 (~290–310px) */
+    --ph:clamp(520px,calc(100vh - 104px),640px);  /* 카드 최대 높이 — 뷰포트 − 104px 여유 안 */
+    --cw:clamp(300px,27vw,400px);                  /* 3열 공통 카드 폭 (300~400px) */
     display:flex;align-items:center;justify-content:center;
-    gap:clamp(8px,0.8vw,12px);
-    width:min(1360px,100%);height:var(--ph);
+    gap:clamp(10px,0.9vw,14px);
+    width:min(1300px,100%);height:var(--ph);
     transform:none;
   }
   .popup-dialog{flex:0 1 auto;min-width:0}
@@ -630,27 +465,6 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   .shorts-cc{top:44px;right:8px;min-width:36px;height:26px;padding:0 8px;font-size:10px}
   .shorts-stage.is-paused::after{width:52px;height:52px;font-size:18px}
 
-  /* ④ 기업 로고송 — 콤팩트 폭에 맞춘 플레이어·가사 */
-  .anthem-dialog{flex:0 1 var(--cw);width:var(--cw);height:100%}
-  .anthem-body{padding:15px 13px 10px;gap:8px}
-  .anthem-head{padding-right:34px}
-  .anthem-logo{height:15px;max-width:46%}
-  .anthem-badge{font-size:8px;padding:4px 7px}
-  .anthem-title-main{font-size:clamp(15px,1.25vw,17.5px);margin-top:8px}
-  .anthem-sub{font-size:10.5px;margin-top:3px}
-  .anthem-music{height:clamp(124px,16vh,148px);padding:8px 10px 9px}
-  .anthem-waves{height:24px;margin-bottom:7px;gap:2px}
-  .anthem-pop-toggle{height:38px;padding:0 16px;font-size:12.5px}
-  .anthem-now{font-size:9.5px}
-  .anthem-progress{margin-top:7px}
-  .anthem-times{font-size:10px;margin-top:5px}
-  .anthem-sec{padding:7px 6px 8px 9px}
-  .anthem-sec p{font-size:11px;line-height:1.58}
-  .anthem-sec h3{margin-bottom:3px}
-  .anthem-sec-btn{font-size:10px}
-  .anthem-credit{font-size:9px}
-  .anthem-foot .popup-hide-today{font-size:10.5px;padding:5px 0}
-
   /* 하나만 남았을 때는 조금 넉넉하게 */
   .popup-pair.only-event .event-dialog{flex-basis:min(420px,100%);width:min(420px,100%)}
   .popup-pair.only-congrats .congrats-dialog{flex-basis:min(420px,100%);width:min(420px,100%)}
@@ -662,8 +476,6 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   .popup-pair.only-shorts .shorts-dialog{flex-basis:min(360px,100%);width:min(360px,100%)}
   .popup-pair.only-shorts .shorts-chip{font-size:11.5px;min-height:32px}
   .popup-pair.only-shorts .shorts-now strong{font-size:13px}
-  .popup-pair.only-anthem .anthem-dialog{flex-basis:min(440px,100%);width:min(440px,100%)}
-  .popup-pair.only-anthem .anthem-sec p{font-size:12.8px}
 }
 
 /* 높이가 낮은 PC(≤720px 높이): 보조 문단을 접어 카드가 넘치지 않게 */
@@ -671,10 +483,6 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   .shorts-now{display:none}
   .congrats-note{display:none}
 }
-
-/* ---------- 좁은 PC(1024~1159px): 4열 배치를 비율 그대로 축소(zoom)해 겹침·넘침 없이 표시 ---------- */
-@media (min-width:1024px) and (max-width:1099px){ .popup-pair{zoom:.85} }
-@media (min-width:1100px) and (max-width:1159px){ .popup-pair{zoom:.92} }
 
 /* ---------- 모바일/태블릿(<1024px): 스와이프·전환 ---------- */
 @media (max-width:1023px){
@@ -704,7 +512,7 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
     will-change:transform;
   }
   .popup-pair.is-dragging{transition:none}
-  .popup-pair.only-event,.popup-pair.only-congrats,.popup-pair.only-shorts,.popup-pair.only-anthem{display:flex}
+  .popup-pair.only-event,.popup-pair.only-congrats,.popup-pair.only-shorts{display:flex}
   .popup-dialog{flex:0 0 100%;width:100%;height:100%;max-height:none;transform:none}
   .popup-tab{font-size:11.5px;padding:0 4px;gap:3px}
 
@@ -759,27 +567,7 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   .popup-dialog .shorts-badge{left:10px;top:10px;font-size:11px;padding:6px 10px}
   .popup-x{top:10px;right:10px;width:36px;height:36px}
 
-  /* 기업 로고송 팝업(모바일) */
-  .anthem-dialog{display:flex}
-  .anthem-body{padding:15px 13px calc(10px + env(safe-area-inset-bottom,0px));gap:9px}
-  .anthem-head{padding-right:44px}
-  .anthem-logo{height:18px;max-width:46%}
-  .anthem-badge{font-size:8.5px;padding:4px 8px;letter-spacing:.06em}
-  .anthem-title-main{font-size:19px;margin-top:9px}
-  .anthem-sub{font-size:11.5px;margin-top:4px}
-  .anthem-music{height:184px;padding:10px 11px 11px}
-  .anthem-waves{height:30px;margin-bottom:8px}
-  .anthem-pop-toggle{height:44px;padding:0 18px;font-size:14px}
-  .anthem-now{font-size:10px}
-  .anthem-now-prefix{display:none}
-  .anthem-progress{margin-top:9px}
-  .anthem-lyrics{padding-right:8px}
-  .anthem-sec{padding:8px 8px 9px 10px}
-  .anthem-sec p{font-size:13px;line-height:1.7}
-  .anthem-credit{display:none}
-  .anthem-foot{justify-content:flex-end;padding-top:5px}
-
-  /* 인디케이터 점 4개 */
+  /* 인디케이터 점 3개 */
   .popup-dots{display:flex;gap:7px;justify-content:center;align-items:center;padding:9px 0 1px;flex:0 0 auto}
   .popup-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .25s,background .25s}
   .popup-dots button.is-active{width:22px;border-radius:999px;background:var(--gold)}
@@ -795,7 +583,4 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
   .shorts-subs{transition:none}
   .congrats-subs-text{transition:none}
   .event-slide{transition:none}
-  .anthem-dialog.is-playing .anthem-waves i,
-  .anthem-dialog.is-playing .anthem-now-k{animation:none}
-  .anthem-progress-fill{transition:none}
 }

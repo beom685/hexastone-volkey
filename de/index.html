@@ -25,9 +25,9 @@
 <link rel="alternate" hreflang="de" href="index.html">
 <link rel="alternate" hreflang="sv" href="../sv/index.html">
 <link rel="alternate" hreflang="x-default" href="../index.html">
-<link rel="stylesheet" href="../css/style.css?v=20261230en">
-<link rel="stylesheet" href="../css/popups.css?v=20261230en">
-<link rel="stylesheet" href="../css/anthem.css?v=20261230en">
+<link rel="stylesheet" href="../css/style.css?v=20261230anthem">
+<link rel="stylesheet" href="../css/popups.css?v=20261230anthem">
+<link rel="stylesheet" href="../css/anthem.css?v=20261230anthem">
 </head>
 <body class="home">
 <!-- ===== HEXASTONE 타공(스텐실) 오프닝 인트로 — 에메랄드 커튼에 뻥 뚫린 HEXASTONE 글자 속으로 슬라이드 1 사진이 비침 (0~2.6s) ===== -->
@@ -178,6 +178,57 @@
         <button class="hero-prev" type="button" aria-label="Previous slide">&#10094;</button>
         <button class="hero-next" type="button" aria-label="Next slide">&#10095;</button>
         <span class="hero-count"><b>01</b> / 04</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Unternehmenshymne-Leiste — direkt unter dem Hero-Slider (nur manuelle Wiedergabe · Klick zum Abspielen, Text ausklappen) ===== -->
+<section class="anthem-bar" id="anthemBar" aria-label="HEXASTONE · VOLKEY Unternehmenshymne">
+  <div class="wrap ab-in">
+    <button class="ab-play" id="anthemToggle" type="button" aria-pressed="false" aria-label="HEXASTONE Unternehmenshymne abspielen">
+      <span class="ab-play-ico" id="anthemToggleIco" aria-hidden="true">&#9654;</span>
+      <span class="ab-play-label" id="anthemToggleLabel">Hymne abspielen</span>
+    </button>
+    <div class="ab-info">
+      <span class="ab-kicker">UNTERNEHMENSHYMNE</span>
+      <strong class="ab-title">HEXASTONE · VOLKEY Unternehmenshymne</strong>
+      <span class="ab-sub">Klassisches Sinfonieorchester &amp; gemischter Chor (2:14 Min.)</span>
+    </div>
+    <div class="ab-prog">
+      <div class="ab-prog-top">
+        <span class="ab-time"><span id="anthemCur">0:00</span> / <span id="anthemDur">2:14</span></span>
+        <span class="ab-now"><span class="ab-now-dot" aria-hidden="true"></span><span class="ab-now-prefix">Läuft gerade</span> <span class="ab-now-name" id="anthemNow" aria-live="polite">Strophe 1</span></span>
+      </div>
+      <div class="ab-track" id="anthemProgress" role="progressbar" aria-label="Wiedergabefortschritt der Unternehmenshymne" aria-valuemin="0" aria-valuemax="134" aria-valuenow="0" aria-valuetext="0:00 / 2:14" tabindex="0">
+        <div class="ab-fill" id="anthemProgressFill"></div>
+      </div>
+    </div>
+    <button class="ab-lyrics-btn" id="anthemLyricsToggle" type="button" aria-expanded="false" aria-controls="anthemLyrics">
+      <span id="anthemLyricsToggleLabel">Text</span><span class="ab-lyrics-chev" aria-hidden="true">&#9662;</span>
+    </button>
+  </div>
+  <div class="ab-lyrics" id="anthemLyrics" hidden>
+    <div class="wrap ab-lyrics-in">
+      <div class="ab-lyrics-grid">
+        <section class="ab-sec" data-sec="0">
+          <h3><button type="button" class="ab-sec-btn"><span class="ab-sec-no">01</span>[Strophe 1]</button></h3>
+          <p>Ein kostbares, heiliges Licht, geboren tief in der Natur<br>Durch HEXASTONEs Atem erwacht VOLKEYs Technologie<br>Strahlend auf die Zukunft unseres blauen Planeten und der gesamten Menschheit</p>
+          <p>Umwelt und Gesundheit, Nahrung und Energie vereint<br>Das eine, einzige Material, das alles in Harmonie verbindet</p>
+        </section>
+        <section class="ab-sec" data-sec="1">
+          <h3><button type="button" class="ab-sec-btn"><span class="ab-sec-no">02</span>[Refrain]</button></h3>
+          <p>HEXASTONE, VOLKEY — Lichtenergie des Lebens<br>Schutz der Umwelt unseres Planeten, Wiederherstellung der menschlichen Gesundheit<br>Reiche Ernten, um den Hunger von morgen zu lösen<br>Viren und Infektionen stoppen – eine Kraft, die die Welt bewacht<br>Das eine Material auf Erden, das eine ganz neue Zukunft baut</p>
+        </section>
+        <section class="ab-sec" data-sec="2">
+          <h3><button type="button" class="ab-sec-btn"><span class="ab-sec-no">03</span>[Strophe 2]</button></h3>
+          <p>Jenseits von scharfem Wind und Winterkälte ein Land, in dem das Leben gedeiht<br>Reiner Atem und sanfte Wärme umfangen die ganze weite Welt</p>
+        </section>
+        <section class="ab-sec" data-sec="3">
+          <h3><button type="button" class="ab-sec-btn"><span class="ab-sec-no">04</span>[Bridge &amp; Finale]</button></h3>
+          <p>Nur eines, eine große Antwort, ein Geschenk der Natur<br>Hin zu einem Morgen, an dem Erde und Menschheit eins sind</p>
+          <p>HEXASTONE, VOLKEY — Lichtenergie des Lebens<br>Umwelt, Gesundheit, Nahrung und Energie vereint<br>Viren und Infektionen stoppen – ein Licht, das alles Leben schützt<br>HEXASTONE VOLKEY baut die neue Zukunft der Menschheit</p>
+        </section>
       </div>
     </div>
   </div>
@@ -442,7 +493,6 @@
       <button class="popup-tab" type="button" role="tab" data-popup-go="0" aria-selected="true">🏆 Event</button>
       <button class="popup-tab" type="button" role="tab" data-popup-go="1" aria-selected="false">🎥 Grußvideo</button>
       <button class="popup-tab" type="button" role="tab" data-popup-go="2" aria-selected="false">🎬 Shorts</button>
-      <button class="popup-tab" type="button" role="tab" data-popup-go="3" aria-selected="false">🎼 Hymne</button>
     </div>
 
     <div class="popup-viewport" id="popupViewport">
@@ -521,57 +571,6 @@
           </div>
         </section>
 
-        <!-- ④ HEXASTONE · VOLKEY Corporate Anthem (music player + synced lyrics) -->
-        <section class="popup-dialog anthem-dialog" id="anthemPopup" role="dialog" aria-modal="true" aria-labelledby="anthemTitle" aria-hidden="true">
-          <button class="popup-x" type="button" data-popup-close="anthem" aria-label="Unternehmenshymne schließen">&#10005;</button>
-          <div class="anthem-body">
-            <div class="anthem-head">
-              <div class="anthem-logo-row"><img class="anthem-logo" src="../assets/img/logo_en_white.png" alt="HEXASTONE Co., Ltd." width="1600" height="270"> <span class="anthem-badge">UNTERNEHMENSHYMNE</span></div>
-              <h2 class="anthem-title-main" id="anthemTitle">HEXASTONE · VOLKEY <em>Unternehmenshymne</em></h2>
-              <p class="anthem-sub">Klassisches Sinfonieorchester &amp; gemischter Chor (2:14 Min.)</p>
-            </div>
-
-            <!-- Music player screen: cinematic background film (silent loop) + live wave, play/pause, progress bar -->
-            <div class="anthem-music">
-              <video class="anthem-bg" id="anthemBgVideo" autoplay muted loop playsinline preload="auto" poster="../assets/video/anthem_bg_poster.jpg" aria-hidden="true" tabindex="-1">
-                <source src="../assets/video/anthem_bg.mp4" type="video/mp4">
-              </video>
-              <div class="anthem-waves" id="anthemWaves" aria-hidden="true"></div>
-              <div class="anthem-ctl-row"><button class="anthem-pop-toggle" id="anthemPopupToggle" type="button" aria-pressed="false" aria-label="Play HEXASTONE Corporate Anthem"> <span class="anthem-pop-ico" aria-hidden="true">▶</span><span class="anthem-pop-label" id="anthemPopupLabel">Hymne abspielen</span> </button></div>
-              <div class="anthem-progress" id="anthemProgress" role="progressbar" aria-label="Wiedergabefortschritt der Unternehmenshymne" aria-valuemin="0" aria-valuemax="134" aria-valuenow="0">
-                <div class="anthem-progress-track"><div class="anthem-progress-fill" id="anthemProgressFill"></div></div>
-                <div class="anthem-times"><span class="anthem-time-cur"><span id="anthemCur">0:00</span> <span class="anthem-sep" aria-hidden="true">/</span> <span id="anthemDur">2:14</span></span><span class="anthem-now"><span class="anthem-now-k" aria-hidden="true"></span><span class="anthem-now-prefix">Läuft gerade</span> <span class="anthem-now-name" id="anthemNow" aria-live="polite">Strophe 1</span></span></div>
-              </div>
-            </div>
-
-            <!-- Full lyrics (captions): current section highlighted in gold & auto-scrolled with playback; free scrolling allowed -->
-            <div class="anthem-lyrics" id="anthemLyrics" tabindex="0" aria-label="Vollständiger Text der Unternehmenshymne — Abschnittstitel wählen, um zu diesem Abschnitt zu springen">
-              <div class="anthem-lyrics-inner">
-                <section class="anthem-sec" data-sec="0">
-                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">01</span>[Strophe 1]</button></h3>
-                  <p>Ein kostbares, heiliges Licht, geboren tief in der Natur<br>Durch HEXASTONEs Atem erwacht VOLKEYs Technologie<br>Strahlend auf die Zukunft unseres blauen Planeten und der gesamten Menschheit</p>
-                  <p>Umwelt und Gesundheit, Nahrung und Energie vereint<br>Das eine, einzige Material, das alles in Harmonie verbindet</p>
-                </section>
-                <section class="anthem-sec" data-sec="1">
-                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">02</span>[Refrain]</button></h3>
-                  <p>HEXASTONE, VOLKEY — Lichtenergie des Lebens<br>Schutz der Umwelt unseres Planeten, Wiederherstellung der menschlichen Gesundheit<br>Reiche Ernten, um den Hunger von morgen zu lösen<br>Viren und Infektionen stoppen – eine Kraft, die die Welt bewacht<br>Das eine Material auf Erden, das eine ganz neue Zukunft baut</p>
-                </section>
-                <section class="anthem-sec" data-sec="2">
-                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">03</span>[Strophe 2]</button></h3>
-                  <p>Jenseits von scharfem Wind und Winterkälte ein Land, in dem das Leben gedeiht<br>Reiner Atem und sanfte Wärme umfangen die ganze weite Welt</p>
-                </section>
-                <section class="anthem-sec" data-sec="3">
-                  <h3><button type="button" class="anthem-sec-btn"><span class="anthem-sec-no">04</span>[Bridge &amp; Finale]</button></h3>
-                  <p>Nur eines, eine große Antwort, ein Geschenk der Natur<br>Hin zu einem Morgen, an dem Erde und Menschheit eins sind</p>
-                  <p>HEXASTONE, VOLKEY — Lichtenergie des Lebens<br>Umwelt, Gesundheit, Nahrung und Energie vereint<br>Viren und Infektionen stoppen – ein Licht, das alles Leben schützt<br>HEXASTONE VOLKEY baut die neue Zukunft der Menschheit</p>
-                </section>
-              </div>
-            </div>
-
-            <div class="anthem-foot"><span class="anthem-credit">🎼 HEXASTONE · VOLKEY</span> <button class="popup-hide-today" type="button" data-popup-hide="anthem">Heute nicht mehr anzeigen</button></div>
-          </div>
-        </section>
-
       </div>
     </div>
 
@@ -580,15 +579,14 @@
       <button type="button" data-popup-go="0" aria-label="Export- &amp; 1.-Jahrestag-Popup anzeigen"></button>
       <button type="button" data-popup-go="1" aria-label="Glückwunschvideo-Popup anzeigen"></button>
       <button type="button" data-popup-go="2" aria-label="AI-Shorts-Popup anzeigen"></button>
-      <button type="button" data-popup-go="3" aria-label="Unternehmenshymne-Popup anzeigen"></button>
     </div>
   </div>
 </div>
 
 <!-- Floating buttons (bottom right, stacked above the back-to-top button) -->
 <div class="floating-fabs" id="floatingFabs"><button class="shorts-fab event-fab" id="eventFab" type="button" aria-controls="popupModal">🏆 1. Jubiläum · EU-Export</button> <button class="shorts-fab" id="shortsFab" type="button" aria-controls="popupModal">🎬 VOLKEY Shorts</button></div>
-<script src="../js/main.js?v=20261230en"></script>
-<script src="../js/popups.js?v=20261230en"></script>
-<script src="../js/anthem.js?v=20261230en"></script>
+<script src="../js/main.js?v=20261230anthem"></script>
+<script src="../js/popups.js?v=20261230anthem"></script>
+<script src="../js/anthem.js?v=20261230anthem"></script>
 </body>
 </html>

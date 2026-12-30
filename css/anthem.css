@@ -1,8 +1,158 @@
 /* ============================================================
-   HEXASTONE · VOLKEY — 기업 로고송 미니 플레이어 (index.html · en/index.html 전용)
-   좌측 하단 고정: 우측 하단 플로팅 버튼(행사·쇼츠)·맨 위로 버튼과 겹치지 않게 분리
-   · 라벨·음파 영역(anthem-open) 클릭 → 기업 로고송 팝업(뮤직·가사 화면) 열기
-   · 재생/일시정지 버튼(anthem-toggle) → 오디오 재생·일시정지
+   HEXASTONE · VOLKEY — 기업 로고송
+   ① 히어로 슬라이드 바로 아래 로고송 바(.anthem-bar) — 수동 재생 전용
+      · ▶ 로고송 듣기 / ⏸ 일시정지 · 진행 바(클릭 이동) · 현재 구간 · 가사 보기 펼치기
+   ② 좌측 하단 고정 미니 플레이어(.anthem-player) — 로고송 바가 화면 밖으로 나갔을 때만 보임
+      (같은 <audio>를 제어해 상태·재생 위치가 100% 동기화)
+   ============================================================ */
+
+/* ============================================================
+   ① 히어로 하단 로고송 바
+   ============================================================ */
+.anthem-bar{
+  position:relative;z-index:2;color:#fff;scroll-margin-top:96px;
+  background:
+    radial-gradient(60% 140% at 12% 0%,rgba(200,165,92,.16) 0%,rgba(200,165,92,0) 60%),
+    linear-gradient(120deg,#16523E 0%,#0F3D2E 52%,#08231A 100%);
+  border-top:1px solid rgba(200,165,92,.5);
+  border-bottom:1px solid rgba(200,165,92,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.anthem-bar::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold-2) 50%,var(--gold) 82%,transparent);
+  opacity:.85;
+}
+.ab-in{display:flex;align-items:center;gap:20px;min-height:96px;padding:16px 0}
+
+/* 재생/일시정지 버튼 (골드) */
+.ab-play{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:52px;padding:0 24px 0 20px;border-radius:999px;
+  background:linear-gradient(135deg,#C8A55C 0%,#E6CD96 100%);
+  color:#12100A;font-size:15px;font-weight:800;letter-spacing:.005em;line-height:1;white-space:nowrap;
+  box-shadow:0 12px 26px -10px rgba(200,165,92,.85),inset 0 0 0 1px rgba(255,255,255,.4);
+  transition:filter .2s,transform .15s,box-shadow .2s;
+}
+.ab-play:hover{filter:brightness(1.06)}
+.ab-play:active{transform:translateY(1px)}
+.ab-play-ico{display:inline-flex;align-items:center;justify-content:center;width:14px;font-size:13px;line-height:1}
+.anthem-bar.is-playing .ab-play{
+  box-shadow:0 12px 30px -8px rgba(200,165,92,1),0 0 0 3px rgba(200,165,92,.2),inset 0 0 0 1px rgba(255,255,255,.45);
+}
+
+/* 제목 · 부제 */
+.ab-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ab-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);white-space:nowrap;
+}
+.ab-kicker::before{content:"";width:18px;height:1px;background:var(--gold);display:block}
+.ab-title{
+  font-size:clamp(16px,1.35vw,19px);font-weight:900;letter-spacing:-.03em;line-height:1.25;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ab-sub{
+  font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.66);letter-spacing:-.005em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* 진행 바 · 시간 · 현재 구간 */
+.ab-prog{flex:0 1 clamp(220px,26vw,340px);min-width:200px;display:flex;flex-direction:column;gap:8px}
+.ab-prog-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.ab-time{color:rgba(255,255,255,.85);flex:0 0 auto}
+.ab-time #anthemCur{color:var(--gold-2)}
+.ab-now{
+  display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;
+  color:var(--gold-2);font-size:11.5px;letter-spacing:.04em;
+}
+.ab-now-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--gold-2);opacity:.45}
+.anthem-bar.is-playing .ab-now-dot{opacity:1;animation:anthemDot 1.4s ease-in-out infinite}
+@keyframes anthemDot{
+  0%,100%{box-shadow:0 0 0 0 rgba(230,205,150,.6)}
+  50%{box-shadow:0 0 0 5px rgba(230,205,150,0)}
+}
+.ab-now-prefix{color:rgba(255,255,255,.5);font-weight:600;letter-spacing:.03em}
+.ab-now-name{overflow:hidden;text-overflow:ellipsis}
+.ab-track{
+  position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.2);cursor:pointer;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.45);
+}
+.ab-track::before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px}
+.ab-track:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px}
+.ab-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:999px;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--gold-2) 100%);
+  box-shadow:0 0 10px rgba(230,205,150,.7);
+  transition:width .25s linear;
+}
+.ab-fill::after{
+  content:"";position:absolute;right:-4px;top:50%;width:12px;height:12px;border-radius:50%;
+  transform:translateY(-50%);background:#fff;box-shadow:0 0 0 3px rgba(200,165,92,.45);
+}
+
+/* 가사 보기 버튼 */
+.ab-lyrics-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:46px;padding:0 18px;border-radius:999px;
+  border:1px solid rgba(200,165,92,.55);background:rgba(200,165,92,.1);
+  color:var(--gold-2);font-size:13.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.ab-lyrics-btn:hover{background:rgba(200,165,92,.2);border-color:var(--gold-2);color:#fff}
+.ab-lyrics-btn.is-open{background:rgba(200,165,92,.22);border-color:var(--gold-2);color:#fff}
+.ab-lyrics-chev{display:inline-block;font-size:11px;line-height:1;transition:transform .25s ease}
+.ab-lyrics-btn.is-open .ab-lyrics-chev{transform:rotate(180deg)}
+
+/* 가사 펼침 패널 */
+.ab-lyrics{
+  position:relative;max-height:min(58vh,420px);overflow-y:auto;
+  background:rgba(4,18,13,.5);
+  border-top:1px solid rgba(200,165,92,.28);
+  scrollbar-width:thin;scrollbar-color:rgba(200,165,92,.55) transparent;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+.ab-lyrics[hidden]{display:none}
+.ab-lyrics::-webkit-scrollbar{width:6px}
+.ab-lyrics::-webkit-scrollbar-thumb{background:rgba(200,165,92,.45);border-radius:3px}
+.ab-lyrics::-webkit-scrollbar-track{background:transparent}
+.ab-lyrics-in{padding:18px 0 24px}
+.ab-lyrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ab-sec{
+  margin:0;padding:10px 12px 12px;border-left:2px solid transparent;border-radius:2px;
+  background:rgba(255,255,255,.03);
+  transition:background .35s ease,border-color .35s ease;
+}
+.ab-sec h3{margin:0 0 6px}
+.ab-sec-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;cursor:pointer;
+  font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;line-height:1.4;
+  transition:color .2s;
+}
+.ab-sec-btn:hover{color:var(--gold-2)}
+.ab-sec-no{
+  display:inline-flex;align-items:center;justify-content:center;padding:2px 5px;border-radius:2px;
+  background:rgba(200,165,92,.16);color:var(--gold-2);font-size:9.5px;font-weight:800;letter-spacing:.06em;
+  font-variant-numeric:tabular-nums;transition:background .35s,color .35s;
+}
+.ab-sec p{
+  margin:0;font-size:12.5px;line-height:1.68;letter-spacing:-.005em;color:rgba(255,255,255,.62);
+  transition:color .35s ease;
+}
+.ab-sec p + p{margin-top:7px}
+.ab-sec.is-active{
+  background:linear-gradient(90deg,rgba(200,165,92,.18) 0%,rgba(200,165,92,.03) 100%);
+  border-left-color:var(--gold);
+}
+.ab-sec.is-active .ab-sec-btn{color:var(--gold-2)}
+.ab-sec.is-active p{color:#fff}
+.ab-sec.is-active .ab-sec-no{background:linear-gradient(135deg,#C8A55C,#E6CD96);color:#12100A}
+
+/* ============================================================
+   ② 좌측 하단 미니 플레이어 (로고송 바가 화면 밖일 때만)
    ============================================================ */
 .anthem-player{
   position:fixed;left:26px;bottom:26px;z-index:95;
@@ -26,7 +176,7 @@
   box-shadow:0 16px 36px -12px rgba(200,165,92,.45),0 4px 12px rgba(8,35,26,.32),inset 0 0 0 1px rgba(255,255,255,.05);
 }
 
-/* 라벨·음파 영역 → 뮤직·가사 팝업 열기 */
+/* 라벨·음파 영역 → 히어로 하단 로고송 바로 이동 */
 .anthem-open{
   display:inline-flex;align-items:center;gap:8px;
   height:38px;padding:0 9px 0 6px;border:0;border-radius:999px;
@@ -79,8 +229,10 @@
 
 /* 팝업(전체 화면 모달)이 열리면 우측 플로팅 버튼과 함께 숨김 */
 body.popup-open .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
+/* 히어로 하단 로고송 바가 화면에 보이는 동안은 미니 플레이어를 숨겨 중복을 막는다 */
+body.anthem-bar-inview .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
 
-/* PC 홈: 히어로 하단 진행 바(01 02 03 04 · 이전/다음)를 가리지 않도록 우측 플로팅 버튼 위로 배치 (2026-12-30) */
+/* PC 홈: 히어로 하단 진행 바를 가리지 않도록 우측 플로팅 버튼 위로 배치 */
 @media (min-width:1024px){
   body.home .anthem-player{left:auto;right:26px;bottom:190px}
 }
@@ -105,7 +257,36 @@ body.popup-open .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
   .anthem-hint{display:none}
   .anthem-action{padding:0 9px;font-size:11px}
 }
+
+/* ============================================================
+   반응형 — 히어로 하단 로고송 바 (모바일: 정보 → 진행 바 → 버튼 순으로 세로 정렬)
+   ============================================================ */
+@media (max-width:1023px){
+  .ab-in{flex-wrap:wrap;gap:12px 12px;min-height:0;padding:14px 0 16px}
+  .ab-info{order:1;flex:1 0 100%}
+  .ab-prog{order:2;flex:1 0 100%;min-width:0;gap:7px}
+  .ab-play{order:3;height:48px;padding:0 20px 0 17px;font-size:14px}
+  .ab-lyrics-btn{order:4;height:44px;margin-left:auto;padding:0 16px;font-size:13px}
+  .ab-title,.ab-sub{white-space:normal;overflow:visible;text-overflow:clip}
+  .ab-title{font-size:17px}
+  .ab-sub{font-size:12px}
+  .ab-now-prefix{display:none}
+  .ab-lyrics{max-height:56vh}
+  .ab-lyrics-in{padding:14px 0 20px}
+  .ab-lyrics-grid{grid-template-columns:1fr;gap:8px}
+  .ab-sec{padding:9px 10px 10px}
+  .ab-sec p{font-size:13px;line-height:1.66}
+}
+@media (max-width:380px){
+  .ab-title{font-size:15.5px}
+  .ab-play{padding:0 16px 0 14px;font-size:13px}
+  .ab-lyrics-btn{padding:0 13px;font-size:12.5px}
+}
+
 @media (prefers-reduced-motion:reduce){
-  .anthem-pill,.anthem-open,.anthem-action{transition:none}
-  .anthem-player.is-playing .anthem-eq i{animation:none}
+  .anthem-pill,.anthem-open,.anthem-action,.ab-play,.ab-lyrics-btn{transition:none}
+  .anthem-player.is-playing .anthem-eq i,
+  .anthem-bar.is-playing .ab-now-dot{animation:none}
+  .ab-fill{transition:none}
+  .ab-lyrics-chev{transition:none}
 }
