@@ -378,6 +378,47 @@ html[lang="de"] .congrats-spk p,html[lang="sv"] .congrats-spk p{word-break:norma
   box-shadow:0 14px 30px -12px rgba(8,35,26,.75),0 0 0 1px rgba(230,205,150,.22),0 4px 12px rgba(8,35,26,.35);
 }
 .shorts-fab.congrats-fab:hover{box-shadow:0 18px 34px -12px rgba(230,205,150,.7),0 0 0 1px rgba(230,205,150,.35),0 4px 12px rgba(8,35,26,.4)}
+
+/* ============================================================
+   2026-12-31 · 플로팅 버튼 점멸등(비컨) 효과
+   — 골드 LED 점(::before) + 버튼 자체 밝기 점멸 + 바깥 링 글로우(::after)
+   — 1.8초 완만한 호흡, 3개 버튼은 0.32초 간격으로 살짝 엇박자
+   ============================================================ */
+.shorts-fab{position:relative;animation:fabBlink 1.8s ease-in-out infinite}
+.shorts-fab::before{
+  content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;
+  background:#FFF6DF;
+  box-shadow:0 0 0 1px rgba(18,16,10,.45),0 0 8px 2px rgba(230,205,150,.9);
+  animation:fabDotBlink 1.8s ease-in-out infinite;
+}
+.shorts-fab.event-fab::before,.shorts-fab.congrats-fab::before{
+  box-shadow:0 0 0 1px rgba(230,205,150,.55),0 0 8px 2px rgba(255,225,150,.95);
+}
+.shorts-fab::after{
+  content:"";position:absolute;inset:-3px;border-radius:999px;pointer-events:none;
+  box-shadow:0 0 0 1px rgba(230,205,150,.7),0 0 20px 4px rgba(230,205,150,.5);
+  animation:fabRingBlink 1.8s ease-in-out infinite;
+}
+.floating-fabs .shorts-fab:nth-child(2){animation-delay:.32s}
+.floating-fabs .shorts-fab:nth-child(2)::before,.floating-fabs .shorts-fab:nth-child(2)::after{animation-delay:.32s}
+.floating-fabs .shorts-fab:nth-child(3){animation-delay:.64s}
+.floating-fabs .shorts-fab:nth-child(3)::before,.floating-fabs .shorts-fab:nth-child(3)::after{animation-delay:.64s}
+@keyframes fabBlink{
+  0%,100%{filter:brightness(1);opacity:1}
+  50%{filter:brightness(1.16) drop-shadow(0 0 9px rgba(230,205,150,.8));opacity:.84}
+}
+@keyframes fabRingBlink{
+  0%,100%{opacity:.18;transform:scale(.985)}
+  50%{opacity:1;transform:scale(1.05)}
+}
+@keyframes fabDotBlink{
+  0%,100%{opacity:.35;transform:scale(.8)}
+  50%{opacity:1;transform:scale(1.12)}
+}
+/* 호버·포커스 시 점멸을 멈추고 정지 상태(밝기 1)로 */
+.shorts-fab:hover,.shorts-fab:focus-visible{animation:none;filter:none;opacity:1}
+.shorts-fab:hover::before,.shorts-fab:hover::after,
+.shorts-fab:focus-visible::before,.shorts-fab:focus-visible::after{animation:none;opacity:1;transform:none}
 body.popup-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
 /* 2026-12-30 · 3단계 시퀀스: 인트로 종료(2.6s)~팝업 등장(3.8s) '깨끗한 슬라이드 1' 구간 동안 팝업 진입용 플로팅 버튼·로고송 플레이어 숨김 */
 body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
@@ -586,6 +627,9 @@ body.stage-clean .floating-fabs,body.stage-clean .anthem-player{opacity:0;visibi
 
 @media (prefers-reduced-motion:reduce){
   .popup-modal,.popup-dialog,.shorts-fab{transition:none}
+  .shorts-fab,.shorts-fab::before,.shorts-fab::after{animation:none!important}
+  .shorts-fab::after{opacity:.3;transform:none}
+  .shorts-fab::before{opacity:.9;transform:none}
   .shorts-sound{animation:none}
   .shorts-subs{transition:none}
   .congrats-subs-text{transition:none}
