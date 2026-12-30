@@ -318,6 +318,7 @@
   function setLyricsOpen(open) {
     if (!lyricsEl || !lyricsToggle) return;
     lyricsEl.hidden = !open;
+    body.classList.toggle('anthem-lyrics-open', open);
     lyricsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     lyricsToggle.classList.toggle('is-open', open);
     if (lyricsToggleLabel) lyricsToggleLabel.textContent = open ? T.lyricsHide : T.lyrics;

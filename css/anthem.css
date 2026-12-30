@@ -231,6 +231,8 @@
 body.popup-open .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
 /* 히어로 하단 로고송 바가 화면에 보이는 동안은 미니 플레이어를 숨겨 중복을 막는다 */
 body.anthem-bar-inview .anthem-player{opacity:0;visibility:hidden;pointer-events:none}
+/* 가사를 펼쳤을 때는 우측 하단 플로팅 버튼이 가사 4번째 칸을 가리지 않도록 함께 숨긴다 */
+body.anthem-lyrics-open .floating-fabs{opacity:0;visibility:hidden;pointer-events:none}
 
 /* PC 홈: 히어로 하단 진행 바를 가리지 않도록 우측 플로팅 버튼 위로 배치 */
 @media (min-width:1024px){
