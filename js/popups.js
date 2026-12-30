@@ -141,7 +141,8 @@
   var EVENT_PHOTOS = EVENT_PHOTO_SRC.map(function (src, i) { return { src: src, cap: EVENT_CAPS[LANGKEY][i] }; });
   var EVENT_INTERVAL = 3500; /* 3.5초 간격 자동 슬라이드 */
 
-  var HIDE_KEYS = { event: 'volkey_event_hide_until', congrats: 'volkey_congrats_hide_until', shorts: 'volkey_shorts_hide_until' };
+  /* 2026-12-31 · 1회성 초기화: 기존 '오늘 하루 보지 않기' 키를 v2로 올려 새 3버튼(축사 영상 포함) 팝업이 다시 뜨게 한다 */
+  var HIDE_KEYS = { event: 'volkey_event_hide_until_v2', congrats: 'volkey_congrats_hide_until_v2', shorts: 'volkey_shorts_hide_until_v2' };
   var DAY_MS = 24 * 60 * 60 * 1000;
   var ORDER = ['event', 'congrats', 'shorts'];
 
@@ -160,6 +161,7 @@
   var congratsVideo = congratsPop ? congratsPop.querySelector('video') : null;
   function pauseCongrats() { if (congratsVideo && !congratsVideo.paused) { try { congratsVideo.pause(); } catch (e) {} } }
   var eventFab = doc.getElementById('eventFab');
+  var congratsFab = doc.getElementById('congratsFab');
   var shortsFab = doc.getElementById('shortsFab');
   var mq = window.matchMedia('(max-width: 1023px)');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -780,6 +782,7 @@
 
   modal.addEventListener('click', function (e) { if (e.target === modal) closeLayer(); });
   if (eventFab) eventFab.addEventListener('click', function () { reopen('event'); });
+  if (congratsFab) congratsFab.addEventListener('click', function () { reopen('congrats'); });
   if (shortsFab) shortsFab.addEventListener('click', function () { reopen('shorts'); });
 
   /* 외부(플로팅 버튼 등)에서 팝업을 다시 열 때 사용하는 공용 API */
